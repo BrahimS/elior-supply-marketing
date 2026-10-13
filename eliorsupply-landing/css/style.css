@@ -1013,3 +1013,193 @@ p {
   color: var(--color-grey);
   font-size: var(--fs-small);
 }
+
+/* --------------------------------------------------------------------------
+   12. Témoignages
+   -------------------------------------------------------------------------- */
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.testimonial-card {
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+  padding: var(--space-xl);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-card--pending {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background: var(--color-off-white);
+}
+
+.testimonial-card__quote {
+  color: var(--color-sage);
+}
+
+.testimonial-card__status {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.testimonial-card__slot {
+  font-size: var(--fs-small);
+  color: var(--color-grey);
+}
+
+.testimonial-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.testimonial-card__avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-sage), var(--color-primary));
+  opacity: 0.35;
+}
+
+.testimonial-card__name {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.testimonial-card__role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-grey);
+}
+
+@media (max-width: 1023px) {
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Comment ça marche — timeline
+   -------------------------------------------------------------------------- */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 1.4rem;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-strong) 15%,
+    var(--color-border-strong) 85%,
+    transparent
+  );
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  text-align: center;
+  padding-inline: var(--space-md);
+}
+
+.step__marker {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.step h3 {
+  font-size: 1.15rem;
+}
+
+.step p {
+  font-size: var(--fs-small);
+  color: var(--color-grey);
+}
+
+@media (max-width: 767px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .steps::before {
+    top: 1rem;
+    bottom: 1rem;
+    left: 1.4rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      var(--color-border-strong) 12%,
+      var(--color-border-strong) 88%,
+      transparent
+    );
+  }
+
+  .step {
+    grid-template-columns: 2.9rem 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: start;
+    column-gap: var(--space-md);
+    padding-inline: 0;
+  }
+
+  .step h3,
+  .step p {
+    grid-column: 2;
+  }
+
+  .step__marker {
+    grid-row: 1 / span 2;
+  }
+}

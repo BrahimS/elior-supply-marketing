@@ -480,7 +480,127 @@
         </div>
       </div>
     </section>
-    <!-- Témoignages + Comment ça marche — issue #6 -->
+    <!-- ============================================================
+         TÉMOIGNAGES
+         ============================================================ -->
+    <section class="section" id="temoignages" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Témoignages</p>
+          <h2 id="testimonials-title">Les retours du terrain comptent</h2>
+          <p class="lead">
+            Nous recueillons actuellement les retours des équipes qui utilisent
+            la plateforme. Les témoignages ci-dessous seront publiés après
+            validation par leurs auteurs.
+          </p>
+        </div>
+
+        <ul class="testimonials__grid" role="list">
+          <li class="testimonial-card testimonial-card--pending reveal">
+            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+            </svg>
+            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <p class="testimonial-card__slot">
+              Retour d'expérience attendu : utilisation du catalogue et du
+              suivi des commandes au quotidien.
+            </p>
+            <footer class="testimonial-card__footer">
+              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span>
+                <span class="testimonial-card__name">Profil visé</span>
+                <span class="testimonial-card__role">Infirmière · établissement hospitalier</span>
+              </span>
+            </footer>
+          </li>
+
+          <li class="testimonial-card testimonial-card--pending reveal">
+            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+            </svg>
+            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <p class="testimonial-card__slot">
+              Retour d'expérience attendu : organisation du traitement des
+              commandes en vue Kanban.
+            </p>
+            <footer class="testimonial-card__footer">
+              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span>
+                <span class="testimonial-card__name">Profil visé</span>
+                <span class="testimonial-card__role">Responsable de cuisine · restauration hospitalière</span>
+              </span>
+            </footer>
+          </li>
+
+          <li class="testimonial-card testimonial-card--pending reveal">
+            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+            </svg>
+            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <p class="testimonial-card__slot">
+              Retour d'expérience attendu : pilotage de l'activité et accès
+              aux rapports.
+            </p>
+            <footer class="testimonial-card__footer">
+              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span>
+                <span class="testimonial-card__name">Profil visé</span>
+                <span class="testimonial-card__role">Responsable d'établissement · direction</span>
+              </span>
+            </footer>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COMMENT ÇA MARCHE
+         ============================================================ -->
+    <section class="section section--alt" id="fonctionnement" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2 id="steps-title">Trois étapes, un parcours clair</h2>
+        </div>
+
+        <ol class="steps" role="list">
+          <li class="step reveal">
+            <span class="step__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M6 6h15l-1.5 8.5h-12L6 3.5H3.5" fill="none"
+                  stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9" cy="20" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+              </svg>
+            </span>
+            <h3>1. Commander</h3>
+            <p>L'utilisateur habilité prépare sa commande dans le catalogue et la soumet.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M4 6h4.5v12H4zM9.8 6h4.5v12H9.8zM15.6 6H20v12h-4.4z"
+                  fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>2. Traiter</h3>
+            <p>Les équipes concernées consultent et traitent les commandes selon le processus configuré.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M4 19V9M10 19V5M16 19v-8M21 19H3" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>3. Suivre</h3>
+            <p>Les utilisateurs suivent les commandes et consultent les rapports disponibles.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
     <!-- Confiance & sécurité + FAQ — issue #7 -->
     <!-- CTA final + formulaire — issue #8 -->
   </main>
