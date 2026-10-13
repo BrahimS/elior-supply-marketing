@@ -403,31 +403,15 @@
 
         <div class="video-shell container--narrow reveal">
           <div class="video-frame">
-            <!-- État par défaut : aucune vidéo fournie.
-                 Pour activer le lecteur : déposer assets/videos/demo.mp4,
-                 renseigner poster="assets/images/video-poster.webp",
-                 retirer l'attribut hidden du <video> et supprimer
-                 le bloc .video-coming-soon. Voir README. -->
-            <div class="video-coming-soon" role="img"
-              aria-label="La vidéo de démonstration sera disponible prochainement">
-              <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
-                <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor"
-                  stroke-width="1.4" />
-                <path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor" />
-              </svg>
-              <p class="video-coming-soon__title">Vidéo à venir</p>
-              <p class="video-coming-soon__text">
-                La démonstration produit sera publiée ici.<br />
-                Fichier attendu : <code>assets/videos/demo.mp4</code>
-              </p>
-            </div>
-
+            <!-- Captation réelle de l'application en production.
+                 Pour remplacer la vidéo : déposer un nouveau
+                 assets/videos/demo.mp4 (16:9, H.264) et mettre à jour
+                 assets/videos/demo.vtt + la transcription ci-dessous. -->
             <video
               class="video-frame__player"
               controls
               preload="none"
               poster="assets/images/video-poster.webp"
-              hidden
             >
               <source src="assets/videos/demo.mp4" type="video/mp4" />
               <track
@@ -445,13 +429,36 @@
             <summary>Lire la transcription de la vidéo</summary>
             <div class="video-transcript__body">
               <p>
-                <em>
-                  Transcription à compléter lorsque la vidéo de démonstration
-                  sera produite. Ce texte présentera les parcours montrés à
-                  l'écran — commande infirmière, traitement en cuisine et
-                  consultation des rapports — afin de rendre le contenu
-                  accessible sans lecture vidéo.
-                </em>
+                La vidéo présente les parcours réels de la plateforme, profil
+                par profil, capturés dans l'application en production.
+              </p>
+              <p>
+                <strong>Infirmière</strong> — Le tableau de bord affiche les
+                commandes récentes et les statistiques du mois. Depuis le
+                catalogue, l'utilisatrice recherche un produit, filtre par
+                catégorie et ajoute des articles au panier. Elle finalise la
+                commande en renseignant le service de destination, la date et
+                le créneau de livraison, puis suit ses commandes et leur statut
+                de traitement.
+              </p>
+              <p>
+                <strong>Responsable Cuisine</strong> — La file de commandes
+                liste les demandes avec leur statut, des filtres et une
+                actualisation automatique. Le responsable ouvre l'ajustement
+                d'une commande, consulte la file de préparation (checklist par
+                commande), gère le catalogue (prix d'achat, de vente, marges)
+                et consulte les rapports d'activité.
+              </p>
+              <p>
+                <strong>Diététicienne</strong> — Les rapports hebdomadaires
+                présentent les commandes traitées, les montants à facturer et
+                les répartitions par catégorie, avec le détail par service.
+              </p>
+              <p>
+                <strong>Administrateur</strong> — L'interface d'administration
+                permet de gérer les utilisateurs et leurs rôles, de configurer
+                les services de l'établissement et de consulter le journal
+                d'audit, où chaque action est tracée et exportable.
               </p>
             </div>
           </details>

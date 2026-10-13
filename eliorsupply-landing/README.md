@@ -59,17 +59,25 @@ Pour remplacer une capture : exporter un nouvel écran réel en WebP dans
 `assets/images/` sous le même nom. Ne jamais présenter une maquette
 fictive comme une capture réelle.
 
-## Ajouter la vidéo de démonstration
+## Vidéo de démonstration
 
-1. Déposer le fichier `demo.mp4` (H.264, 16:9) dans `assets/videos/`.
-2. Renseigner la miniature `assets/images/video-poster.webp`.
-3. Compléter le fichier de sous-titres `assets/videos/demo.vtt`
-   (squelette fourni) avec la transcription réelle.
-4. Dans `index.html`, retirer l'attribut `hidden` du `<video>` et
-   supprimer le bloc `.video-coming-soon`.
-5. Mettre à jour la transcription textuelle sous le lecteur.
+`assets/videos/demo.mp4` contient une **captation réelle** des parcours
+par profil (≈ 1 min 38, 16:9, H.264, faststart), enregistrée sur
+l'application en production avec les comptes de test beta :
 
-Aucun autoplay sonore : le lecteur est en `preload="none"` avec `controls`.
+- Infirmière : dashboard → catalogue → panier → checkout → suivi
+- Responsable Cuisine : file de commandes → ajustement → préparation →
+  produits → rapports
+- Diététicienne : rapports hebdomadaires et détail par service
+- Administrateur : utilisateurs → services → journal d'audit → paramètres
+
+Sous-titres descriptifs : `assets/videos/demo.vtt` (FR, piste par défaut).
+Miniature : `assets/images/video-poster.webp`. Transcription textuelle
+présente dans la section `#demonstration` (bloc repliable).
+
+Pour remplacer la vidéo : déposer un nouveau `demo.mp4`, mettre à jour
+`demo.vtt` et la transcription. Aucun autoplay sonore : le lecteur est en
+`preload="none"` avec `controls`.
 
 ## Configurer le formulaire de demande de démo
 
@@ -111,7 +119,7 @@ Une fois le domaine définitif connu :
 ## Checklist avant publication
 
 - [x] Captures d'écran réelles intégrées (WebP), `alt` renseignés
-- [ ] Vidéo de démonstration + sous-titres `.vtt` réels + transcription
+- [x] Vidéo de démonstration + sous-titres `.vtt` + transcription
 - [ ] Témoignages authentiques validés (autorisations écrites) — les
       emplacements « en cours de collecte » doivent être remplacés
 - [ ] Endpoint du formulaire configuré et testé en conditions réelles
