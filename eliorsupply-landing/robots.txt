@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO : renseigner l'URL du sitemap une fois le domaine définitif connu
+# Sitemap: https://www.example.com/sitemap.xml
