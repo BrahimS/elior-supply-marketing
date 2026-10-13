@@ -36,28 +36,28 @@ python3 -m http.server 8080
 # http://localhost:8080
 ```
 
-## Remplacer les images / captures d'écran
+## Images / captures d'écran
 
-Les visuels produit sont des emplacements réservés, clairement identifiés
-dans le HTML (classe `.media-placeholder`).
+Les captures intégrées sont des **écrans réels de l'application en ligne**
+(comptes de test beta, aucune donnée personnelle), optimisées en WebP
+1600×1000 (~30-60 Ko chacune) :
 
-1. Capturer les écrans réels de l'application (accès authentifié requis).
-2. Exporter en **WebP** (ou AVIF) pour la performance.
-3. Déposer les fichiers dans `assets/images/` en utilisant les noms
-   attendus par le HTML, puis remplacer chaque bloc `.media-placeholder`
-   par une balise `<img>` (ou `<picture>`) avec un `alt` descriptif.
-4. Ne jamais présenter une maquette fictive comme une capture réelle.
-
-Fichiers attendus :
-
-| Emplacement | Fichier | Section |
+| Fichier | Section | Source |
 | --- | --- | --- |
-| `assets/images/` | `hero-dashboard.webp` | Hero |
-| `assets/images/` | `feature-nurse.webp` | Infirmière |
-| `assets/images/` | `feature-kitchen.webp` | Responsable Cuisine |
-| `assets/images/` | `feature-dietitian.webp` | Diététicienne |
-| `assets/images/` | `feature-admin.webp` | Administrateur |
-| `assets/images/` | `video-poster.webp` | Vidéo (miniature) |
+| `hero-dashboard.webp` | Hero | Tableau de bord infirmière |
+| `feature-nurse.webp` | Infirmière | Catalogue produits |
+| `feature-kitchen.webp` | Responsable Cuisine | File de commandes |
+| `feature-dietitian.webp` | Diététicienne | Rapports hebdomadaires |
+| `feature-admin.webp` | Administrateur | Gestion des utilisateurs |
+| `video-poster.webp` | Vidéo (miniature) | Rapports hebdomadaires |
+
+Captures alternatives disponibles dans le même dossier :
+`feature-nurse-orders.webp` (suivi des commandes) et
+`feature-admin-audit.webp` (journal d'audit).
+
+Pour remplacer une capture : exporter un nouvel écran réel en WebP dans
+`assets/images/` sous le même nom. Ne jamais présenter une maquette
+fictive comme une capture réelle.
 
 ## Ajouter la vidéo de démonstration
 
@@ -110,7 +110,7 @@ Une fois le domaine définitif connu :
 
 ## Checklist avant publication
 
-- [ ] Captures d'écran réelles intégrées (WebP/AVIF), `alt` renseignés
+- [x] Captures d'écran réelles intégrées (WebP), `alt` renseignés
 - [ ] Vidéo de démonstration + sous-titres `.vtt` réels + transcription
 - [ ] Témoignages authentiques validés (autorisations écrites) — les
       emplacements « en cours de collecte » doivent être remplacés
