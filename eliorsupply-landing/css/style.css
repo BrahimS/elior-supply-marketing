@@ -1203,3 +1203,101 @@ p {
     grid-row: 1 / span 2;
   }
 }
+
+/* --------------------------------------------------------------------------
+   14. Confiance & sécurité
+   -------------------------------------------------------------------------- */
+.trust__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.trust-card {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  padding: var(--space-xl);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.trust-card h3 {
+  font-size: 1.05rem;
+}
+
+.trust-card p {
+  font-size: var(--fs-small);
+  color: var(--color-grey);
+}
+
+@media (max-width: 1023px) {
+  .trust__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .trust__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. FAQ — accordéons
+   -------------------------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.faq__item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq__item summary {
+  position: relative;
+  padding: var(--space-md) var(--space-xl) var(--space-md) var(--space-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "";
+  position: absolute;
+  right: var(--space-lg);
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 1.6px solid var(--color-grey);
+  border-bottom: 1.6px solid var(--color-grey);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.faq__item[open] summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.faq__item summary:hover {
+  color: var(--color-primary);
+}
+
+.faq__answer {
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--color-grey);
+  font-size: var(--fs-small);
+}
