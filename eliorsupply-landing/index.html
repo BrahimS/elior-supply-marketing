@@ -409,7 +409,77 @@
         </article>
       </div>
     </section>
-    <!-- Vidéo de démonstration — issue #5 -->
+    <!-- ============================================================
+         VIDÉO DE DÉMONSTRATION
+         ============================================================ -->
+    <section class="section section--alt" id="demonstration" aria-labelledby="demo-video-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Démonstration</p>
+          <h2 id="demo-video-title">Découvrez EliorSupply en action</h2>
+          <p class="lead">
+            Explorez les principaux parcours de la plateforme et découvrez
+            comment les différents profils travaillent avec la solution.
+          </p>
+        </div>
+
+        <div class="video-shell container--narrow reveal">
+          <div class="video-frame">
+            <!-- État par défaut : aucune vidéo fournie.
+                 Pour activer le lecteur : déposer assets/videos/demo.mp4,
+                 renseigner poster="assets/images/video-poster.webp",
+                 retirer l'attribut hidden du <video> et supprimer
+                 le bloc .video-coming-soon. Voir README. -->
+            <div class="video-coming-soon" role="img"
+              aria-label="La vidéo de démonstration sera disponible prochainement">
+              <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
+                <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor"
+                  stroke-width="1.4" />
+                <path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor" />
+              </svg>
+              <p class="video-coming-soon__title">Vidéo à venir</p>
+              <p class="video-coming-soon__text">
+                La démonstration produit sera publiée ici.<br />
+                Fichier attendu : <code>assets/videos/demo.mp4</code>
+              </p>
+            </div>
+
+            <video
+              class="video-frame__player"
+              controls
+              preload="none"
+              poster="assets/images/video-poster.webp"
+              hidden
+            >
+              <source src="assets/videos/demo.mp4" type="video/mp4" />
+              <track
+                kind="captions"
+                srclang="fr"
+                label="Français"
+                src="assets/videos/demo.vtt"
+                default
+              />
+              Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+            </video>
+          </div>
+
+          <details class="video-transcript">
+            <summary>Lire la transcription de la vidéo</summary>
+            <div class="video-transcript__body">
+              <p>
+                <em>
+                  Transcription à compléter lorsque la vidéo de démonstration
+                  sera produite. Ce texte présentera les parcours montrés à
+                  l'écran — commande infirmière, traitement en cuisine et
+                  consultation des rapports — afin de rendre le contenu
+                  accessible sans lecture vidéo.
+                </em>
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
     <!-- Témoignages + Comment ça marche — issue #6 -->
     <!-- Confiance & sécurité + FAQ — issue #7 -->
     <!-- CTA final + formulaire — issue #8 -->
