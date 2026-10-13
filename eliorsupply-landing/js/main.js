@@ -9,6 +9,19 @@
 (function () {
   "use strict";
 
+  /**
+   * Endpoint du formulaire de demande de démonstration.
+   * Renseignez une URL acceptant un POST JSON (service de formulaire ou
+   * endpoint interne), ou l'attribut `data-endpoint` sur le <form>.
+   * NE PAS placer de clé API privée ici — ce fichier est public.
+   * Laisser vide tant que le service n'est pas configuré.
+   */
+  const FORM_ENDPOINT = "";
+
+  const CONTACT_EMAIL = "support@eliorsupply.fr";
+  const CONTACT_PHONE_DISPLAY = "01 23 45 67 89";
+  const CONTACT_PHONE_TEL = "+33123456789";
+
   /* ------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------ */
@@ -73,6 +86,96 @@
   }
 
   /* ------------------------------------------------------------------
+     Formulaire de demande de démonstration
+     ------------------------------------------------------------------ */
+  function initForm() {
+    const form = document.getElementById("demo-form");
+    const status = document.getElementById("demo-form-status");
+    if (!form || !status) return;
+
+    const submitBtn = form.querySelector("[data-submit]");
+    const endpoint = (form.dataset.endpoint || FORM_ENDPOINT).trim();
+    const contactLink =
+      `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` +
+      ` ou au <a href="tel:${CONTACT_PHONE_TEL}">${CONTACT_PHONE_DISPLAY}</a>`;
+
+    function setStatus(type, messageHtml) {
+      status.hidden = false;
+      status.className = `demo-form__status demo-form__status--${type}`;
+      status.innerHTML = messageHtml;
+    }
+
+    function setLoading(isLoading) {
+      if (!submitBtn) return;
+      submitBtn.disabled = isLoading;
+      submitBtn.classList.toggle("is-loading", isLoading);
+      submitBtn.textContent = isLoading
+        ? "Envoi en cours…"
+        : "Envoyer la demande";
+    }
+
+    /* Efface l'état d'erreur dès que le champ redevient valide */
+    form.addEventListener("input", (event) => {
+      const field = event.target;
+      if (
+        field instanceof HTMLElement &&
+        field.getAttribute("aria-invalid") === "true" &&
+        field.checkValidity()
+      ) {
+        field.removeAttribute("aria-invalid");
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      /* Marque les champs invalides pour les technologies d'assistance */
+      form.querySelectorAll("input, textarea").forEach((field) => {
+        field.toggleAttribute("aria-invalid", !field.checkValidity());
+      });
+      if (!form.reportValidity()) return;
+
+      /* Aucun endpoint configuré : pas de faux envoi. */
+      if (!endpoint) {
+        setStatus(
+          "info",
+          `Le formulaire en ligne n'est pas encore activé. ` +
+            `Contactez-nous directement à ${contactLink}.`
+        );
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        form.reset();
+        setStatus(
+          "success",
+          "Votre demande a bien été envoyée. L'équipe vous recontactera " +
+            "rapidement pour organiser la démonstration."
+        );
+      } catch (error) {
+        setStatus(
+          "error",
+          `L'envoi a échoué. Réessayez, ou contactez-nous à ${contactLink}.`
+        );
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Animations d'apparition au défilement
      ------------------------------------------------------------------ */
   function initReveal() {
@@ -102,6 +205,7 @@
      ------------------------------------------------------------------ */
   onReady(() => {
     initNav();
+    initForm();
     initReveal();
   });
 })();
