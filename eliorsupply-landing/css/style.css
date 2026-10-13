@@ -1301,3 +1301,159 @@ p {
   color: var(--color-grey);
   font-size: var(--fs-small);
 }
+
+/* --------------------------------------------------------------------------
+   16. CTA final
+   -------------------------------------------------------------------------- */
+.cta-final {
+  padding-block: var(--section-y);
+  color: var(--color-off-white);
+  background:
+    radial-gradient(55% 80% at 80% 10%, rgb(197 166 106 / 0.14), transparent 60%),
+    radial-gradient(70% 90% at 15% 90%, rgb(36 99 166 / 0.35), transparent 65%),
+    var(--color-night);
+}
+
+.cta-final__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.cta-final__inner h2 {
+  max-width: 20ch;
+  color: var(--color-white);
+}
+
+.cta-final__inner p {
+  max-width: 52ch;
+  color: rgb(247 248 250 / 0.75);
+  font-size: var(--fs-lead);
+}
+
+.cta-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   17. Formulaire de demande de démonstration
+   -------------------------------------------------------------------------- */
+.demo-form {
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.demo-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--color-grey);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: var(--fs-body);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--color-grey);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(36 99 166 / 0.15);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.demo-form__required {
+  margin-top: var(--space-md);
+  font-size: 0.78rem;
+  color: var(--color-grey);
+}
+
+.demo-form__actions {
+  margin-top: var(--space-lg);
+}
+
+.btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.demo-form__status {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--fs-small);
+  border-radius: var(--radius-md);
+  border: 1px solid;
+}
+
+.demo-form__status--info {
+  color: var(--color-night);
+  background: var(--color-primary-soft);
+  border-color: rgb(36 99 166 / 0.35);
+}
+
+.demo-form__status--success {
+  color: var(--color-success);
+  background: rgb(24 121 78 / 0.08);
+  border-color: rgb(24 121 78 / 0.35);
+}
+
+.demo-form__status--error {
+  color: var(--color-error);
+  background: rgb(180 35 24 / 0.06);
+  border-color: rgb(180 35 24 / 0.3);
+}
+
+@media (max-width: 599px) {
+  .demo-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
