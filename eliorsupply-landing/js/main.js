@@ -25,6 +25,54 @@
   }
 
   /* ------------------------------------------------------------------
+     Navigation mobile
+     ------------------------------------------------------------------ */
+  function initNav() {
+    const header = document.querySelector(".site-header");
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = document.getElementById("nav-menu");
+    if (!header || !toggle || !menu) return;
+
+    function setOpen(open) {
+      header.dataset.navOpen = String(open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "Fermer le menu" : "Ouvrir le menu"
+      );
+    }
+
+    toggle.addEventListener("click", () => {
+      setOpen(header.dataset.navOpen !== "true");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.dataset.navOpen === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        header.dataset.navOpen === "true" &&
+        !event.target.closest(".site-header")
+      ) {
+        setOpen(false);
+      }
+    });
+
+    const desktop = window.matchMedia("(min-width: 900px)");
+    desktop.addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Animations d'apparition au défilement
      ------------------------------------------------------------------ */
   function initReveal() {
@@ -53,6 +101,7 @@
      Init
      ------------------------------------------------------------------ */
   onReady(() => {
+    initNav();
     initReveal();
   });
 })();
