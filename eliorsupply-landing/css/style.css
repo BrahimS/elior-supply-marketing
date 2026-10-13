@@ -831,3 +831,102 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   10. Fonctionnalités par profil
+   -------------------------------------------------------------------------- */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-xl), 5vw, var(--space-3xl));
+  padding-block: var(--space-2xl);
+}
+
+.feature + .feature {
+  border-top: 1px solid var(--color-border);
+}
+
+.feature__copy {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.feature__role {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-pill);
+}
+
+.feature__copy p {
+  color: var(--color-grey);
+}
+
+.feature__list {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.feature__list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.feature__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-sage);
+  -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    center / contain no-repeat;
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    center / contain no-repeat;
+}
+
+.feature__media {
+  padding: var(--space-sm);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.feature--reverse .feature__copy {
+  order: 2;
+}
+
+.feature--reverse .feature__media {
+  order: 1;
+}
+
+@media (max-width: 899px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .feature--reverse .feature__copy {
+    order: 1;
+  }
+
+  .feature--reverse .feature__media {
+    order: 2;
+  }
+}
