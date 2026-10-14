@@ -607,8 +607,8 @@ p {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(var(--space-2xl), 6vw, 4.75rem);
-  padding-bottom: clamp(var(--space-xl), 4vw, var(--space-2xl));
+  padding-top: clamp(var(--space-lg), 3.5vw, 2.9rem);
+  padding-bottom: clamp(var(--space-lg), 3vw, var(--space-xl));
   /* Fond bicolore : bloc vert/nuit profond en haut, blanc en bas sous le dashboard */
   background: linear-gradient(
     180deg,
@@ -619,59 +619,17 @@ p {
   );
 }
 
-/* Formes capsules diagonales décoratives (inspirées de la maquette 1) */
-.hero__backdrop {
-  position: absolute;
-  inset: 0 0 38% 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero__stripe {
-  position: absolute;
-  display: block;
-  width: 340px;
-  height: 76px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.045);
-  transform: rotate(-38deg);
-}
-
-.hero__stripe--left {
-  top: 18%;
-  left: -90px;
-}
-
-.hero__stripe--left-sm {
-  top: 40%;
-  left: -50px;
-  width: 260px;
-  height: 58px;
-}
-
-.hero__stripe--right {
-  top: 16%;
-  right: -95px;
-}
-
-.hero__stripe--right-sm {
-  top: 38%;
-  right: -45px;
-  width: 250px;
-  height: 56px;
-}
-
 .hero__center {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(var(--space-xl), 4.5vw, 3.25rem);
+  gap: clamp(var(--space-lg), 3vw, 2.5rem);
   justify-items: center;
 }
 
 .hero__copy {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   justify-items: center;
   text-align: center;
   max-width: 780px;
@@ -727,6 +685,31 @@ p {
   justify-content: center;
   gap: var(--space-md);
   margin-top: var(--space-2xs);
+}
+
+.hero__video-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: rgb(246 248 250 / 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(246 248 250 / 0.35);
+  padding-bottom: 2px;
+  transition: color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.hero__video-link:hover {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.hero__video-link svg {
+  display: inline-block;
+  color: var(--color-accent);
 }
 
 .hero__reassurance {
@@ -811,6 +794,7 @@ p {
   margin-left: var(--space-sm);
   padding: 0.2rem 0.85rem;
   flex: 1;
+  min-width: 0;
   max-width: 340px;
   margin-inline: auto;
   text-align: center;
@@ -825,7 +809,7 @@ p {
   text-overflow: ellipsis;
 }
 
-/* Cartes widgets flottantes autour du tableau de bord (inspirées maquettes 1 & 3) */
+/* Cartes widgets flottantes en bordure du tableau de bord (inspirées maquettes 1 & 3) */
 .floating-widget {
   position: absolute;
   z-index: 2;
@@ -837,6 +821,7 @@ p {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-float);
+  pointer-events: none;
 }
 
 .floating-widget__row {
@@ -907,13 +892,13 @@ p {
 }
 
 .floating-widget--top {
-  top: -1.6rem;
-  left: 8%;
+  top: -1.4rem;
+  left: 4%;
 }
 
 .floating-widget--left {
-  bottom: 12%;
-  left: -2.25rem;
+  bottom: -1.4rem;
+  left: 4%;
   min-width: 190px;
 }
 
@@ -949,8 +934,8 @@ p {
 }
 
 .floating-widget--right {
-  top: 16%;
-  right: -2.25rem;
+  top: -1.4rem;
+  right: 4%;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -970,11 +955,16 @@ p {
 /* Bandeau des 4 espaces métiers sous le tableau de bord (inspiré du ruban de logos des maquettes 1 & 2) */
 .role-ribbon {
   width: 100%;
-  padding-top: var(--space-md);
+  padding-top: var(--space-xl);
   display: grid;
   gap: var(--space-md);
   justify-items: center;
   text-align: center;
+}
+
+.hero__data-note {
+  font-size: 0.75rem;
+  color: var(--color-grey);
 }
 
 .role-ribbon__label {
@@ -1030,17 +1020,17 @@ p {
 @media (max-width: 1080px) {
   .floating-widget--left {
     left: 0.75rem;
-    bottom: 0.75rem;
+    bottom: -1rem;
   }
 
   .floating-widget--right {
     right: 0.75rem;
-    top: 3.25rem;
+    top: -1rem;
   }
 
   .floating-widget--top {
     left: 0.75rem;
-    top: -1.2rem;
+    top: -1rem;
   }
 }
 
@@ -1284,6 +1274,11 @@ p {
   border-top: 1px solid var(--color-border);
 }
 
+.feature__copy,
+.feature__stage {
+  min-width: 0;
+}
+
 .feature__copy {
   display: grid;
   gap: var(--space-md);
@@ -1494,14 +1489,18 @@ p {
     order: 2;
   }
 
-  .feature__subcard {
-    right: 0.5rem;
-    bottom: 0;
+  /* Sur mobile, les captures secondaires repassent dans le flux
+     pour ne pas masquer le contenu principal */
+  .feature__subcard,
+  .feature__subcard--left {
+    position: static;
+    width: 100%;
+    margin-top: var(--space-sm);
   }
 
-  .feature__subcard--left {
-    left: 0.5rem;
-    right: auto;
+  .feature__floating-badge {
+    position: static;
+    margin-top: var(--space-sm);
   }
 }
 
@@ -1879,6 +1878,7 @@ p {
 }
 
 .step-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--space-lg);
@@ -1890,6 +1890,8 @@ p {
   box-shadow: var(--shadow-md);
   transition: transform var(--duration) var(--ease-out),
     box-shadow var(--duration) var(--ease-out);
+  /* Rotation de la pointe de flèche des connecteurs (« › » par défaut) */
+  --conn-tip-rot: -45deg;
 }
 
 .step-card:hover {
@@ -1947,10 +1949,164 @@ p {
   color: var(--color-grey);
 }
 
+/* --- Animation du parcours : entrée en cascade + connecteurs dessinés ---
+   Déclenchée quand la liste obtient .is-visible (IntersectionObserver). */
+@keyframes stepCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stepIconPop {
+  from {
+    transform: scale(0.55);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes stepArcIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes stepTipIn {
+  from {
+    transform: rotate(var(--conn-tip-rot)) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(var(--conn-tip-rot)) scale(1);
+    opacity: 1;
+  }
+}
+
+.steps-staggered.is-visible .step-card {
+  animation: stepCardIn 0.55s var(--ease-out) backwards;
+}
+
+.steps-staggered.is-visible .step-card__icon {
+  animation: stepIconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.steps-staggered.is-visible .step-card--2,
+.steps-staggered.is-visible .step-card--2 .step-card__icon {
+  animation-delay: 0.18s;
+}
+
+.steps-staggered.is-visible .step-card--3,
+.steps-staggered.is-visible .step-card--3 .step-card__icon {
+  animation-delay: 0.36s;
+}
+
+/* Connecteur courbe pointillé : arc en tirets (SVG masqué, teinte via
+   --color-teal-deep) qui entre par la gauche de la carte suivante */
+.step-card--2::before,
+.step-card--3::before {
+  content: "";
+  position: absolute;
+  left: -46px;
+  top: -26px;
+  z-index: 3;
+  width: 42px;
+  height: 46px;
+  background: var(--color-teal-deep);
+  -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 46"><path d="M1.25 0V21.25Q1.25 44.75 24.75 44.75H40.75" fill="none" stroke="black" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/></svg>')
+    center / 100% 100% no-repeat;
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 46"><path d="M1.25 0V21.25Q1.25 44.75 24.75 44.75H40.75" fill="none" stroke="black" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/></svg>')
+    center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pointe de flèche « › » à l'extrémité droite de la courbe */
+.step-card--2::after,
+.step-card--3::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 15px;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border-right: 2.5px solid var(--color-teal-deep);
+  border-bottom: 2.5px solid var(--color-teal-deep);
+  transform: rotate(var(--conn-tip-rot)) scale(0.3);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.steps-staggered.is-visible .step-card--2::before {
+  animation: stepArcIn 0.5s var(--ease-out) 0.5s both;
+}
+
+.steps-staggered.is-visible .step-card--2::after {
+  animation: stepTipIn 0.35s var(--ease-out) 0.82s both;
+}
+
+.steps-staggered.is-visible .step-card--3::before {
+  animation: stepArcIn 0.5s var(--ease-out) 0.95s both;
+}
+
+.steps-staggered.is-visible .step-card--3::after {
+  animation: stepTipIn 0.35s var(--ease-out) 1.27s both;
+}
+
 @media (max-width: 767px) {
   .step-card {
     width: 100%;
     justify-self: stretch;
+  }
+
+  .step-card--2::before,
+  .step-card--3::before {
+    left: 18px;
+    top: -24px;
+    width: 24px;
+    height: 30px;
+    -webkit-mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30"><path d="M1.25 0V9Q1.25 28.75 21 28.75H22.75" fill="none" stroke="black" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/></svg>');
+    mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30"><path d="M1.25 0V9Q1.25 28.75 21 28.75H22.75" fill="none" stroke="black" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/></svg>');
+  }
+
+  .step-card--2::after,
+  .step-card--3::after {
+    left: 38px;
+    top: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps-staggered .step-card,
+  .steps-staggered .step-card::before,
+  .steps-staggered .step-card::after,
+  .steps-staggered .step-card__icon {
+    animation: none !important;
+    animation-delay: 0s !important;
+  }
+
+  .step-card--2::before,
+  .step-card--3::before {
+    opacity: 1;
+    clip-path: none;
+  }
+
+  .step-card--2::after,
+  .step-card--3::after {
+    opacity: 1;
+    transform: rotate(var(--conn-tip-rot)) scale(1);
   }
 }
 
@@ -2515,4 +2671,611 @@ p {
   .site-footer__nav {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* --------------------------------------------------------------------------
+   19. Enhancements — Animations, Interactive Role Tabs, 12-Screen Looping
+       Narrative Stage, KPI Impact Strip & Connected Security Hub
+   -------------------------------------------------------------------------- */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -40; }
+}
+
+.floating-widget--top {
+  animation: floatSlow 5.8s ease-in-out infinite;
+}
+
+.floating-widget--left {
+  animation: floatDelayed 6.4s ease-in-out infinite;
+}
+
+.floating-widget--right {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.hero-frame-img {
+  transition: opacity 220ms ease;
+}
+
+/* Interactive Role Ribbon Buttons under Hero */
+.role-ribbon__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-night);
+  background: var(--color-off-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.role-ribbon__btn:hover {
+  border-color: var(--color-teal-deep);
+  background: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.role-ribbon__btn.is-active {
+  background: var(--color-teal-deep);
+  border-color: var(--color-teal-deep);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.role-ribbon__btn.is-active .role-ribbon__dot {
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.28);
+}
+
+/* Interactive Screen Switcher Pills inside Each Feature Section */
+.feature__panel {
+  position: relative;
+  z-index: 1;
+}
+
+.feature__screen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 3;
+}
+
+.feature__screen-tab {
+  padding: 0.38rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-grey);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.feature__screen-tab:hover {
+  color: var(--color-night);
+  border-color: var(--color-border-strong);
+}
+
+.feature__screen-tab.is-active {
+  color: var(--color-white);
+  background: var(--color-teal-deep);
+  border-color: var(--color-teal-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature__caption-bar {
+  margin-top: 0.65rem;
+  max-width: 64%;
+  padding: 0.6rem 0.95rem;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-grey);
+  position: relative;
+  z-index: 2;
+}
+
+.feature--reverse .feature__caption-bar {
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  .feature__caption-bar {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+
+.feature__caption-bar strong {
+  color: var(--color-night);
+  font-weight: 700;
+}
+
+/* Full-Width KPI Impact Banner (Genomos Section 3 Style) */
+.impact-banner {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 5.5vw, 4.5rem);
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgb(232 185 84 / 0.16), transparent 60%),
+    linear-gradient(135deg, var(--color-teal-darker) 0%, var(--color-night) 100%);
+  color: var(--color-white);
+}
+
+.impact-banner__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.impact-banner__copy h2 {
+  color: var(--color-white);
+  margin-top: var(--space-xs);
+}
+
+.impact-banner__copy p {
+  color: rgb(246 248 250 / 0.78);
+  margin-top: var(--space-sm);
+}
+
+.impact-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.impact-kpi {
+  padding: 1.35rem 1rem;
+  text-align: center;
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+}
+
+.impact-kpi__value {
+  display: block;
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.impact-kpi__label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: rgb(246 248 250 / 0.85);
+  line-height: 1.35;
+}
+
+@media (max-width: 960px) {
+  .impact-banner__grid {
+    grid-template-columns: 1fr;
+  }
+  .impact-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Dual-Mode Switcher & 12-Screen Looping Narrative Stage in #demonstration */
+.demo-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 2;
+}
+
+.demo-mode-tabs {
+  display: inline-flex;
+  padding: 0.25rem;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 599px) {
+  .demo-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .demo-mode-tab {
+    flex: 1 1 45%;
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+.demo-mode-tab {
+  padding: 0.45rem 1.05rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.78);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.demo-mode-tab.is-active {
+  background: var(--color-accent);
+  color: var(--color-night);
+  box-shadow: var(--shadow-sm);
+}
+
+.narrative-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.narrative-ctrl-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+
+.narrative-ctrl-btn:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.narrative-scene-pills {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 2;
+}
+
+.narrative-scene-pill {
+  padding: 0.32rem 0.72rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.narrative-scene-pill:hover {
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.14);
+}
+
+.narrative-scene-pill.is-active {
+  color: var(--color-night);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Studio Canvas inside #video-cinema for the 12-Screen Real Capture Loop */
+.narrative-studio {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(219 234 254 / 0.75), transparent 50%),
+    radial-gradient(circle at 82% 80%, rgb(253 245 226 / 0.75), transparent 50%),
+    #EFEFF2;
+  overflow: hidden;
+}
+
+.narrative-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.narrative-slot {
+  position: absolute;
+  top: 4.5%;
+  left: 4.5%;
+  width: 91%;
+  height: 82%;
+  background: var(--color-white);
+  border-radius: 14px;
+  box-shadow:
+    0 28px 64px -14px rgb(16 35 63 / 0.24),
+    0 0 0 1px rgb(16 35 63 / 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 440ms ease;
+}
+
+.narrative-slot__viewport {
+  flex: 1;
+  overflow: hidden;
+  background: #F5F7FA;
+}
+
+.narrative-slot__scroll {
+  width: 100%;
+  will-change: transform;
+  transition: transform 1450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.narrative-slot__scroll img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.narrative-caption-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1.15rem;
+  max-width: 92%;
+  background: rgb(16 35 63 / 0.92);
+  backdrop-filter: blur(12px);
+  color: var(--color-white);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.25);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.narrative-caption-pill__step {
+  padding: 0.14rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--color-night);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.narrative-caption-pill__tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-right: 0.55rem;
+  border-right: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.narrative-caption-pill__text {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bouton « Agrandir » sur les captures (fonctionnalités + aperçu animé) */
+.media-zoom {
+  position: absolute;
+  top: 3.2rem;
+  right: 0.7rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: rgb(16 35 63 / 0.85);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.media-zoom:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.media-zoom:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.media-zoom--stage {
+  top: 3rem;
+  right: 6%;
+}
+
+/* Visionneuse plein écran (dialog natif) */
+.lightbox {
+  width: min(1200px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: 0 40px 90px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgb(8 18 30 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox__body {
+  max-height: 78vh;
+  overflow: auto;
+}
+
+.lightbox__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.lightbox__caption {
+  font-size: 0.8rem;
+  color: var(--color-grey);
+}
+
+.lightbox__close {
+  padding: 0.35rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-night);
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.lightbox__close:hover {
+  background: var(--color-teal-soft);
+}
+
+.impact-banner__note {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: rgb(246 248 250 / 0.55);
+}
+
+/* Aperçu animé : lisibilité mobile */
+@media (max-width: 699px) {
+  .narrative-studio {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .narrative-stage {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+    flex-shrink: 0;
+  }
+
+  .narrative-caption-pill {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid rgb(16 35 63 / 0.12);
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .narrative-caption-pill__text {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+
+  /* Chrome de navigateur allégé sur petit écran */
+  .narrative-slot .browser-frame__bar {
+    padding: 0.35rem 0.55rem;
+    gap: 4px;
+  }
+
+  .narrative-slot .browser-frame__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .narrative-slot .browser-frame__url {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.5rem;
+  }
+
+  .media-zoom--stage {
+    top: 2.2rem;
+    right: 5.5%;
+  }
+}
+
+/* Connected Governance Visual inside #securite (Genomos Section 5) */
+.trust-AuditPreview {
+  margin-top: var(--space-md);
+  position: relative;
+  padding: 0.55rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.trust-AuditPreview img {
+  border-radius: 10px;
+}
+
+.trust-AuditPreview__pill {
+  position: absolute;
+  left: 50%;
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-teal-deep);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
 }

@@ -69,7 +69,6 @@
           <li><a class="site-nav__link" href="#solution">La solution</a></li>
           <li><a class="site-nav__link" href="#fonctionnalites">Fonctionnalités</a></li>
           <li><a class="site-nav__link" href="#demonstration">Démonstration</a></li>
-          <li><a class="site-nav__link" href="#temoignages">Témoignages</a></li>
           <li><a class="site-nav__link" href="#faq">FAQ</a></li>
           <li class="site-nav__actions-mobile">
             <a
@@ -106,13 +105,6 @@
          HERO — Centré immersif + vitrine tableau de bord débordante
          ============================================================ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__backdrop" aria-hidden="true">
-        <span class="hero__stripe hero__stripe--left"></span>
-        <span class="hero__stripe hero__stripe--left-sm"></span>
-        <span class="hero__stripe hero__stripe--right"></span>
-        <span class="hero__stripe hero__stripe--right-sm"></span>
-      </div>
-
       <div class="container hero__center">
         <div class="hero__copy reveal">
           <div class="hero__pill">
@@ -121,14 +113,14 @@
           </div>
 
           <h1 id="hero-title">
-            Simplifiez la gestion des
-            <span class="hero__title-accent">commandes ambulatoires.</span>
+            Vos dotations hospitalières,
+            <span class="hero__title-accent">de la commande à la facturation.</span>
           </h1>
 
           <p class="lead hero__lead">
-            EliorSupply facilite la gestion des commandes de dotation hospitalière
-            et accompagne les équipes soignantes, les responsables de cuisine et
-            les administrateurs dans leur organisation quotidienne.
+            Reliez les équipes soignantes, la cuisine centrale et la diététique
+            dans un même outil : commandes, préparation, suivi et exports de
+            facturation.
           </p>
 
           <div class="hero__actions">
@@ -138,14 +130,28 @@
                 <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
-            <a class="btn btn--ghost-light btn--lg" href="#demonstration" data-video-jump="0">
+            <a class="btn btn--ghost-light btn--lg" href="#demonstration">
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-                <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <path d="M8.2 6.8l5.2 3.2-5.2 3.2V6.8z" fill="currentColor" />
+                <rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
-              Voir la démo vidéo (1:38)
+              Explorer les écrans réels
             </a>
           </div>
+
+          <a
+            class="hero__video-link"
+            href="#demonstration"
+            data-video-jump="0"
+          >
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8.2 6.4l5 3.6-5 3.6V6.4z" fill="currentColor" />
+            </svg>
+            Voir la vidéo complète (1 min 38)
+          </a>
 
           <p class="hero__reassurance">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -170,9 +176,11 @@
               <span class="browser-frame__dot browser-frame__dot--red"></span>
               <span class="browser-frame__dot browser-frame__dot--amber"></span>
               <span class="browser-frame__dot browser-frame__dot--green"></span>
-              <span class="browser-frame__url">eliorsupply — tableau de bord</span>
+              <span class="browser-frame__url" id="hero-browser-url">eliorsupply — tableau de bord infirmière (cardiologie)</span>
             </div>
             <img
+              class="hero-frame-img"
+              id="hero-browser-img"
               src="assets/images/hero-dashboard.webp"
               alt="Tableau de bord EliorSupply : commandes récentes, actions rapides et statistiques du mois"
               width="1600"
@@ -186,8 +194,8 @@
             <div class="floating-widget__row">
               <span class="floating-widget__dot floating-widget__dot--gold"></span>
               <div class="floating-widget__lines">
-                <span class="floating-widget__title">4 profils métier</span>
-                <span class="floating-widget__sub">Infirmière · Cuisine · Diététicienne · Admin</span>
+                <span class="floating-widget__title">Bonjour, Marie ! · Cardiologie</span>
+                <span class="floating-widget__sub">9 commandes · 224 articles · 4 créneaux/j</span>
               </div>
             </div>
             <div class="floating-widget__pills">
@@ -199,16 +207,16 @@
           </div>
 
           <div class="floating-widget floating-widget--left" aria-hidden="true">
-            <span class="floating-widget__badge">Étapes de commande</span>
-            <p class="floating-widget__title">Suivi pas à pas</p>
+            <span class="floating-widget__badge">Activité hebdomadaire</span>
+            <p class="floating-widget__title">789,10 € TTC à facturer</p>
             <div class="floating-bars">
-              <span class="floating-bars__bar" style="--h: 42%"></span>
-              <span class="floating-bars__bar" style="--h: 68%"></span>
-              <span class="floating-bars__bar" style="--h: 55%"></span>
+              <span class="floating-bars__bar" style="--h: 46%"></span>
+              <span class="floating-bars__bar" style="--h: 72%"></span>
+              <span class="floating-bars__bar" style="--h: 58%"></span>
               <span class="floating-bars__bar floating-bars__bar--accent" style="--h: 88%"></span>
               <span class="floating-bars__bar floating-bars__bar--accent" style="--h: 100%"></span>
             </div>
-            <span class="floating-widget__sub">Réception → Préparation → Livraison</span>
+            <span class="floating-widget__sub">5 services actifs · 29 commandes suivies</span>
           </div>
 
           <div class="floating-widget floating-widget--right" aria-hidden="true">
@@ -219,33 +227,68 @@
               </svg>
             </div>
             <div class="floating-widget__lines">
-              <span class="floating-widget__title">Vue Kanban cuisine</span>
-              <span class="floating-widget__sub">Suivi des étapes de traitement</span>
+              <span class="floating-widget__title">File cuisine temps réel</span>
+              <span class="floating-widget__sub">7 nouvelles · 2 en prép. · Actualisation 10s</span>
             </div>
           </div>
         </div>
 
-        <!-- Bandeau des 4 espaces métiers sous le tableau de bord -->
-        <div class="role-ribbon reveal" aria-label="Quatre espaces métiers dédiés">
-          <p class="role-ribbon__label">Quatre espaces connectés au sein de l'établissement</p>
+        <!-- Bandeau interactif des 4 espaces métiers sous le tableau de bord -->
+        <div class="role-ribbon reveal" aria-label="Prévisualiser les quatre espaces métiers dédiés">
+          <p class="role-ribbon__label">Cliquez sur un profil pour prévisualiser son interface réelle</p>
           <ul class="role-ribbon__list" role="list">
-            <li class="role-ribbon__item">
-              <span class="role-ribbon__dot role-ribbon__dot--teal" aria-hidden="true"></span>
-              <span>Équipes soignantes</span>
+            <li>
+              <button
+                type="button"
+                class="role-ribbon__btn is-active"
+                data-hero-src="assets/images/hero-dashboard.webp"
+                data-hero-url="eliorsupply — tableau de bord infirmière (cardiologie)"
+                data-hero-alt="Tableau de bord Infirmière : commandes Cardiologie, actions rapides et statistiques"
+              >
+                <span class="role-ribbon__dot role-ribbon__dot--teal" aria-hidden="true"></span>
+                <span>Équipes soignantes</span>
+              </button>
             </li>
-            <li class="role-ribbon__item">
-              <span class="role-ribbon__dot role-ribbon__dot--gold" aria-hidden="true"></span>
-              <span>Responsables Cuisine</span>
+            <li>
+              <button
+                type="button"
+                class="role-ribbon__btn"
+                data-hero-src="assets/images/feature-kitchen.webp"
+                data-hero-url="eliorsupply — file de commandes en cuisine centrale"
+                data-hero-alt="File de commandes Responsable Cuisine : tri prioritaire, urgences et actions"
+              >
+                <span class="role-ribbon__dot role-ribbon__dot--gold" aria-hidden="true"></span>
+                <span>Responsables Cuisine</span>
+              </button>
             </li>
-            <li class="role-ribbon__item">
-              <span class="role-ribbon__dot role-ribbon__dot--blue" aria-hidden="true"></span>
-              <span>Suivi Diététique</span>
+            <li>
+              <button
+                type="button"
+                class="role-ribbon__btn"
+                data-hero-src="assets/images/feature-dietitian.webp"
+                data-hero-url="eliorsupply — rapports hebdomadaires &amp; facturation diététique"
+                data-hero-alt="Rapports hebdomadaires Diététicienne : 789,10 € à facturer sur 5 services actifs"
+              >
+                <span class="role-ribbon__dot role-ribbon__dot--blue" aria-hidden="true"></span>
+                <span>Suivi Diététique</span>
+              </button>
             </li>
-            <li class="role-ribbon__item">
-              <span class="role-ribbon__dot role-ribbon__dot--night" aria-hidden="true"></span>
-              <span>Administration &amp; Audit</span>
+            <li>
+              <button
+                type="button"
+                class="role-ribbon__btn"
+                data-hero-src="assets/images/feature-admin-audit.webp"
+                data-hero-url="eliorsupply — gouvernance &amp; journal des actions"
+                data-hero-alt="Journal des actions Administrateur : événements horodatés et export CSV"
+              >
+                <span class="role-ribbon__dot role-ribbon__dot--night" aria-hidden="true"></span>
+                <span>Administration &amp; Audit</span>
+              </button>
             </li>
           </ul>
+          <p class="hero__data-note">
+            Captures de l'application — données fictives de démonstration.
+          </p>
         </div>
       </div>
     </section>
@@ -403,42 +446,114 @@
         </div>
 
         <!-- Infirmière -->
-        <article class="feature reveal">
+        <article class="feature reveal" data-role-gallery>
           <div class="feature__copy">
-            <p class="feature__role">Infirmière</p>
-            <h3>Préparer et suivre les commandes</h3>
+            <p class="feature__role">Infirmière &amp; Cadres de soins</p>
+            <h3>Commander et renouveler la dotation du service en toute simplicité</h3>
             <p>
-              Un parcours de commande simple, inspiré des codes du e-commerce :
-              parcourir le catalogue, composer un panier, soumettre la demande
-              puis suivre son avancement.
+              Un parcours inspiré du e-commerce et pensé pour le rythme des
+              unités de soins : parcourir le catalogue illustré, choisir un
+              créneau horaire valide, soumettre la demande et télécharger le bon
+              PDF avec QR code.
             </p>
             <ul class="feature__list" role="list">
-              <li>Catalogue produits</li>
-              <li>Panier et passage de commande</li>
-              <li>Suivi des commandes en cours</li>
+              <li>Catalogue visuel de 20+ références avec stock en direct</li>
+              <li>Planification par créneau (08h–10h à 16h–18h) &amp; niveau d'urgence</li>
+              <li>Suivi horodaté pas à pas et relance en 1 clic</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir la solution
+              Découvrir l'espace Soins
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--teal">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Infirmière">
+              <button
+                type="button"
+                id="tab-nurse-1"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-nurse"
+                class="feature__screen-tab is-active"
+                data-screen-src="assets/images/feature-nurse.webp"
+                data-screen-url="eliorsupply — catalogue produits illustré"
+                data-screen-alt="Catalogue produits EliorSupply : recherche, filtres par famille et ajout au panier"
+                data-screen-caption="Catalogue dotation : filtres par famille (Alimentaire, Boissons, Médical) et ajout rapide au panier."
+              >01 · Catalogue</button>
+              <button
+                type="button"
+                id="tab-nurse-2"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-nurse"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/hero-dashboard.webp"
+                data-screen-url="eliorsupply — tableau de bord cardiologie"
+                data-screen-alt="Tableau de bord infirmière : commandes du service Cardiologie, statistiques et actions rapides"
+                data-screen-caption="Tableau de bord infirmier : 9 commandes passées, 224 articles et renouvellement en 1 clic."
+              >02 · Dashboard</button>
+              <button
+                type="button"
+                id="tab-nurse-3"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-nurse"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-nurse-checkout.webp"
+                data-screen-url="eliorsupply — planification &amp; créneaux de livraison"
+                data-screen-alt="Validation de commande : service de destination, créneaux horaires et niveau de priorité"
+                data-screen-caption="Validation de commande : sélection du service, contrôle des créneaux horaires et priorité (Standard, Urgent, Urgence)."
+              >03 · Créneaux &amp; Priorité</button>
+              <button
+                type="button"
+                id="tab-nurse-4"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-nurse"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-nurse-timeline.webp"
+                data-screen-url="eliorsupply — suivi commande &amp; bon PDF / QR"
+                data-screen-alt="Suivi de commande : timeline horodatée, ajustement cuisine et bon de livraison PDF"
+                data-screen-caption="Traçabilité de bout en bout : timeline horodatée, bandeau d'ajustement cuisine et bon de livraison PDF."
+              >04 · Suivi &amp; PDF</button>
+            </div>
+            <div
+              class="feature__panel"
+              id="panel-nurse"
+              role="tabpanel"
+              tabindex="0"
+              aria-labelledby="tab-nurse-1"
+            >
             <div class="feature__media">
               <div class="browser-frame__bar" aria-hidden="true">
                 <span class="browser-frame__dot browser-frame__dot--red"></span>
                 <span class="browser-frame__dot browser-frame__dot--amber"></span>
                 <span class="browser-frame__dot browser-frame__dot--green"></span>
-                <span class="browser-frame__url">catalogue produits — espace infirmière</span>
+                <span class="browser-frame__url" data-role-url>eliorsupply — catalogue produits illustré</span>
               </div>
               <img
+                data-role-img
                 src="assets/images/feature-nurse.webp"
                 alt="Catalogue produits EliorSupply : recherche, catégories et ajout au panier"
                 width="1600"
                 height="1000"
                 loading="lazy"
               />
+              <button type="button" class="media-zoom" data-zoom aria-label="Agrandir la capture">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <path d="M8 3.5H3.5V8M12 3.5h4.5V8M8 16.5H3.5V12M12 16.5h4.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Agrandir
+              </button>
+            </div>
+            <p class="feature__caption-bar" data-role-caption>
+              <strong>Capture réelle :</strong> Catalogue dotation : filtres par famille (Alimentaire, Boissons, Médical) et ajout rapide au panier.
+            </p>
             </div>
             <div class="feature__subcard" aria-hidden="true">
               <img
@@ -448,141 +563,320 @@
                 height="500"
                 loading="lazy"
               />
-              <span class="feature__subcard-caption">Suivi des commandes en temps réel</span>
+              <span class="feature__subcard-caption">Historique &amp; suivi en temps réel</span>
             </div>
           </div>
         </article>
 
         <!-- Responsable Cuisine -->
-        <article class="feature feature--reverse reveal">
+        <article class="feature feature--reverse reveal" data-role-gallery>
           <div class="feature__copy">
-            <p class="feature__role feature__role--amber">Responsable Cuisine</p>
-            <h3>Organiser le traitement des commandes</h3>
+            <p class="feature__role feature__role--amber">Responsable Cuisine &amp; Préparateur</p>
+            <h3>Une tour de contrôle temps réel pour absorber les pics d'activité</h3>
             <p>
-              Une vue d'ensemble des commandes à traiter, organisée par étapes,
-              pour répartir le travail et ajuster les préparations au quotidien.
+              File de commandes triée automatiquement par niveau d'urgence et
+              créneau de livraison, pointage numérique ligne à ligne sur
+              tablette, ajustement côte à côte sans altérer la demande initiale
+              et gestion des marges TTC.
             </p>
             <ul class="feature__list" role="list">
-              <li>Vue Kanban des commandes</li>
-              <li>Gestion des étapes de traitement et ajustements</li>
-              <li>Rapports d'activité</li>
+              <li>File prioritaire actualisée toutes les 10s + commandes manuelles</li>
+              <li>Ajustement côte à côte &amp; exemption de facturation motivée (DOT-009)</li>
+              <li>Checklist préparation numérique &amp; tarification planifiée (KITCHEN-011)</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir la solution
+              Découvrir l'espace Cuisine
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--amber">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Cuisine">
+              <button
+                type="button"
+                id="tab-cuisine-1"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-cuisine"
+                class="feature__screen-tab is-active"
+                data-screen-src="assets/images/feature-kitchen.webp"
+                data-screen-url="eliorsupply — file de commandes en cuisine centrale"
+                data-screen-alt="File de commandes cuisine : filtres, badges d'urgence et actions"
+                data-screen-caption="File prioritaire temps réel : 7 nouvelles commandes, 2 en préparation, badges URGENCE / URGENT et actions groupées."
+              >01 · File Prioritaire</button>
+              <button
+                type="button"
+                id="tab-cuisine-2"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-cuisine"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-kitchen-adjust.webp"
+                data-screen-url="eliorsupply — ajustement côte à côte &amp; facturation"
+                data-screen-alt="Ajustement de commande : demande initiale conservée et quantités ajustées"
+                data-screen-caption="Ajustement sans altération : commande originale conservée à gauche, quantités ajustées à droite et option Hors facturation."
+              >02 · Ajustement</button>
+              <button
+                type="button"
+                id="tab-cuisine-3"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-cuisine"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-kitchen-checklist.webp"
+                data-screen-url="eliorsupply — checklist numérique préparateur"
+                data-screen-alt="Checklist de préparation numérique : pointage article par article"
+                data-screen-caption="Checklist zéro papier : pointage article par article avec remarques de lot et validation de remise au service."
+              >03 · Checklist</button>
+              <button
+                type="button"
+                id="tab-cuisine-4"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-cuisine"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-kitchen-pricing.webp"
+                data-screen-url="eliorsupply — gestion produits, marges &amp; tarifs planifiés"
+                data-screen-alt="Gestion tarifaire : prix TTC, marges et revalorisation planifiée"
+                data-screen-caption="Gestion tarifaire TTC : calcul automatique des marges (17%) et revalorisation planifiée (4,90 € dès le 31/10/2026)."
+              >04 · Marges &amp; Prix</button>
+            </div>
+            <div
+              class="feature__panel"
+              id="panel-cuisine"
+              role="tabpanel"
+              tabindex="0"
+              aria-labelledby="tab-cuisine-1"
+            >
             <div class="feature__media">
               <div class="browser-frame__bar" aria-hidden="true">
                 <span class="browser-frame__dot browser-frame__dot--red"></span>
                 <span class="browser-frame__dot browser-frame__dot--amber"></span>
                 <span class="browser-frame__dot browser-frame__dot--green"></span>
-                <span class="browser-frame__url">file de commandes — espace cuisine</span>
+                <span class="browser-frame__url" data-role-url>eliorsupply — file de commandes en cuisine centrale</span>
               </div>
               <img
+                data-role-img
                 src="assets/images/feature-kitchen.webp"
                 alt="File de commandes côté cuisine : statuts, filtres, impression et ajustements"
                 width="1600"
                 height="1000"
                 loading="lazy"
               />
+              <button type="button" class="media-zoom" data-zoom aria-label="Agrandir la capture">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <path d="M8 3.5H3.5V8M12 3.5h4.5V8M8 16.5H3.5V12M12 16.5h4.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Agrandir
+              </button>
+            </div>
+            <p class="feature__caption-bar" data-role-caption>
+              <strong>Capture réelle :</strong> File prioritaire temps réel : 7 nouvelles commandes, 2 en préparation, badges URGENCE / URGENT et actions groupées.
+            </p>
             </div>
             <div class="feature__floating-badge" aria-hidden="true">
               <span class="feature__floating-dot"></span>
               <div>
-                <strong>Étapes Kanban</strong>
-                <span>En attente · En préparation · Livré</span>
+                <strong>Étapes &amp; Priorités</strong>
+                <span>Urgence · En préparation · Livré</span>
               </div>
             </div>
           </div>
         </article>
 
         <!-- Diététicienne -->
-        <article class="feature reveal">
+        <article class="feature reveal" data-role-gallery>
           <div class="feature__copy">
-            <p class="feature__role feature__role--blue">Diététicienne</p>
-            <h3>Accéder au suivi nutritionnel</h3>
+            <p class="feature__role feature__role--blue">Diététicienne &amp; Contrôle de gestion</p>
+            <h3>De la consommation par service à l'export comptable Excel en un clic</h3>
             <p>
-              Un espace dédié au suivi nutritionnel et à l'exploitation des
-              données de dotation : rapports, analyses et archives accessibles.
+              Analysez chaque semaine les dotations livrées (Alimentaire,
+              Non-Alimentaire, Alcool) par unité de soins, isolez les commandes
+              hors facturation avec leur motif et exportez un classeur Excel
+              multi-onglets prêt pour la comptabilité.
             </p>
             <ul class="feature__list" role="list">
-              <li>Rapports nutritionnels</li>
-              <li>Analyses de l'activité</li>
-              <li>Archives consultables</li>
+              <li>Graphiques comparatifs par service &amp; répartition par catégorie</li>
+              <li>Zoom granulaire par unité hospitalière (ex. Cardiologie · 220,30 €)</li>
+              <li>Export Excel (.xlsx) immédiat &amp; envoi hebdomadaire automatisé</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir la solution
+              Découvrir l'espace Diététique
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--blue">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Diététicienne">
+              <button
+                type="button"
+                id="tab-diet-1"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-diet"
+                class="feature__screen-tab is-active"
+                data-screen-src="assets/images/feature-dietitian.webp"
+                data-screen-url="eliorsupply — rapports hebdomadaires &amp; facturation"
+                data-screen-alt="Rapports hebdomadaires diététique : montants à facturer et répartition par catégorie"
+                data-screen-caption="Synthèse hebdomadaire : 11 commandes livrées, 5 services actifs, 789,10 € TTC à facturer et export Excel en 1 clic."
+              >01 · Vue Hebdomadaire (789,10 €)</button>
+              <button
+                type="button"
+                id="tab-diet-2"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-diet"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-dietitian-ward.webp"
+                data-screen-url="eliorsupply — détail granulaire service cardiologie"
+                data-screen-alt="Détail par service : dotations livrées en Cardiologie et ventilation quotidienne"
+                data-screen-caption="Contrôle de gestion par service : détail de chaque commande livrée en Cardiologie (220,30 € TTC) et ventilation quotidienne."
+              >02 · Détail par Service (Cardiologie)</button>
+            </div>
+            <div
+              class="feature__panel"
+              id="panel-diet"
+              role="tabpanel"
+              tabindex="0"
+              aria-labelledby="tab-diet-1"
+            >
             <div class="feature__media">
               <div class="browser-frame__bar" aria-hidden="true">
                 <span class="browser-frame__dot browser-frame__dot--red"></span>
                 <span class="browser-frame__dot browser-frame__dot--amber"></span>
                 <span class="browser-frame__dot browser-frame__dot--green"></span>
-                <span class="browser-frame__url">rapports hebdomadaires — diététique</span>
+                <span class="browser-frame__url" data-role-url>eliorsupply — rapports hebdomadaires &amp; facturation</span>
               </div>
               <img
+                data-role-img
                 src="assets/images/feature-dietitian.webp"
                 alt="Rapports hebdomadaires de la diététicienne : commandes traitées, montants à facturer et répartition par catégorie"
                 width="1600"
                 height="1000"
                 loading="lazy"
               />
+              <button type="button" class="media-zoom" data-zoom aria-label="Agrandir la capture">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <path d="M8 3.5H3.5V8M12 3.5h4.5V8M8 16.5H3.5V12M12 16.5h4.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Agrandir
+              </button>
+            </div>
+            <p class="feature__caption-bar" data-role-caption>
+              <strong>Capture réelle :</strong> Synthèse hebdomadaire : 11 commandes livrées, 5 services actifs, 789,10 € TTC à facturer et export Excel en 1 clic.
+            </p>
             </div>
             <div class="feature__floating-badge" aria-hidden="true">
               <span class="feature__floating-dot feature__floating-dot--blue"></span>
               <div>
-                <strong>Synthèse par service</strong>
-                <span>Répartition par catégories et archives</span>
+                <strong>Refacturation TTC</strong>
+                <span>51% Alimentaire · 49% Non-Alim.</span>
               </div>
             </div>
           </div>
         </article>
 
         <!-- Administrateur -->
-        <article class="feature feature--reverse reveal">
+        <article class="feature feature--reverse reveal" data-role-gallery>
           <div class="feature__copy">
-            <p class="feature__role feature__role--night">Administrateur</p>
-            <h3>Administrer la plateforme</h3>
+            <p class="feature__role feature__role--night">Administrateur &amp; Direction SIH</p>
+            <h3>Une gouvernance centralisée et un journal des actions horodaté</h3>
             <p>
-              La configuration du système et la gestion des accès sont réunies
-              dans une interface d'administration dédiée.
+              Gérez les comptes du personnel, le référentiel des services
+              hospitaliers (bâtiments, étages, médecins responsables), les
+              créneaux de livraison et le journal des actions horodaté.
             </p>
             <ul class="feature__list" role="list">
-              <li>Gestion des utilisateurs et des rôles</li>
-              <li>Configuration de la plateforme</li>
-              <li>Fonctions d'audit</li>
+              <li>Annuaire des utilisateurs, affectation des rôles et invitations</li>
+              <li>Référentiel des 8 services hospitaliers &amp; créneaux horaires</li>
+              <li>Journal des actions (100+ événements) consultable et exportable en CSV</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir la solution
+              Découvrir l'espace Administration
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--teal">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Administrateur">
+              <button
+                type="button"
+                id="tab-admin-1"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-admin"
+                class="feature__screen-tab is-active"
+                data-screen-src="assets/images/feature-admin.webp"
+                data-screen-url="eliorsupply — administration des utilisateurs et rôles"
+                data-screen-alt="Administration des utilisateurs : comptes, rôles et affectations par service"
+                data-screen-caption="Gestion des accès : 10 comptes collaborateurs répartis sur 5 rôles avec activation/désactivation immédiate."
+              >01 · Utilisateurs</button>
+              <button
+                type="button"
+                id="tab-admin-2"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-admin"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-admin-services.webp"
+                data-screen-url="eliorsupply — référentiel des services hospitaliers"
+                data-screen-alt="Référentiel des services hospitaliers : localisation, responsables et effectifs"
+                data-screen-caption="Référentiel hospitalier : 8 services configurés avec localisation (Bâtiment/Étage), responsable médical et effectifs."
+              >02 · Services Hospitaliers</button>
+              <button
+                type="button"
+                id="tab-admin-3"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-admin"
+                tabindex="-1"
+                class="feature__screen-tab"
+                data-screen-src="assets/images/feature-admin-audit.webp"
+                data-screen-url="eliorsupply — journal des actions horodaté"
+                data-screen-alt="Journal des actions : événements horodatés, recherche et export CSV"
+                data-screen-caption="Journal des actions : recherche instantanée par acteur ou commande, filtre par entité et export CSV."
+              >03 · Journal d'Audit</button>
+            </div>
+            <div
+              class="feature__panel"
+              id="panel-admin"
+              role="tabpanel"
+              tabindex="0"
+              aria-labelledby="tab-admin-1"
+            >
             <div class="feature__media">
               <div class="browser-frame__bar" aria-hidden="true">
                 <span class="browser-frame__dot browser-frame__dot--red"></span>
                 <span class="browser-frame__dot browser-frame__dot--amber"></span>
                 <span class="browser-frame__dot browser-frame__dot--green"></span>
-                <span class="browser-frame__url">administration — utilisateurs et rôles</span>
+                <span class="browser-frame__url" data-role-url>eliorsupply — administration des utilisateurs et rôles</span>
               </div>
               <img
+                data-role-img
                 src="assets/images/feature-admin.webp"
                 alt="Administration EliorSupply : gestion des utilisateurs, de leurs rôles et de leurs services"
                 width="1600"
                 height="1000"
                 loading="lazy"
               />
+              <button type="button" class="media-zoom" data-zoom aria-label="Agrandir la capture">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <path d="M8 3.5H3.5V8M12 3.5h4.5V8M8 16.5H3.5V12M12 16.5h4.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Agrandir
+              </button>
+            </div>
+            <p class="feature__caption-bar" data-role-caption>
+              <strong>Capture réelle :</strong> Gestion des accès : 10 comptes collaborateurs répartis sur 5 rôles avec activation/désactivation immédiate.
+            </p>
             </div>
             <div class="feature__subcard feature__subcard--left" aria-hidden="true">
               <img
@@ -592,10 +886,50 @@
                 height="500"
                 loading="lazy"
               />
-              <span class="feature__subcard-caption">Journal d'audit des actions</span>
+              <span class="feature__subcard-caption">Journal des actions horodaté</span>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BANDEAU IMPACT OPÉRATIONNEL (Inspiré maquette Genomos)
+         ============================================================ -->
+    <section class="impact-banner" aria-label="Indicateurs clés de la plateforme">
+      <div class="container impact-banner__grid">
+        <div class="impact-banner__copy reveal">
+          <p class="eyebrow eyebrow--on-dark">Impact opérationnel</p>
+          <h2>Gagnez un temps précieux en réunissant soins, cuisine et diététique</h2>
+          <p>
+            Une base transactionnelle unique où chaque commande, chaque
+            ajustement et chaque prix unitaire TTC est synchronisé sans
+            ressaisie.
+          </p>
+        </div>
+
+        <ul class="impact-kpis reveal" role="list">
+          <li class="impact-kpi">
+            <span class="impact-kpi__value">1 clic</span>
+            <span class="impact-kpi__label">Renouvellement d'une dotation récurrente</span>
+          </li>
+          <li class="impact-kpi">
+            <span class="impact-kpi__value">10 s</span>
+            <span class="impact-kpi__label">Rafraîchissement automatique de la file cuisine</span>
+          </li>
+          <li class="impact-kpi">
+            <span class="impact-kpi__value">TTC</span>
+            <span class="impact-kpi__label">Prix figés à la commande &amp; actions horodatées</span>
+          </li>
+          <li class="impact-kpi">
+            <span class="impact-kpi__value">8</span>
+            <span class="impact-kpi__label">Services hospitaliers configurés</span>
+          </li>
+        </ul>
+
+        <p class="impact-banner__note">
+          Chiffres et captures issus d'un jeu de données de démonstration.
+        </p>
       </div>
     </section>
 
@@ -608,13 +942,45 @@
           <p class="eyebrow eyebrow--on-dark">Démonstration interactive</p>
           <h2 id="demo-video-title">Découvrez EliorSupply en action</h2>
           <p class="lead">
-            Parcourez la captation réelle de l'application en ligne ou accédez
-            directement à l'espace métier qui vous intéresse.
+            Un aperçu animé construit à partir des captures réelles de
+            l'application — données fictives de démonstration — ou la captation
+            vidéo complète de 1 min 38.
           </p>
         </div>
 
         <div class="video-showcase reveal">
           <div class="video-showcase__glow" aria-hidden="true"></div>
+
+          <!-- Barre de sélection du mode : Aperçu animé (captures réelles) vs Vidéo MP4 -->
+          <div class="demo-mode-bar">
+            <div class="demo-mode-tabs" role="tablist" aria-label="Mode de démonstration">
+              <button
+                type="button"
+                role="tab"
+                class="demo-mode-tab is-active"
+                id="mode-tab-narrative"
+                aria-selected="true"
+                aria-controls="narrative-studio"
+              >✦ Aperçu animé (captures réelles)</button>
+              <button
+                type="button"
+                role="tab"
+                class="demo-mode-tab"
+                id="mode-tab-video"
+                aria-selected="false"
+                aria-controls="video-mp4-frame"
+                tabindex="-1"
+              >▶ Vidéo complète (1 min 38 · MP4)</button>
+            </div>
+
+            <div class="narrative-controls" id="narrative-controls">
+              <button type="button" class="narrative-ctrl-btn" id="narrative-play-btn">Pause</button>
+              <button type="button" class="narrative-ctrl-btn" id="narrative-prev-btn" aria-label="Capture précédente">◀</button>
+              <button type="button" class="narrative-ctrl-btn" id="narrative-next-btn" aria-label="Capture suivante">▶</button>
+            </div>
+          </div>
+
+          <div class="narrative-scene-pills" id="narrative-scene-pills" role="group" aria-label="Accès direct aux 12 écrans réels"></div>
 
           <div class="video-cinema" id="video-cinema" data-playing="false">
             <div class="video-cinema__topbar">
@@ -625,12 +991,70 @@
               </div>
               <div class="video-cinema__status">
                 <span class="video-cinema__live-dot" aria-hidden="true"></span>
-                <span id="video-current-chapter">Parcours complet — 4 profils métiers</span>
+                <span id="video-current-chapter">01 / 12 · Portail Multi-Profils</span>
               </div>
-              <span class="video-cinema__duration">1 min 38 · Sous-titré FR</span>
+              <span class="video-cinema__duration" id="video-topbar-meta">Aperçu animé · Captures réelles (démo)</span>
             </div>
 
-            <div class="video-frame">
+            <!-- MODE A : Aperçu animé des captures réelles (données de démo) -->
+            <div
+              class="narrative-studio"
+              id="narrative-studio"
+              role="tabpanel"
+              aria-labelledby="mode-tab-narrative"
+            >
+              <div class="narrative-stage" id="narrative-stage">
+                <div class="narrative-slot" id="narrative-slot-0">
+                  <div class="browser-frame__bar" aria-hidden="true">
+                    <span class="browser-frame__dot browser-frame__dot--red"></span>
+                    <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                    <span class="browser-frame__dot browser-frame__dot--green"></span>
+                    <span class="browser-frame__url" id="narrative-url-0">eliorsupply — portail multi-profils</span>
+                  </div>
+                  <div class="narrative-slot__viewport">
+                    <div class="narrative-slot__scroll" id="narrative-scroll-0">
+                      <img id="narrative-img-0" src="assets/images/feature-role-portal.webp" alt="Portail multi-profils EliorSupply : quatre espaces métiers dédiés" width="1600" height="1000" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="narrative-slot" id="narrative-slot-1" style="transform: translate3d(118%, 0, 0) scale(0.86); opacity: 0;">
+                  <div class="browser-frame__bar" aria-hidden="true">
+                    <span class="browser-frame__dot browser-frame__dot--red"></span>
+                    <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                    <span class="browser-frame__dot browser-frame__dot--green"></span>
+                    <span class="browser-frame__url" id="narrative-url-1">eliorsupply — tableau de bord infirmière</span>
+                  </div>
+                  <div class="narrative-slot__viewport">
+                    <div class="narrative-slot__scroll" id="narrative-scroll-1">
+                      <img id="narrative-img-1" src="assets/images/full-nurse-dashboard.webp" alt="Tableau de bord infirmière : commandes récentes et statistiques du mois" width="1600" height="1000" />
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="media-zoom media-zoom--stage" data-zoom-narrative aria-label="Agrandir la capture affichée">
+                  <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                    <path d="M8 3.5H3.5V8M12 3.5h4.5V8M8 16.5H3.5V12M12 16.5h4.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Agrandir
+                </button>
+              </div>
+
+              <div class="narrative-caption-pill" aria-live="polite">
+                <span class="narrative-caption-pill__step" id="narrative-cap-step">01 / 12</span>
+                <span class="narrative-caption-pill__tag" id="narrative-cap-tag">PORTAIL MULTI-PROFILS</span>
+                <span class="narrative-caption-pill__text" id="narrative-cap-text">Un espace de travail dédié pour chaque métier de l’hôpital.</span>
+              </div>
+            </div>
+
+            <!-- MODE B : Lecteur Vidéo HTML5 (1 min 38 · demo.mp4) -->
+            <div
+              class="video-frame"
+              id="video-mp4-frame"
+              role="tabpanel"
+              aria-labelledby="mode-tab-video"
+              hidden
+            >
               <!-- Captation réelle de l'application en production.
                    Pour remplacer la vidéo : déposer un nouveau
                    assets/videos/demo.mp4 (16:9, H.264) et mettre à jour
@@ -676,7 +1100,7 @@
             </div>
           </div>
 
-          <!-- Barre de chapitres interactifs synchronisée avec la vidéo -->
+          <!-- Barre de chapitres interactifs synchronisée avec le parcours animé et la vidéo -->
           <div
             class="video-chapters"
             role="group"
@@ -687,15 +1111,16 @@
               class="video-chapter is-active"
               data-chapter-start="3.5"
               data-chapter-end="34.8"
+              data-narrative-scene="1"
               data-chapter-label="Profil Infirmière — Catalogue, panier et suivi"
               aria-current="step"
             >
               <div class="video-chapter__head">
                 <span class="video-chapter__badge video-chapter__badge--teal">01 · Infirmière</span>
-                <span class="video-chapter__time">00:03</span>
+                <span class="video-chapter__time">Écrans 01–05</span>
               </div>
               <strong class="video-chapter__title">Commande &amp; suivi</strong>
-              <span class="video-chapter__desc">Dashboard, catalogue, panier, créneau et suivi</span>
+              <span class="video-chapter__desc">Dashboard, catalogue, panier, créneau et bon PDF</span>
               <span class="video-chapter__progress" aria-hidden="true">
                 <span class="video-chapter__progress-bar"></span>
               </span>
@@ -706,14 +1131,15 @@
               class="video-chapter"
               data-chapter-start="34.8"
               data-chapter-end="62.4"
+              data-narrative-scene="5"
               data-chapter-label="Profil Responsable Cuisine — File de commandes et préparation"
             >
               <div class="video-chapter__head">
                 <span class="video-chapter__badge video-chapter__badge--amber">02 · Cuisine</span>
-                <span class="video-chapter__time">00:35</span>
+                <span class="video-chapter__time">Écrans 06–09</span>
               </div>
-              <strong class="video-chapter__title">Traitement &amp; Kanban</strong>
-              <span class="video-chapter__desc">File de commandes, ajustements, checklist et marges</span>
+              <strong class="video-chapter__title">Traitement &amp; Tarifs</strong>
+              <span class="video-chapter__desc">File prioritaire, ajustement, checklist et marges TTC</span>
               <span class="video-chapter__progress" aria-hidden="true">
                 <span class="video-chapter__progress-bar"></span>
               </span>
@@ -724,14 +1150,15 @@
               class="video-chapter"
               data-chapter-start="62.4"
               data-chapter-end="78.3"
+              data-narrative-scene="9"
               data-chapter-label="Profil Diététicienne — Rapports hebdomadaires et analyses"
             >
               <div class="video-chapter__head">
                 <span class="video-chapter__badge video-chapter__badge--blue">03 · Diététicienne</span>
-                <span class="video-chapter__time">01:02</span>
+                <span class="video-chapter__time">Écrans 10–11</span>
               </div>
-              <strong class="video-chapter__title">Suivi nutritionnel</strong>
-              <span class="video-chapter__desc">Rapports hebdomadaires et répartition par service</span>
+              <strong class="video-chapter__title">Suivi &amp; Facturation</strong>
+              <span class="video-chapter__desc">Rapports hebdomadaires (789,10 €) et zoom par service</span>
               <span class="video-chapter__progress" aria-hidden="true">
                 <span class="video-chapter__progress-bar"></span>
               </span>
@@ -742,14 +1169,15 @@
               class="video-chapter"
               data-chapter-start="78.3"
               data-chapter-end="98.5"
+              data-narrative-scene="11"
               data-chapter-label="Profil Administrateur — Utilisateurs, services et audit"
             >
               <div class="video-chapter__head">
                 <span class="video-chapter__badge video-chapter__badge--purple">04 · Administrateur</span>
-                <span class="video-chapter__time">01:18</span>
+                <span class="video-chapter__time">Écran 12</span>
               </div>
               <strong class="video-chapter__title">Administration &amp; audit</strong>
-              <span class="video-chapter__desc">Utilisateurs, rôles, services et journal d'audit</span>
+              <span class="video-chapter__desc">Utilisateurs, 8 services hospitaliers et journal des actions</span>
               <span class="video-chapter__progress" aria-hidden="true">
                 <span class="video-chapter__progress-bar"></span>
               </span>
@@ -820,8 +1248,8 @@
           </p>
         </div>
 
-        <ol class="steps-staggered" role="list">
-          <li class="step-card step-card--1 reveal">
+        <ol class="steps-staggered reveal" role="list">
+          <li class="step-card step-card--1">
             <span class="step-card__icon step-card__icon--teal" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22">
                 <path d="M6 6h15l-1.5 8.5h-12L6 3.5H3.5" fill="none"
@@ -837,7 +1265,7 @@
             </div>
           </li>
 
-          <li class="step-card step-card--2 reveal">
+          <li class="step-card step-card--2">
             <span class="step-card__icon step-card__icon--amber" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22">
                 <path d="M4 6h4.5v12H4zM9.8 6h4.5v12H9.8zM15.6 6H20v12h-4.4z"
@@ -851,7 +1279,7 @@
             </div>
           </li>
 
-          <li class="step-card step-card--3 reveal">
+          <li class="step-card step-card--3">
             <span class="step-card__icon step-card__icon--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22">
                 <path d="M4 19V9M10 19V5M16 19v-8M21 19H3" fill="none"
@@ -868,9 +1296,11 @@
     </section>
 
     <!-- ============================================================
-         TÉMOIGNAGES
+         TÉMOIGNAGES — section masquée en attendant des retours validés.
+         Pour la réactiver : retirer l'attribut `hidden` ci-dessous et
+         rétablir les liens « Témoignages » dans la navigation et le footer.
          ============================================================ -->
-    <section class="section" id="temoignages" aria-labelledby="testimonials-title">
+    <section class="section" id="temoignages" aria-labelledby="testimonials-title" hidden>
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Témoignages</p>
@@ -955,10 +1385,22 @@
           <p class="eyebrow">Confiance &amp; sécurité</p>
           <h2 id="trust-title">Une solution pensée pour les environnements exigeants</h2>
           <p class="lead">
-            Cette page présente uniquement les caractéristiques confirmées du
-            produit. Les détails techniques et contractuels sont partagés lors
-            des échanges avec l'équipe.
+            Chaque action critique — création de commande, changement de statut,
+            ajustement de stock ou modification tarifaire — est consignée dans
+            un journal des actions horodaté, consultable et exportable en CSV.
           </p>
+          <div class="trust-AuditPreview">
+            <img
+              src="assets/images/feature-admin-audit.webp"
+              alt="Aperçu du journal des actions horodaté EliorSupply"
+              width="800"
+              height="500"
+              loading="lazy"
+            />
+            <span class="trust-AuditPreview__pill">
+              Journal des actions horodaté
+            </span>
+          </div>
           <a class="btn btn--accent" href="#demo">
             Échanger avec l'équipe
             <span class="btn__icon-circle" aria-hidden="true">
@@ -1069,7 +1511,7 @@
               <p>
                 Quatre profils : Administrateur (configuration et gestion des
                 utilisateurs), Infirmière (commandes), Responsable Cuisine
-                (traitement) et Diététicienne (suivi nutritionnel et rapports).
+                (traitement) et Diététicienne (suivi des dotations et rapports).
               </p>
             </div>
           </details>
@@ -1088,7 +1530,8 @@
             <div class="faq__answer">
               <p>
                 Chaque commande affiche un statut suivi dans l'espace utilisateur.
-                Côté cuisine, une vue Kanban organise le traitement par étapes.
+                Côté cuisine, une file de commandes priorisée organise le
+                traitement par étapes.
               </p>
             </div>
           </details>
@@ -1096,18 +1539,19 @@
             <summary>Quelles fonctionnalités sont disponibles pour la restauration ?</summary>
             <div class="faq__answer">
               <p>
-                Le profil Responsable Cuisine dispose d'une vue Kanban des
-                commandes, de la gestion des étapes de traitement, d'ajustements
+                Le profil Responsable Cuisine dispose d'une file de commandes
+                priorisée, de la gestion des étapes de traitement, d'ajustements
                 et de rapports d'activité.
               </p>
             </div>
           </details>
           <details class="faq__item reveal">
-            <summary>Existe-t-il des rapports nutritionnels ?</summary>
+            <summary>Existe-t-il des rapports de suivi de l'activité ?</summary>
             <div class="faq__answer">
               <p>
                 Oui. L'espace Diététicienne donne accès à des rapports
-                nutritionnels, des analyses et des archives consultables.
+                hebdomadaires de dotation et de facturation, des analyses par
+                service et des exports Excel.
               </p>
             </div>
           </details>
@@ -1320,7 +1764,6 @@
             <li><a href="#solution">La solution</a></li>
             <li><a href="#fonctionnalites">Fonctionnalités</a></li>
             <li><a href="#demonstration">Démonstration</a></li>
-            <li><a href="#temoignages">Témoignages</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -1363,5 +1806,16 @@
       <p>© 2026 EliorSupply — Tous droits réservés.</p>
     </div>
   </footer>
+
+  <!-- Visionneuse plein écran pour les captures réelles -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__body">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox__bar">
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+      <button type="button" class="lightbox__close" id="lightbox-close">Fermer</button>
+    </div>
+  </dialog>
 </body>
 </html>
