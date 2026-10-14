@@ -636,35 +636,6 @@ p {
   color: var(--color-white);
 }
 
-/* Badge pilule d'annonce en haut du Hero (inspiré maquette 2) */
-.hero__pill {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-xs);
-  padding: 0.3rem 0.85rem 0.3rem 0.4rem;
-  font-size: 0.8rem;
-  color: rgb(255 255 255 / 0.9);
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: var(--radius-pill);
-}
-
-.hero__pill-tag {
-  padding: 0.18rem 0.6rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-night);
-  background: var(--color-accent);
-  border-radius: var(--radius-pill);
-}
-
-.hero__pill-text {
-  font-weight: 500;
-  padding-inline: 0.25rem;
-}
-
 .hero__copy h1 {
   color: var(--color-white);
   max-width: none;
