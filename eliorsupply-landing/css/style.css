@@ -687,31 +687,6 @@ p {
   margin-top: var(--space-2xs);
 }
 
-.hero__video-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2xs);
-  margin-top: var(--space-md);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: rgb(246 248 250 / 0.85);
-  text-decoration: none;
-  border-bottom: 1px solid rgb(246 248 250 / 0.35);
-  padding-bottom: 2px;
-  transition: color var(--duration-fast), border-color var(--duration-fast);
-}
-
-.hero__video-link:hover {
-  color: var(--color-white);
-  border-color: var(--color-white);
-}
-
-.hero__video-link svg {
-  display: inline-block;
-  color: var(--color-accent);
-}
-
 .hero__reassurance {
   display: inline-flex;
   align-items: center;
