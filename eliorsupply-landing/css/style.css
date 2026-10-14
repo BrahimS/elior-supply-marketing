@@ -667,7 +667,7 @@ p {
 
 .hero__copy h1 {
   color: var(--color-white);
-  max-width: 18ch;
+  max-width: 32ch;
 }
 
 .hero__title-accent {
