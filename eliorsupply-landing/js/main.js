@@ -914,21 +914,6 @@
       });
     }
 
-    /* Raccourci éventuel vers la vidéo complète : bascule d'abord
-       sur le lecteur MP4, puis lance la lecture au timecode demandé. */
-    document.querySelectorAll("[data-video-jump]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        switchMode("video");
-        const start = parseFloat(
-          trigger.getAttribute("data-video-jump") || "0"
-        );
-        setTimeout(() => {
-          setPlayingState(true);
-          seekAndPlay(start);
-        }, 350);
-      });
-    });
-
     if (video) {
       video.addEventListener("play", () => setPlayingState(true));
       video.addEventListener("ended", () => setPlayingState(false));
