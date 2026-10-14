@@ -138,7 +138,13 @@
                 <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
-            <a class="btn btn--ghost-light btn--lg" href="#solution">Découvrir la plateforme</a>
+            <a class="btn btn--ghost-light btn--lg" href="#demonstration" data-video-jump="0">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8.2 6.8l5.2 3.2-5.2 3.2V6.8z" fill="currentColor" />
+              </svg>
+              Voir la démo vidéo (1:38)
+            </a>
           </div>
 
           <p class="hero__reassurance">
@@ -594,80 +600,208 @@
     </section>
 
     <!-- ============================================================
-         VIDÉO DE DÉMONSTRATION
+         VIDÉO DE DÉMONSTRATION — Vitrine cinéma interactive + chapitres par profil
          ============================================================ -->
-    <section class="section section--alt" id="demonstration" aria-labelledby="demo-video-title">
+    <section class="section section--video" id="demonstration" aria-labelledby="demo-video-title">
       <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Démonstration</p>
+        <div class="section-heading section-heading--on-dark">
+          <p class="eyebrow eyebrow--on-dark">Démonstration interactive</p>
           <h2 id="demo-video-title">Découvrez EliorSupply en action</h2>
           <p class="lead">
-            Explorez les principaux parcours de la plateforme et découvrez
-            comment les différents profils travaillent avec la solution.
+            Parcourez la captation réelle de l'application en ligne ou accédez
+            directement à l'espace métier qui vous intéresse.
           </p>
         </div>
 
-        <div class="video-shell container--narrow reveal">
-          <div class="video-frame">
-            <!-- Captation réelle de l'application en production.
-                 Pour remplacer la vidéo : déposer un nouveau
-                 assets/videos/demo.mp4 (16:9, H.264) et mettre à jour
-                 assets/videos/demo.vtt + la transcription ci-dessous. -->
-            <video
-              class="video-frame__player"
-              controls
-              preload="none"
-              poster="assets/images/video-poster.webp"
-            >
-              <source src="assets/videos/demo.mp4" type="video/mp4" />
-              <track
-                kind="captions"
-                srclang="fr"
-                label="Français"
-                src="assets/videos/demo.vtt"
-                default
-              />
-              Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-            </video>
+        <div class="video-showcase reveal">
+          <div class="video-showcase__glow" aria-hidden="true"></div>
+
+          <div class="video-cinema" id="video-cinema" data-playing="false">
+            <div class="video-cinema__topbar">
+              <div class="video-cinema__dots" aria-hidden="true">
+                <span class="browser-frame__dot browser-frame__dot--red"></span>
+                <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                <span class="browser-frame__dot browser-frame__dot--green"></span>
+              </div>
+              <div class="video-cinema__status">
+                <span class="video-cinema__live-dot" aria-hidden="true"></span>
+                <span id="video-current-chapter">Parcours complet — 4 profils métiers</span>
+              </div>
+              <span class="video-cinema__duration">1 min 38 · Sous-titré FR</span>
+            </div>
+
+            <div class="video-frame">
+              <!-- Captation réelle de l'application en production.
+                   Pour remplacer la vidéo : déposer un nouveau
+                   assets/videos/demo.mp4 (16:9, H.264) et mettre à jour
+                   assets/videos/demo.vtt + la transcription ci-dessous. -->
+              <video
+                class="video-frame__player"
+                id="demo-video"
+                controls
+                preload="metadata"
+                playsinline
+                poster="assets/images/video-poster.webp"
+              >
+                <source src="assets/videos/demo.mp4" type="video/mp4" />
+                <track
+                  kind="captions"
+                  srclang="fr"
+                  label="Français"
+                  src="assets/videos/demo.vtt"
+                  default
+                />
+                Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+              </video>
+
+              <!-- Overlay d'accueil premium (masqué dès la lecture) -->
+              <div class="video-overlay" id="video-overlay">
+                <button
+                  type="button"
+                  class="video-overlay__play"
+                  id="video-play-trigger"
+                  aria-label="Lancer la vidéo de démonstration complète (1 minute 38)"
+                >
+                  <span class="video-overlay__play-ring" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26">
+                      <path d="M8.5 6.5l10 5.5-10 5.5V6.5z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span class="video-overlay__play-copy">
+                    <strong>Lancer la démonstration</strong>
+                    <span>Captation réelle de la plateforme · 1 min 38</span>
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <details class="video-transcript">
-            <summary>Lire la transcription de la vidéo</summary>
-            <div class="video-transcript__body">
-              <p>
-                La vidéo présente les parcours réels de la plateforme, profil
-                par profil, capturés dans l'application en production.
-              </p>
-              <p>
-                <strong>Infirmière</strong> — Le tableau de bord affiche les
-                commandes récentes et les statistiques du mois. Depuis le
-                catalogue, l'utilisatrice recherche un produit, filtre par
-                catégorie et ajoute des articles au panier. Elle finalise la
-                commande en renseignant le service de destination, la date et
-                le créneau de livraison, puis suit ses commandes et leur statut
-                de traitement.
-              </p>
-              <p>
-                <strong>Responsable Cuisine</strong> — La file de commandes
-                liste les demandes avec leur statut, des filtres et une
-                actualisation automatique. Le responsable ouvre l'ajustement
-                d'une commande, consulte la file de préparation (checklist par
-                commande), gère le catalogue (prix d'achat, de vente, marges)
-                et consulte les rapports d'activité.
-              </p>
-              <p>
-                <strong>Diététicienne</strong> — Les rapports hebdomadaires
-                présentent les commandes traitées, les montants à facturer et
-                les répartitions par catégorie, avec le détail par service.
-              </p>
-              <p>
-                <strong>Administrateur</strong> — L'interface d'administration
-                permet de gérer les utilisateurs et leurs rôles, de configurer
-                les services de l'établissement et de consulter le journal
-                d'audit, où chaque action est tracée et exportable.
-              </p>
-            </div>
-          </details>
+          <!-- Barre de chapitres interactifs synchronisée avec la vidéo -->
+          <div
+            class="video-chapters"
+            role="group"
+            aria-label="Chapitres de la démonstration par profil métier"
+          >
+            <button
+              type="button"
+              class="video-chapter is-active"
+              data-chapter-start="3.5"
+              data-chapter-end="34.8"
+              data-chapter-label="Profil Infirmière — Catalogue, panier et suivi"
+              aria-current="step"
+            >
+              <div class="video-chapter__head">
+                <span class="video-chapter__badge video-chapter__badge--teal">01 · Infirmière</span>
+                <span class="video-chapter__time">00:03</span>
+              </div>
+              <strong class="video-chapter__title">Commande &amp; suivi</strong>
+              <span class="video-chapter__desc">Dashboard, catalogue, panier, créneau et suivi</span>
+              <span class="video-chapter__progress" aria-hidden="true">
+                <span class="video-chapter__progress-bar"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="video-chapter"
+              data-chapter-start="34.8"
+              data-chapter-end="62.4"
+              data-chapter-label="Profil Responsable Cuisine — File de commandes et préparation"
+            >
+              <div class="video-chapter__head">
+                <span class="video-chapter__badge video-chapter__badge--amber">02 · Cuisine</span>
+                <span class="video-chapter__time">00:35</span>
+              </div>
+              <strong class="video-chapter__title">Traitement &amp; Kanban</strong>
+              <span class="video-chapter__desc">File de commandes, ajustements, checklist et marges</span>
+              <span class="video-chapter__progress" aria-hidden="true">
+                <span class="video-chapter__progress-bar"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="video-chapter"
+              data-chapter-start="62.4"
+              data-chapter-end="78.3"
+              data-chapter-label="Profil Diététicienne — Rapports hebdomadaires et analyses"
+            >
+              <div class="video-chapter__head">
+                <span class="video-chapter__badge video-chapter__badge--blue">03 · Diététicienne</span>
+                <span class="video-chapter__time">01:02</span>
+              </div>
+              <strong class="video-chapter__title">Suivi nutritionnel</strong>
+              <span class="video-chapter__desc">Rapports hebdomadaires et répartition par service</span>
+              <span class="video-chapter__progress" aria-hidden="true">
+                <span class="video-chapter__progress-bar"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="video-chapter"
+              data-chapter-start="78.3"
+              data-chapter-end="98.5"
+              data-chapter-label="Profil Administrateur — Utilisateurs, services et audit"
+            >
+              <div class="video-chapter__head">
+                <span class="video-chapter__badge video-chapter__badge--purple">04 · Administrateur</span>
+                <span class="video-chapter__time">01:18</span>
+              </div>
+              <strong class="video-chapter__title">Administration &amp; audit</strong>
+              <span class="video-chapter__desc">Utilisateurs, rôles, services et journal d'audit</span>
+              <span class="video-chapter__progress" aria-hidden="true">
+                <span class="video-chapter__progress-bar"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="video-showcase__footer">
+            <details class="video-transcript">
+              <summary>Lire la transcription complète de la vidéo</summary>
+              <div class="video-transcript__body">
+                <p>
+                  La vidéo présente les parcours réels de la plateforme, profil
+                  par profil, capturés dans l'application en production.
+                </p>
+                <p>
+                  <strong>Infirmière (00:03)</strong> — Le tableau de bord affiche les
+                  commandes récentes et les statistiques du mois. Depuis le
+                  catalogue, l'utilisatrice recherche un produit, filtre par
+                  catégorie et ajoute des articles au panier. Elle finalise la
+                  commande en renseignant le service de destination, la date et
+                  le créneau de livraison, puis suit ses commandes et leur statut
+                  de traitement.
+                </p>
+                <p>
+                  <strong>Responsable Cuisine (00:35)</strong> — La file de commandes
+                  liste les demandes avec leur statut, des filtres et une
+                  actualisation automatique. Le responsable ouvre l'ajustement
+                  d'une commande, consulte la file de préparation (checklist par
+                  commande), gère le catalogue (prix d'achat, de vente, marges)
+                  et consulte les rapports d'activité.
+                </p>
+                <p>
+                  <strong>Diététicienne (01:02)</strong> — Les rapports hebdomadaires
+                  présentent les commandes traitées, les montants à facturer et
+                  les répartitions par catégorie, avec le détail par service.
+                </p>
+                <p>
+                  <strong>Administrateur (01:18)</strong> — L'interface d'administration
+                  permet de gérer les utilisateurs et leurs rôles, de configurer
+                  les services de l'établissement et de consulter le journal
+                  d'audit, où chaque action est tracée et exportable.
+                </p>
+              </div>
+            </details>
+
+            <a class="btn btn--accent" href="#demo">
+              Planifier une démo personnalisée
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

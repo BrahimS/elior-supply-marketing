@@ -176,6 +176,135 @@
   }
 
   /* ------------------------------------------------------------------
+     Lecteur vidéo interactif & chapitres par profil métier
+     ------------------------------------------------------------------ */
+  function initVideoShowcase() {
+    const video = document.getElementById("demo-video");
+    const cinema = document.getElementById("video-cinema");
+    const playTrigger = document.getElementById("video-play-trigger");
+    const currentChapterLabel = document.getElementById(
+      "video-current-chapter"
+    );
+    const chapterButtons = Array.from(
+      document.querySelectorAll(".video-chapter[data-chapter-start]")
+    );
+    if (!video || !cinema) return;
+
+    function setPlayingState(playing) {
+      cinema.dataset.playing = String(playing);
+    }
+
+    function setActiveChapter(activeBtn, progressPct) {
+      chapterButtons.forEach((btn) => {
+        const isCurrent = btn === activeBtn;
+        btn.classList.toggle("is-active", isCurrent);
+        if (isCurrent) {
+          btn.setAttribute("aria-current", "step");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+        const bar = btn.querySelector(".video-chapter__progress-bar");
+        if (bar) {
+          const start = parseFloat(btn.dataset.chapterStart || "0");
+          const isPast = video.currentTime >= parseFloat(btn.dataset.chapterEnd || "0");
+          const width = isCurrent
+            ? Math.max(8, Math.min(100, progressPct))
+            : isPast && video.currentTime > start
+            ? 100
+            : 0;
+          bar.style.width = `${width}%`;
+        }
+      });
+
+      if (activeBtn && currentChapterLabel) {
+        currentChapterLabel.textContent =
+          activeBtn.dataset.chapterLabel ||
+          "Parcours complet — 4 profils métiers";
+      }
+    }
+
+    function syncChaptersWithTime() {
+      const t = video.currentTime;
+      let matched = chapterButtons[0];
+      let pct = 0;
+
+      for (const btn of chapterButtons) {
+        const start = parseFloat(btn.dataset.chapterStart || "0");
+        const end = parseFloat(btn.dataset.chapterEnd || "98");
+        if (t >= start && t < end) {
+          matched = btn;
+          pct = ((t - start) / Math.max(1, end - start)) * 100;
+          break;
+        }
+        if (t >= end) {
+          matched = btn;
+          pct = 100;
+        }
+      }
+
+      setActiveChapter(matched, pct);
+    }
+
+    function seekAndPlay(seconds) {
+      const target = Math.max(0, seconds);
+      const applySeek = () => {
+        try {
+          video.currentTime = target;
+        } catch (_err) {
+          /* Ignore si metadata non prête */
+        }
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (video.readyState >= 1) {
+        applySeek();
+      } else {
+        video.addEventListener("loadedmetadata", applySeek, { once: true });
+        video.load();
+      }
+    }
+
+    if (playTrigger) {
+      playTrigger.addEventListener("click", () => {
+        setPlayingState(true);
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      });
+    }
+
+    chapterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const start = parseFloat(btn.dataset.chapterStart || "0");
+        setActiveChapter(btn, 10);
+        setPlayingState(true);
+        seekAndPlay(start);
+      });
+    });
+
+    /* Bouton raccourci depuis le Hero */
+    document.querySelectorAll("[data-video-jump]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const start = parseFloat(
+          trigger.getAttribute("data-video-jump") || "0"
+        );
+        setTimeout(() => {
+          setPlayingState(true);
+          seekAndPlay(start);
+        }, 350);
+      });
+    });
+
+    video.addEventListener("play", () => setPlayingState(true));
+    video.addEventListener("ended", () => setPlayingState(false));
+    video.addEventListener("timeupdate", syncChaptersWithTime);
+  }
+
+  /* ------------------------------------------------------------------
      Animations d'apparition au défilement
      ------------------------------------------------------------------ */
   function initReveal() {
@@ -206,6 +335,7 @@
   onReady(() => {
     initNav();
     initForm();
+    initVideoShowcase();
     initReveal();
   });
 })();
