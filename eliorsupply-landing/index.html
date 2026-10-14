@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#10233F" />
+  <meta name="theme-color" content="#133A3E" />
 
   <!-- SEO -->
   <title>EliorSupply — Gestion des commandes de dotation hospitalière</title>
@@ -46,9 +46,9 @@
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="EliorSupply — retour en haut de page">
         <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#10233F" />
-          <path d="M9 21.5v-11h9.5v2.4H11.6v1.9h6.2v2.4h-6.2v1.9h6.9v2.4H9z" fill="#F7F8FA" />
-          <circle cx="22.6" cy="10.4" r="1.7" fill="#C5A66A" />
+          <rect width="32" height="32" rx="9" fill="#E8B954" />
+          <path d="M9 21.5v-11h9.5v2.4H11.6v1.9h6.2v2.4h-6.2v1.9h6.9v2.4H9z" fill="#10233F" />
+          <circle cx="22.6" cy="10.4" r="2" fill="#133A3E" />
         </svg>
         <span class="brand__name">EliorSupply</span>
       </a>
@@ -73,42 +73,74 @@
           <li><a class="site-nav__link" href="#faq">FAQ</a></li>
           <li class="site-nav__actions-mobile">
             <a
-              class="btn btn--secondary"
+              class="btn btn--ghost-light"
               href="https://commande-ambulatoire-dotataion-production.up.railway.app/"
             >Se connecter</a>
-            <a class="btn btn--primary" href="#demo">Demander une démo</a>
+            <a class="btn btn--accent" href="#demo">
+              Demander une démo
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
           </li>
         </ul>
       </nav>
 
       <div class="site-header__actions">
         <a
-          class="btn btn--secondary site-header__login"
+          class="site-header__login"
           href="https://commande-ambulatoire-dotataion-production.up.railway.app/"
         >Se connecter</a>
-        <a class="btn btn--primary" href="#demo">Demander une démo</a>
+        <a class="btn btn--accent" href="#demo">
+          Demander une démo
+          <span class="btn__icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <!-- ============================================================
-         HERO
+         HERO — Centré immersif + vitrine tableau de bord débordante
          ============================================================ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero__grid">
+      <div class="hero__backdrop" aria-hidden="true">
+        <span class="hero__stripe hero__stripe--left"></span>
+        <span class="hero__stripe hero__stripe--left-sm"></span>
+        <span class="hero__stripe hero__stripe--right"></span>
+        <span class="hero__stripe hero__stripe--right-sm"></span>
+      </div>
+
+      <div class="container hero__center">
         <div class="hero__copy reveal">
-          <p class="eyebrow">La gestion des commandes hospitalières</p>
-          <h1 id="hero-title">Simplifiez la gestion des commandes ambulatoires.</h1>
-          <p class="lead">
+          <div class="hero__pill">
+            <span class="hero__pill-tag">Plateforme hospitalière</span>
+            <span class="hero__pill-text">La gestion des commandes hospitalières →</span>
+          </div>
+
+          <h1 id="hero-title">
+            Simplifiez la gestion des
+            <span class="hero__title-accent">commandes ambulatoires.</span>
+          </h1>
+
+          <p class="lead hero__lead">
             EliorSupply facilite la gestion des commandes de dotation hospitalière
             et accompagne les équipes soignantes, les responsables de cuisine et
             les administrateurs dans leur organisation quotidienne.
           </p>
+
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#demo">Demander une démonstration</a>
-            <a class="btn btn--secondary" href="#solution">Découvrir la plateforme</a>
+            <a class="btn btn--accent btn--lg" href="#demo">
+              Demander une démonstration
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a class="btn btn--ghost-light btn--lg" href="#solution">Découvrir la plateforme</a>
           </div>
+
           <p class="hero__reassurance">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -124,12 +156,14 @@
           </p>
         </div>
 
-        <div class="hero__visual reveal">
-          <div class="browser-frame">
+        <div class="hero__showcase reveal">
+          <div class="hero__glow" aria-hidden="true"></div>
+
+          <div class="browser-frame browser-frame--hero">
             <div class="browser-frame__bar" aria-hidden="true">
-              <span class="browser-frame__dot"></span>
-              <span class="browser-frame__dot"></span>
-              <span class="browser-frame__dot"></span>
+              <span class="browser-frame__dot browser-frame__dot--red"></span>
+              <span class="browser-frame__dot browser-frame__dot--amber"></span>
+              <span class="browser-frame__dot browser-frame__dot--green"></span>
               <span class="browser-frame__url">eliorsupply — tableau de bord</span>
             </div>
             <img
@@ -141,69 +175,147 @@
             />
           </div>
 
-          <div class="hero-card hero-card--profiles" aria-hidden="true">
-            <p class="hero-card__title">4 profils métier</p>
-            <p class="hero-card__text">Infirmière · Cuisine · Diététicienne · Admin</p>
+          <!-- Cartes widgets flottantes inspirées des maquettes -->
+          <div class="floating-widget floating-widget--top" aria-hidden="true">
+            <div class="floating-widget__row">
+              <span class="floating-widget__dot floating-widget__dot--gold"></span>
+              <div class="floating-widget__lines">
+                <span class="floating-widget__title">4 profils métier</span>
+                <span class="floating-widget__sub">Infirmière · Cuisine · Diététicienne · Admin</span>
+              </div>
+            </div>
+            <div class="floating-widget__pills">
+              <span class="mini-pill mini-pill--teal">Soins</span>
+              <span class="mini-pill mini-pill--gold">Cuisine</span>
+              <span class="mini-pill mini-pill--blue">Diététique</span>
+              <span class="mini-pill mini-pill--slate">Admin</span>
+            </div>
           </div>
-          <div class="hero-card hero-card--kanban" aria-hidden="true">
-            <p class="hero-card__title">Vue Kanban cuisine</p>
-            <p class="hero-card__text">Suivi des étapes de traitement</p>
+
+          <div class="floating-widget floating-widget--left" aria-hidden="true">
+            <span class="floating-widget__badge">Étapes de commande</span>
+            <p class="floating-widget__title">Suivi pas à pas</p>
+            <div class="floating-bars">
+              <span class="floating-bars__bar" style="--h: 42%"></span>
+              <span class="floating-bars__bar" style="--h: 68%"></span>
+              <span class="floating-bars__bar" style="--h: 55%"></span>
+              <span class="floating-bars__bar floating-bars__bar--accent" style="--h: 88%"></span>
+              <span class="floating-bars__bar floating-bars__bar--accent" style="--h: 100%"></span>
+            </div>
+            <span class="floating-widget__sub">Réception → Préparation → Livraison</span>
           </div>
+
+          <div class="floating-widget floating-widget--right" aria-hidden="true">
+            <div class="floating-widget__icon-badge">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M9 12.5l2 2 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </div>
+            <div class="floating-widget__lines">
+              <span class="floating-widget__title">Vue Kanban cuisine</span>
+              <span class="floating-widget__sub">Suivi des étapes de traitement</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bandeau des 4 espaces métiers sous le tableau de bord -->
+        <div class="role-ribbon reveal" aria-label="Quatre espaces métiers dédiés">
+          <p class="role-ribbon__label">Quatre espaces connectés au sein de l'établissement</p>
+          <ul class="role-ribbon__list" role="list">
+            <li class="role-ribbon__item">
+              <span class="role-ribbon__dot role-ribbon__dot--teal" aria-hidden="true"></span>
+              <span>Équipes soignantes</span>
+            </li>
+            <li class="role-ribbon__item">
+              <span class="role-ribbon__dot role-ribbon__dot--gold" aria-hidden="true"></span>
+              <span>Responsables Cuisine</span>
+            </li>
+            <li class="role-ribbon__item">
+              <span class="role-ribbon__dot role-ribbon__dot--blue" aria-hidden="true"></span>
+              <span>Suivi Diététique</span>
+            </li>
+            <li class="role-ribbon__item">
+              <span class="role-ribbon__dot role-ribbon__dot--night" aria-hidden="true"></span>
+              <span>Administration &amp; Audit</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
+
     <!-- ============================================================
-         BANDEAU BÉNÉFICES
+         BANDEAU BÉNÉFICES — Cartes Bento avec icônes médaillons
          ============================================================ -->
     <section class="section section--compact benefits" aria-labelledby="benefits-title">
-      <h2 id="benefits-title" class="visually-hidden">Bénéfices clés</h2>
       <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Piliers de la plateforme</p>
+          <h2 id="benefits-title">Conçue pour fluidifier chaque étape</h2>
+          <p class="lead">
+            Une architecture claire qui relie les services de soins, la cuisine
+            et l'administration autour des mêmes données opérationnelles.
+          </p>
+        </div>
+
         <ul class="benefits__grid" role="list">
           <li class="benefit-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 8l8-4 8 4-8 4-8-4z" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linejoin="round" />
-            </svg>
+            <div class="benefit-card__illustration benefit-card__illustration--teal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 8l8-4 8 4-8 4-8-4z" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </div>
             <h3>Centralisation des commandes</h3>
             <p>Toutes les demandes de dotation regroupées dans un même espace de travail.</p>
+            <a class="benefit-card__link" href="#fonctionnalites"> Explorer ↗ </a>
           </li>
           <li class="benefit-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <div class="benefit-card__illustration benefit-card__illustration--amber" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"
+                  stroke-width="1.7" />
+                <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
             <h3>Suivi opérationnel</h3>
             <p>Chaque commande est suivie pas à pas, de la préparation à la livraison.</p>
+            <a class="benefit-card__link" href="#fonctionnement"> Explorer ↗ </a>
           </li>
           <li class="benefit-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="8" cy="9" r="3" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M3.5 19c.6-2.8 2.4-4.5 4.5-4.5s3.9 1.7 4.5 4.5M13.5 19c.4-2.2 1.7-3.6 3.2-3.6 1.4 0 2.6 1.3 3 3.4"
-                fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" />
-            </svg>
+            <div class="benefit-card__illustration benefit-card__illustration--blue" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="8" cy="9" r="3" fill="none" stroke="currentColor"
+                  stroke-width="1.7" />
+                <circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor"
+                  stroke-width="1.7" />
+                <path d="M3.5 19c.6-2.8 2.4-4.5 4.5-4.5s3.9 1.7 4.5 4.5M13.5 19c.4-2.2 1.7-3.6 3.2-3.6 1.4 0 2.6 1.3 3 3.4"
+                  fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" />
+              </svg>
+            </div>
             <h3>Coordination entre les équipes</h3>
             <p>Soins, cuisine et diététique travaillent sur les mêmes informations.</p>
+            <a class="benefit-card__link" href="#solution"> Explorer ↗ </a>
           </li>
           <li class="benefit-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 20V4" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" />
-              <path d="M4 20h16" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" />
-              <rect x="7" y="11" width="3.4" height="6" rx="1" fill="currentColor" />
-              <rect x="12" y="7" width="3.4" height="10" rx="1" fill="currentColor" />
-              <rect x="17" y="13.5" width="3" height="3.5" rx="1" fill="currentColor" />
-            </svg>
+            <div class="benefit-card__illustration benefit-card__illustration--purple" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 20V4" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <path d="M4 20h16" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <rect x="7" y="11" width="3.4" height="6" rx="1" fill="currentColor" />
+                <rect x="12" y="7" width="3.4" height="10" rx="1" fill="currentColor" />
+                <rect x="17" y="13.5" width="3" height="3.5" rx="1" fill="currentColor" />
+              </svg>
+            </div>
             <h3>Accès aux rapports</h3>
             <p>Rapports et analyses disponibles pour piloter l'activité.</p>
+            <a class="benefit-card__link" href="#demonstration"> Explorer ↗ </a>
           </li>
         </ul>
       </div>
@@ -212,7 +324,7 @@
     <!-- ============================================================
          LA SOLUTION — problème / solution
          ============================================================ -->
-    <section class="section section--alt" id="solution" aria-labelledby="solution-title">
+    <section class="section section--warm" id="solution" aria-labelledby="solution-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">La solution</p>
@@ -226,15 +338,18 @@
 
         <div class="compare">
           <div class="compare__col reveal">
-            <h3 class="compare__title">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
-                  stroke-width="1.6" />
-                <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" />
-              </svg>
-              Aujourd'hui
-            </h3>
+            <div class="compare__header">
+              <span class="compare__badge compare__badge--before">Sans outil dédié</span>
+              <h3 class="compare__title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
+                    stroke-width="1.6" />
+                  <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" />
+                </svg>
+                Aujourd'hui
+              </h3>
+            </div>
             <ul class="compare__list" role="list">
               <li>Informations dispersées entre formulaires, tableurs et échanges informels</li>
               <li>Multiplication des appels et messages pour une même commande</li>
@@ -244,15 +359,18 @@
           </div>
 
           <div class="compare__col compare__col--after reveal">
-            <h3 class="compare__title">
-              <svg class="icon icon--accent" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
-                  stroke-width="1.6" />
-                <path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor"
-                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              Avec EliorSupply
-            </h3>
+            <div class="compare__header">
+              <span class="compare__badge compare__badge--after">Plateforme unifiée</span>
+              <h3 class="compare__title">
+                <svg class="icon icon--accent" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
+                    stroke-width="1.6" />
+                  <path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Avec EliorSupply
+              </h3>
+            </div>
             <ul class="compare__list" role="list">
               <li>Les demandes sont passées et centralisées dans le catalogue produits</li>
               <li>Chaque profil consulte les commandes qui le concernent, au même endroit</li>
@@ -263,6 +381,7 @@
         </div>
       </div>
     </section>
+
     <!-- ============================================================
          FONCTIONNALITÉS PAR PROFIL MÉTIER
          ============================================================ -->
@@ -292,23 +411,46 @@
               <li>Panier et passage de commande</li>
               <li>Suivi des commandes en cours</li>
             </ul>
-            <a class="btn btn--secondary" href="#demo">Découvrir la solution</a>
+            <a class="btn btn--accent" href="#demo">
+              Découvrir la solution
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
           </div>
-          <div class="feature__media">
-            <img
-              src="assets/images/feature-nurse.webp"
-              alt="Catalogue produits EliorSupply : recherche, catégories et ajout au panier"
-              width="1600"
-              height="1000"
-              loading="lazy"
-            />
+          <div class="feature__stage feature__stage--teal">
+            <div class="feature__media">
+              <div class="browser-frame__bar" aria-hidden="true">
+                <span class="browser-frame__dot browser-frame__dot--red"></span>
+                <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                <span class="browser-frame__dot browser-frame__dot--green"></span>
+                <span class="browser-frame__url">catalogue produits — espace infirmière</span>
+              </div>
+              <img
+                src="assets/images/feature-nurse.webp"
+                alt="Catalogue produits EliorSupply : recherche, catégories et ajout au panier"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature__subcard" aria-hidden="true">
+              <img
+                src="assets/images/feature-nurse-orders.webp"
+                alt=""
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+              <span class="feature__subcard-caption">Suivi des commandes en temps réel</span>
+            </div>
           </div>
         </article>
 
         <!-- Responsable Cuisine -->
         <article class="feature feature--reverse reveal">
           <div class="feature__copy">
-            <p class="feature__role">Responsable Cuisine</p>
+            <p class="feature__role feature__role--amber">Responsable Cuisine</p>
             <h3>Organiser le traitement des commandes</h3>
             <p>
               Une vue d'ensemble des commandes à traiter, organisée par étapes,
@@ -319,23 +461,43 @@
               <li>Gestion des étapes de traitement et ajustements</li>
               <li>Rapports d'activité</li>
             </ul>
-            <a class="btn btn--secondary" href="#demo">Découvrir la solution</a>
+            <a class="btn btn--accent" href="#demo">
+              Découvrir la solution
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
           </div>
-          <div class="feature__media">
-            <img
-              src="assets/images/feature-kitchen.webp"
-              alt="File de commandes côté cuisine : statuts, filtres, impression et ajustements"
-              width="1600"
-              height="1000"
-              loading="lazy"
-            />
+          <div class="feature__stage feature__stage--amber">
+            <div class="feature__media">
+              <div class="browser-frame__bar" aria-hidden="true">
+                <span class="browser-frame__dot browser-frame__dot--red"></span>
+                <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                <span class="browser-frame__dot browser-frame__dot--green"></span>
+                <span class="browser-frame__url">file de commandes — espace cuisine</span>
+              </div>
+              <img
+                src="assets/images/feature-kitchen.webp"
+                alt="File de commandes côté cuisine : statuts, filtres, impression et ajustements"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature__floating-badge" aria-hidden="true">
+              <span class="feature__floating-dot"></span>
+              <div>
+                <strong>Étapes Kanban</strong>
+                <span>En attente · En préparation · Livré</span>
+              </div>
+            </div>
           </div>
         </article>
 
         <!-- Diététicienne -->
         <article class="feature reveal">
           <div class="feature__copy">
-            <p class="feature__role">Diététicienne</p>
+            <p class="feature__role feature__role--blue">Diététicienne</p>
             <h3>Accéder au suivi nutritionnel</h3>
             <p>
               Un espace dédié au suivi nutritionnel et à l'exploitation des
@@ -346,23 +508,43 @@
               <li>Analyses de l'activité</li>
               <li>Archives consultables</li>
             </ul>
-            <a class="btn btn--secondary" href="#demo">Découvrir la solution</a>
+            <a class="btn btn--accent" href="#demo">
+              Découvrir la solution
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
           </div>
-          <div class="feature__media">
-            <img
-              src="assets/images/feature-dietitian.webp"
-              alt="Rapports hebdomadaires de la diététicienne : commandes traitées, montants à facturer et répartition par catégorie"
-              width="1600"
-              height="1000"
-              loading="lazy"
-            />
+          <div class="feature__stage feature__stage--blue">
+            <div class="feature__media">
+              <div class="browser-frame__bar" aria-hidden="true">
+                <span class="browser-frame__dot browser-frame__dot--red"></span>
+                <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                <span class="browser-frame__dot browser-frame__dot--green"></span>
+                <span class="browser-frame__url">rapports hebdomadaires — diététique</span>
+              </div>
+              <img
+                src="assets/images/feature-dietitian.webp"
+                alt="Rapports hebdomadaires de la diététicienne : commandes traitées, montants à facturer et répartition par catégorie"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature__floating-badge" aria-hidden="true">
+              <span class="feature__floating-dot feature__floating-dot--blue"></span>
+              <div>
+                <strong>Synthèse par service</strong>
+                <span>Répartition par catégories et archives</span>
+              </div>
+            </div>
           </div>
         </article>
 
         <!-- Administrateur -->
         <article class="feature feature--reverse reveal">
           <div class="feature__copy">
-            <p class="feature__role">Administrateur</p>
+            <p class="feature__role feature__role--night">Administrateur</p>
             <h3>Administrer la plateforme</h3>
             <p>
               La configuration du système et la gestion des accès sont réunies
@@ -373,20 +555,44 @@
               <li>Configuration de la plateforme</li>
               <li>Fonctions d'audit</li>
             </ul>
-            <a class="btn btn--secondary" href="#demo">Découvrir la solution</a>
+            <a class="btn btn--accent" href="#demo">
+              Découvrir la solution
+              <span class="btn__icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
           </div>
-          <div class="feature__media">
-            <img
-              src="assets/images/feature-admin.webp"
-              alt="Administration EliorSupply : gestion des utilisateurs, de leurs rôles et de leurs services"
-              width="1600"
-              height="1000"
-              loading="lazy"
-            />
+          <div class="feature__stage feature__stage--teal">
+            <div class="feature__media">
+              <div class="browser-frame__bar" aria-hidden="true">
+                <span class="browser-frame__dot browser-frame__dot--red"></span>
+                <span class="browser-frame__dot browser-frame__dot--amber"></span>
+                <span class="browser-frame__dot browser-frame__dot--green"></span>
+                <span class="browser-frame__url">administration — utilisateurs et rôles</span>
+              </div>
+              <img
+                src="assets/images/feature-admin.webp"
+                alt="Administration EliorSupply : gestion des utilisateurs, de leurs rôles et de leurs services"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature__subcard feature__subcard--left" aria-hidden="true">
+              <img
+                src="assets/images/feature-admin-audit.webp"
+                alt=""
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+              <span class="feature__subcard-caption">Journal d'audit des actions</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
+
     <!-- ============================================================
          VIDÉO DE DÉMONSTRATION
          ============================================================ -->
@@ -465,6 +671,68 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         COMMENT ÇA MARCHE — Cartes décalées en escalier (inspiré image 1)
+         ============================================================ -->
+    <section class="section section--warm" id="fonctionnement" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2 id="steps-title">Trois étapes, un parcours clair</h2>
+          <p class="lead">
+            De la saisie de la dotation par le service de soins jusqu'au suivi
+            des livraisons et des rapports d'activité.
+          </p>
+        </div>
+
+        <ol class="steps-staggered" role="list">
+          <li class="step-card step-card--1 reveal">
+            <span class="step-card__icon step-card__icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M6 6h15l-1.5 8.5h-12L6 3.5H3.5" fill="none"
+                  stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9" cy="20" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+              </svg>
+            </span>
+            <div class="step-card__body">
+              <h3>1. Commander</h3>
+              <p>L'utilisateur habilité prépare sa commande dans le catalogue et la soumet.</p>
+            </div>
+          </li>
+
+          <li class="step-card step-card--2 reveal">
+            <span class="step-card__icon step-card__icon--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M4 6h4.5v12H4zM9.8 6h4.5v12H9.8zM15.6 6H20v12h-4.4z"
+                  fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="step-card__body">
+              <h3>2. Traiter</h3>
+              <p>Les équipes concernées consultent et traitent les commandes selon le processus configuré.</p>
+            </div>
+          </li>
+
+          <li class="step-card step-card--3 reveal">
+            <span class="step-card__icon step-card__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M4 19V9M10 19V5M16 19v-8M21 19H3" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="step-card__body">
+              <h3>3. Suivre</h3>
+              <p>Les utilisateurs suivent les commandes et consultent les rapports disponibles.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============================================================
          TÉMOIGNAGES
          ============================================================ -->
@@ -482,16 +750,18 @@
 
         <ul class="testimonials__grid" role="list">
           <li class="testimonial-card testimonial-card--pending reveal">
-            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
-            </svg>
-            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <div class="testimonial-card__top">
+              <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+              </svg>
+              <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            </div>
             <p class="testimonial-card__slot">
               Retour d'expérience attendu : utilisation du catalogue et du
               suivi des commandes au quotidien.
             </p>
             <footer class="testimonial-card__footer">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span class="testimonial-card__avatar testimonial-card__avatar--teal" aria-hidden="true">IN</span>
               <span>
                 <span class="testimonial-card__name">Profil visé</span>
                 <span class="testimonial-card__role">Infirmière · établissement hospitalier</span>
@@ -500,16 +770,18 @@
           </li>
 
           <li class="testimonial-card testimonial-card--pending reveal">
-            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
-            </svg>
-            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <div class="testimonial-card__top">
+              <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+              </svg>
+              <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            </div>
             <p class="testimonial-card__slot">
               Retour d'expérience attendu : organisation du traitement des
               commandes en vue Kanban.
             </p>
             <footer class="testimonial-card__footer">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span class="testimonial-card__avatar testimonial-card__avatar--amber" aria-hidden="true">RC</span>
               <span>
                 <span class="testimonial-card__name">Profil visé</span>
                 <span class="testimonial-card__role">Responsable de cuisine · restauration hospitalière</span>
@@ -518,16 +790,18 @@
           </li>
 
           <li class="testimonial-card testimonial-card--pending reveal">
-            <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
-            </svg>
-            <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            <div class="testimonial-card__top">
+              <svg class="testimonial-card__quote" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
+              </svg>
+              <p class="testimonial-card__status">Témoignage en cours de collecte</p>
+            </div>
             <p class="testimonial-card__slot">
               Retour d'expérience attendu : pilotage de l'activité et accès
               aux rapports.
             </p>
             <footer class="testimonial-card__footer">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
+              <span class="testimonial-card__avatar testimonial-card__avatar--blue" aria-hidden="true">RE</span>
               <span>
                 <span class="testimonial-card__name">Profil visé</span>
                 <span class="testimonial-card__role">Responsable d'établissement · direction</span>
@@ -539,59 +813,11 @@
     </section>
 
     <!-- ============================================================
-         COMMENT ÇA MARCHE
+         CONFIANCE & SÉCURITÉ — Mise en page split + grille (inspiré image 3)
          ============================================================ -->
-    <section class="section section--alt" id="fonctionnement" aria-labelledby="steps-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Comment ça marche</p>
-          <h2 id="steps-title">Trois étapes, un parcours clair</h2>
-        </div>
-
-        <ol class="steps" role="list">
-          <li class="step reveal">
-            <span class="step__marker" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path d="M6 6h15l-1.5 8.5h-12L6 3.5H3.5" fill="none"
-                  stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                <circle cx="17" cy="20" r="1.4" fill="currentColor" />
-              </svg>
-            </span>
-            <h3>1. Commander</h3>
-            <p>L'utilisateur habilité prépare sa commande dans le catalogue et la soumet.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__marker" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path d="M4 6h4.5v12H4zM9.8 6h4.5v12H9.8zM15.6 6H20v12h-4.4z"
-                  fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-            <h3>2. Traiter</h3>
-            <p>Les équipes concernées consultent et traitent les commandes selon le processus configuré.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__marker" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path d="M4 19V9M10 19V5M16 19v-8M21 19H3" fill="none"
-                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-              </svg>
-            </span>
-            <h3>3. Suivre</h3>
-            <p>Les utilisateurs suivent les commandes et consultent les rapports disponibles.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <!-- ============================================================
-         CONFIANCE & SÉCURITÉ
-         ============================================================ -->
-    <section class="section" id="securite" aria-labelledby="trust-title">
-      <div class="container">
-        <div class="section-heading">
+    <section class="section section--alt" id="securite" aria-labelledby="trust-title">
+      <div class="container trust-layout">
+        <div class="trust-layout__intro reveal">
           <p class="eyebrow">Confiance &amp; sécurité</p>
           <h2 id="trust-title">Une solution pensée pour les environnements exigeants</h2>
           <p class="lead">
@@ -599,65 +825,83 @@
             produit. Les détails techniques et contractuels sont partagés lors
             des échanges avec l'équipe.
           </p>
+          <a class="btn btn--accent" href="#demo">
+            Échanger avec l'équipe
+            <span class="btn__icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
         </div>
 
         <ul class="trust__grid" role="list">
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linecap="round" />
-              <rect x="5" y="11" width="14" height="9" rx="2" fill="none"
-                stroke="currentColor" stroke-width="1.6" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--teal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" />
+                <rect x="5" y="11" width="14" height="9" rx="2" fill="none"
+                  stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </span>
             <h3>Gestion des accès</h3>
             <p>Chaque utilisateur se connecte avec ses identifiants, dans un espace adapté à son profil.</p>
           </li>
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M3.5 19.5c.7-3 2.8-5 5.5-5s4.8 2 5.5 5M15.5 5.6a3 3 0 010 5.8M17.8 14.8c1.7.7 2.8 2.2 3.2 4.2"
-                fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--amber" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor"
+                  stroke-width="1.7" />
+                <path d="M3.5 19.5c.7-3 2.8-5 5.5-5s4.8 2 5.5 5M15.5 5.6a3 3 0 010 5.8M17.8 14.8c1.7.7 2.8 2.2 3.2 4.2"
+                  fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" />
+              </svg>
+            </span>
             <h3>Rôles utilisateurs</h3>
             <p>Quatre profils distincts — administrateur, infirmière, responsable cuisine, diététicienne — avec des espaces dédiés.</p>
           </li>
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 3.5h9L19 7.5V20H6z" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2" stroke="currentColor"
-                stroke-width="1.6" stroke-linecap="round" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--purple" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M6 3.5h9L19 7.5V20H6z" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
             <h3>Fonctions d'audit</h3>
             <p>L'administrateur dispose de fonctions d'audit pour suivre l'activité de la plateforme.</p>
           </li>
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.5 18.5h11a4 4 0 00.8-7.9 5.5 5.5 0 00-10.8-1.2 3.8 3.8 0 00-1 9.1z"
-                fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linejoin="round" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--blue" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M6.5 18.5h11a4 4 0 00.8-7.9 5.5 5.5 0 00-10.8-1.2 3.8 3.8 0 00-1 9.1z"
+                  fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
             <h3>Hébergement</h3>
             <p>Application web hébergée dans le cloud, accessible depuis un navigateur sans installation locale.</p>
           </li>
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3l7 3v5c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6l7-3z"
-                fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linejoin="round" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--green" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6l7-3z"
+                  fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
             <h3>Pratiques de sécurité</h3>
             <p>Connexion par e-mail et mot de passe, réinitialisation sécurisée et échanges servis en HTTPS.</p>
           </li>
           <li class="trust-card reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <span class="trust-card__badge trust-card__badge--teal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
+                  stroke-width="1.7" />
+                <path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
             <h3>Confidentialité</h3>
             <p>Les données sont associées à des comptes et à des rôles. La politique de confidentialité détaillera les traitements avant publication.</p>
           </li>
@@ -668,7 +912,7 @@
     <!-- ============================================================
          FAQ
          ============================================================ -->
-    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">FAQ</p>
@@ -768,23 +1012,36 @@
         </div>
       </div>
     </section>
+
     <!-- ============================================================
-         CTA FINAL
+         CTA FINAL — Carte bannière arrondie avec cercles concentriques (image 1)
          ============================================================ -->
-    <section class="cta-final" aria-labelledby="cta-title">
-      <div class="container cta-final__inner">
-        <h2 id="cta-title">
-          Découvrez ce qu'EliorSupply peut apporter à votre organisation
-        </h2>
-        <p>
-          Échangeons sur vos besoins et explorons les possibilités de la
-          plateforme pour vos équipes.
-        </p>
-        <div class="cta-final__actions">
-          <a class="btn btn--primary" href="#demo">Demander une démonstration</a>
-          <a class="btn btn--ghost-light" href="mailto:support@eliorsupply.fr">
-            Nous contacter
-          </a>
+    <section class="cta-banner-wrap" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-final reveal">
+          <span class="cta-final__ring cta-final__ring--left" aria-hidden="true"></span>
+          <span class="cta-final__ring cta-final__ring--right" aria-hidden="true"></span>
+
+          <div class="cta-final__inner">
+            <h2 id="cta-title">
+              Découvrez ce qu'EliorSupply peut apporter à votre organisation
+            </h2>
+            <p>
+              Échangeons sur vos besoins et explorons les possibilités de la
+              plateforme pour vos équipes.
+            </p>
+            <div class="cta-final__actions">
+              <a class="btn btn--accent btn--lg" href="#demo">
+                Demander une démonstration
+                <span class="btn__icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+              <a class="btn btn--ghost-light btn--lg" href="mailto:support@eliorsupply.fr">
+                Nous contacter
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -885,7 +1142,7 @@
           <p class="demo-form__required">* Champs obligatoires</p>
 
           <div class="demo-form__actions">
-            <button class="btn btn--primary" type="submit" data-submit>
+            <button class="btn btn--accent btn--lg" type="submit" data-submit>
               Envoyer la demande
             </button>
           </div>
@@ -910,9 +1167,9 @@
       <div class="site-footer__brand">
         <a class="brand brand--light" href="#top" aria-label="EliorSupply — retour en haut de page">
           <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#F7F8FA" />
+            <rect width="32" height="32" rx="9" fill="#E8B954" />
             <path d="M9 21.5v-11h9.5v2.4H11.6v1.9h6.2v2.4h-6.2v1.9h6.9v2.4H9z" fill="#10233F" />
-            <circle cx="22.6" cy="10.4" r="1.7" fill="#C5A66A" />
+            <circle cx="22.6" cy="10.4" r="2" fill="#133A3E" />
           </svg>
           <span class="brand__name">EliorSupply</span>
         </a>
