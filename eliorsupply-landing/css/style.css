@@ -687,25 +687,6 @@ p {
   margin-top: var(--space-2xs);
 }
 
-.hero__reassurance {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  max-width: 44ch;
-  font-size: var(--fs-small);
-  color: rgb(246 248 250 / 0.76);
-  text-align: left;
-}
-
-.hero__reassurance .icon {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex-shrink: 0;
-  align-self: center;
-  color: var(--color-accent);
-}
-
 /* Vitrine centrale du tableau de bord + halo + widgets flottants */
 .hero__showcase {
   position: relative;
