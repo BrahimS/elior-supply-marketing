@@ -43,6 +43,40 @@
   }
 
   /* ------------------------------------------------------------------
+     Effets de défilement : ombre du header + barre de progression
+     ------------------------------------------------------------------ */
+  function initScrollEffects() {
+    const header = document.querySelector(".site-header");
+    const progressBar = document.getElementById("scroll-progress-bar");
+    if (!header) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      header.dataset.scrolled = String(window.scrollY > 12);
+      if (progressBar) {
+        const max =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      }
+    }
+
+    update();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------
      Navigation mobile
      ------------------------------------------------------------------ */
   function initNav() {
@@ -220,7 +254,8 @@
           b.classList.toggle("is-active", isActive);
           b.setAttribute("aria-pressed", String(isActive));
         });
-        heroImg.style.opacity = "0.25";
+        heroImg.style.opacity = "0.15";
+        heroImg.style.transform = "scale(0.985)";
         setTimeout(() => {
           heroImg.src = btn.dataset.heroSrc || heroImg.src;
           if (btn.dataset.heroAlt) heroImg.alt = btn.dataset.heroAlt;
@@ -231,6 +266,7 @@
             announcer.textContent = btn.dataset.heroAlt;
           }
           heroImg.style.opacity = "1";
+          heroImg.style.transform = "";
         }, 120);
       });
     });
@@ -296,18 +332,25 @@
       if (!tabs.length || !img) return;
 
       setupRovingTabs(tabs, (tab) => {
-        img.src = tab.dataset.screenSrc || img.src;
-        if (tab.dataset.screenAlt) img.alt = tab.dataset.screenAlt;
-        if (urlEl && tab.dataset.screenUrl) {
-          urlEl.textContent = tab.dataset.screenUrl;
-        }
-        if (captionEl && tab.dataset.screenCaption) {
-          captionEl.innerHTML =
-            "<strong>Capture réelle :</strong> " + tab.dataset.screenCaption;
-        }
-        if (panel && tab.id) {
-          panel.setAttribute("aria-labelledby", tab.id);
-        }
+        /* Léger fondu pendant le changement de capture */
+        img.style.opacity = "0.2";
+        img.style.transform = "scale(0.99)";
+        setTimeout(() => {
+          img.src = tab.dataset.screenSrc || img.src;
+          if (tab.dataset.screenAlt) img.alt = tab.dataset.screenAlt;
+          if (urlEl && tab.dataset.screenUrl) {
+            urlEl.textContent = tab.dataset.screenUrl;
+          }
+          if (captionEl && tab.dataset.screenCaption) {
+            captionEl.innerHTML =
+              "<strong>Capture réelle :</strong> " + tab.dataset.screenCaption;
+          }
+          if (panel && tab.id) {
+            panel.setAttribute("aria-labelledby", tab.id);
+          }
+          img.style.opacity = "1";
+          img.style.transform = "";
+        }, 110);
       });
 
       /* Bouton « Agrandir » : visionneuse plein écran de la capture courante */
@@ -1012,6 +1055,17 @@
       return;
     }
 
+    /* Décale l'apparition des éléments .reveal partageant un même parent
+       (effet cascade) — plafonné pour rester imperceptible. */
+    const revealIndex = new Map();
+    elements.forEach((el) => {
+      const idx = revealIndex.get(el.parentElement) || 0;
+      revealIndex.set(el.parentElement, idx + 1);
+      if (idx > 0) {
+        el.style.transitionDelay = `${Math.min(idx * 75, 300)}ms`;
+      }
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1031,6 +1085,7 @@
      Init
      ------------------------------------------------------------------ */
   onReady(() => {
+    initScrollEffects();
     initNav();
     initHeroRoleSwitcher();
     initLightbox();

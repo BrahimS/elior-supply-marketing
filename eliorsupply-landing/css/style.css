@@ -374,20 +374,27 @@ p {
 }
 
 /* Animations d’apparition au défilement : l’état masqué n’existe que si le
-   JS tourne (.js), sinon le contenu resterait invisible. */
+   JS tourne (.js), sinon le contenu resterait invisible. Le léger scale
+   associé au translateY donne une entrée plus douce ; le décalage entre
+   éléments frères est posé en JS (transition-delay). */
 .reveal {
-  transition: opacity var(--duration) var(--ease-out),
-    transform var(--duration) var(--ease-out);
+  transition: opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out);
 }
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(22px) scale(0.985);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-night);
 }
 
 /* --------------------------------------------------------------------------
@@ -425,6 +432,33 @@ p {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  transition: box-shadow var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+}
+
+.site-header[data-scrolled="true"] {
+  background: rgb(16 48 52 / 0.97);
+  box-shadow: 0 14px 34px -14px rgb(8 18 30 / 0.5);
+}
+
+/* Barre de progression de lecture, calée sur le bord bas du header */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-teal-soft), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .site-header__inner {
@@ -469,6 +503,7 @@ p {
 }
 
 .site-nav__link {
+  position: relative;
   font-size: var(--fs-small);
   font-weight: 500;
   color: rgb(255 255 255 / 0.82);
@@ -477,8 +512,25 @@ p {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
 .site-nav__link:hover {
   color: var(--color-accent);
+}
+
+.site-nav__link:hover::after {
+  transform: scaleX(1);
 }
 
 .site-header__actions {
@@ -2299,6 +2351,21 @@ p {
   font-size: var(--fs-small);
 }
 
+@keyframes faqAnswerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.faq__item[open] .faq__answer {
+  animation: faqAnswerIn 280ms var(--ease-out) both;
+}
+
 /* --------------------------------------------------------------------------
    16. CTA final — Carte bannière arrondie avec anneaux concentriques (maquette 1)
    -------------------------------------------------------------------------- */
@@ -2608,7 +2675,12 @@ p {
 }
 
 .hero-frame-img {
-  transition: opacity 220ms ease;
+  transition: opacity 280ms ease, transform 280ms var(--ease-out);
+}
+
+/* Fondu doux lors du changement de capture dans les galeries par profil */
+[data-role-img] {
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
 }
 
 /* Interactive Role Ribbon Buttons under Hero */
@@ -2758,6 +2830,15 @@ p {
   border: 1px solid rgb(255 255 255 / 0.14);
   backdrop-filter: blur(10px);
   border-radius: var(--radius-lg);
+  transition: transform var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+}
+
+.impact-kpi:hover {
+  transform: translateY(-4px);
+  border-color: rgb(232 185 84 / 0.5);
+  background: rgb(255 255 255 / 0.1);
 }
 
 .impact-kpi__value {
@@ -3046,6 +3127,34 @@ p {
 .lightbox::backdrop {
   background: rgb(8 18 30 / 0.72);
   backdrop-filter: blur(4px);
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lightbox[open] {
+  animation: lightboxIn 300ms var(--ease-out);
+}
+
+@keyframes lightboxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox[open]::backdrop {
+  animation: lightboxBackdropIn 240ms ease-out;
 }
 
 .lightbox__body {
