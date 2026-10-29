@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EliorSupply — Landing page (Refonte SaaS moderne)
+   Dotalis — Landing page (Refonte SaaS moderne)
    Design tokens, reset, base typographique, hero immersif centré, cartes
    flottantes, bento, parcours décalé et composants.
    ========================================================================== */
@@ -638,7 +638,7 @@ p {
 /* Vitrine centrale du tableau de bord + halo + widgets flottants */
 .hero__showcase {
   position: relative;
-  width: min(100%, 980px);
+  width: min(100%, 800px);
   margin-top: var(--space-sm);
 }
 

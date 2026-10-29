@@ -1,5 +1,5 @@
 /**
- * EliorSupply — Landing page
+ * Dotalis — Landing page
  * JavaScript natif : menu mobile, ancres fluides, animations d'apparition,
  * FAQ, lecteur vidéo, validation du formulaire.
  *
@@ -18,7 +18,7 @@
    */
   const FORM_ENDPOINT = "";
 
-  const CONTACT_EMAIL = "support@eliorsupply.fr";
+  const CONTACT_EMAIL = "support@dotalis.fr";
   const CONTACT_PHONE_DISPLAY = "01 23 45 67 89";
   const CONTACT_PHONE_TEL = "+33123456789";
 
@@ -105,13 +105,12 @@
       status.innerHTML = messageHtml;
     }
 
+    const submitLabel = submitBtn ? submitBtn.textContent : "";
     function setLoading(isLoading) {
       if (!submitBtn) return;
       submitBtn.disabled = isLoading;
       submitBtn.classList.toggle("is-loading", isLoading);
-      submitBtn.textContent = isLoading
-        ? "Envoi en cours…"
-        : "Envoyer la demande";
+      submitBtn.textContent = isLoading ? "Envoi en cours…" : submitLabel;
     }
 
     /* Efface l'état d'erreur dès que le champ redevient valide */
@@ -307,9 +306,9 @@
       step: "01 / 12",
       short: "01 · Portail",
       chapterIdx: 0,
-      url: "eliorsupply — portail multi-profils",
+      url: "Dotalis — portail multi-profils",
       src: "assets/images/feature-role-portal.webp",
-      alt: "Portail multi-profils EliorSupply : quatre espaces métiers dédiés",
+      alt: "Portail multi-profils Dotalis : quatre espaces métiers dédiés",
       scroll: 0,
       dwell: 4200,
       tag: "PORTAIL MULTI-PROFILS",
@@ -319,7 +318,7 @@
       step: "02 / 12",
       short: "02 · Dashboard Soins",
       chapterIdx: 0,
-      url: "eliorsupply — tableau de bord infirmière (cardiologie)",
+      url: "Dotalis — tableau de bord infirmière (cardiologie)",
       src: "assets/images/full-nurse-dashboard.webp",
       alt: "Tableau de bord infirmière : commandes récentes et statistiques du mois",
       scroll: 0.35,
@@ -331,7 +330,7 @@
       step: "03 / 12",
       short: "03 · Catalogue",
       chapterIdx: 0,
-      url: "eliorsupply — catalogue produits illustré",
+      url: "Dotalis — catalogue produits illustré",
       src: "assets/images/full-nurse-catalog.webp",
       alt: "Catalogue dotation : produits illustrés, filtres par famille et stock",
       scroll: 0.3,
@@ -343,7 +342,7 @@
       step: "04 / 12",
       short: "04 · Créneaux",
       chapterIdx: 0,
-      url: "eliorsupply — planification & créneaux horaires",
+      url: "Dotalis — planification & créneaux horaires",
       src: "assets/images/feature-nurse-checkout.webp",
       alt: "Validation de commande : service, créneau de livraison et priorité",
       scroll: 0,
@@ -355,7 +354,7 @@
       step: "05 / 12",
       short: "05 · Suivi & PDF",
       chapterIdx: 0,
-      url: "eliorsupply — suivi commande & bon PDF / QR",
+      url: "Dotalis — suivi commande & bon PDF / QR",
       src: "assets/images/feature-nurse-timeline.webp",
       alt: "Suivi de commande : timeline horodatée et bon de livraison PDF",
       scroll: 0,
@@ -367,7 +366,7 @@
       step: "06 / 12",
       short: "06 · File Cuisine",
       chapterIdx: 1,
-      url: "eliorsupply — file de commandes en cuisine centrale",
+      url: "Dotalis — file de commandes en cuisine centrale",
       src: "assets/images/full-kitchen-queue.webp",
       alt: "File de commandes cuisine : tri par criticité et actions groupées",
       scroll: 0.3,
@@ -379,7 +378,7 @@
       step: "07 / 12",
       short: "07 · Ajustement",
       chapterIdx: 1,
-      url: "eliorsupply — ajustement côte à côte & facturation",
+      url: "Dotalis — ajustement côte à côte & facturation",
       src: "assets/images/feature-kitchen-adjust.webp",
       alt: "Ajustement de commande : demande initiale et quantités ajustées",
       scroll: 0,
@@ -391,7 +390,7 @@
       step: "08 / 12",
       short: "08 · Checklist",
       chapterIdx: 1,
-      url: "eliorsupply — checklist numérique préparateur",
+      url: "Dotalis — checklist numérique préparateur",
       src: "assets/images/feature-kitchen-checklist.webp",
       alt: "Checklist de préparation : pointage article par article",
       scroll: 0,
@@ -403,7 +402,7 @@
       step: "09 / 12",
       short: "09 · Marges & Prix",
       chapterIdx: 1,
-      url: "eliorsupply — gestion produits, marges & prix planifiés",
+      url: "Dotalis — gestion produits, marges & prix planifiés",
       src: "assets/images/full-kitchen-pricing.webp",
       alt: "Gestion tarifaire : prix TTC, marges et revalorisation planifiée",
       scroll: 0.25,
@@ -415,7 +414,7 @@
       step: "10 / 12",
       short: "10 · Diététique",
       chapterIdx: 2,
-      url: "eliorsupply — rapports hebdomadaires & facturation",
+      url: "Dotalis — rapports hebdomadaires & facturation",
       src: "assets/images/full-dietitian-analytics.webp",
       alt: "Rapports hebdomadaires : montants à facturer et répartition par service",
       scroll: 0.55,
@@ -427,7 +426,7 @@
       step: "11 / 12",
       short: "11 · Détail Service",
       chapterIdx: 2,
-      url: "eliorsupply — détail granulaire service cardiologie",
+      url: "Dotalis — détail granulaire service cardiologie",
       src: "assets/images/feature-dietitian-ward.webp",
       alt: "Détail par service : dotations livrées et ventilation quotidienne",
       scroll: 0,
@@ -439,7 +438,7 @@
       step: "12 / 12",
       short: "12 · Audit SIH",
       chapterIdx: 3,
-      url: "eliorsupply — journal des actions & gouvernance",
+      url: "Dotalis — journal des actions & gouvernance",
       src: "assets/images/full-admin-audit.webp",
       alt: "Journal des actions : événements horodatés, recherche et export CSV",
       scroll: 0.45,
@@ -562,7 +561,7 @@
         }
         const bar = btn.querySelector(".video-chapter__progress-bar");
         if (bar) {
-          bar.style.width = isCurrent ? "100%" : idx < s.chapterIdx ? "100%" : "0%";
+          bar.style.width = idx <= s.chapterIdx ? "100%" : "0%";
         }
       });
       if (currentChapterLabel) {
@@ -856,6 +855,15 @@
       setActiveChapter(matched, pct);
     }
 
+    /* Lecture sans rejet non géré (autoplay refusé, pause immédiate…). */
+    function tryPlay() {
+      if (!video) return;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+
     function seekAndPlay(seconds) {
       if (!video) return;
       const target = Math.max(0, seconds);
@@ -865,10 +873,7 @@
         } catch (_err) {
           /* Ignore si metadata non prête */
         }
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
-        }
+        tryPlay();
       };
 
       if (video.readyState >= 1) {
@@ -882,10 +887,7 @@
     if (playTrigger && video) {
       playTrigger.addEventListener("click", () => {
         setPlayingState(true);
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
-        }
+        tryPlay();
       });
     }
 
@@ -986,9 +988,9 @@
   onReady(() => {
     initNav();
     initHeroRoleSwitcher();
+    initLightbox();
     initRoleScreenGalleries();
     initForm();
-    initLightbox();
     initVideoShowcase();
     initReveal();
   });
