@@ -373,15 +373,19 @@ p {
   color: var(--color-teal-deep);
 }
 
-/* Animations d'apparition au défilement */
+/* Animations d’apparition au défilement : l’état masqué n’existe que si le
+   JS tourne (.js), sinon le contenu resterait invisible. */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity var(--duration) var(--ease-out),
     transform var(--duration) var(--ease-out);
 }
 
-.reveal.is-visible {
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -402,7 +406,8 @@ p {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .reveal,
+  .js .reveal {
     opacity: 1;
     transform: none;
   }
@@ -441,6 +446,10 @@ p {
 }
 
 .brand:hover {
+  color: var(--color-accent);
+}
+
+.brand__initial {
   color: var(--color-accent);
 }
 
@@ -1514,7 +1523,7 @@ p {
   object-fit: cover;
 }
 
-/* Overlay d'invitation à la lecture */
+/* Overlay d’invitation à la lecture */
 .video-overlay {
   position: absolute;
   inset: 0;
@@ -1927,7 +1936,7 @@ p {
   pointer-events: none;
 }
 
-/* Pointe de flèche « › » à l'extrémité droite de la courbe */
+/* Pointe de flèche « › » à l’extrémité droite de la courbe */
 .step-card--2::after,
 .step-card--3::after {
   content: "";

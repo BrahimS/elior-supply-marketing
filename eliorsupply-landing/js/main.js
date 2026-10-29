@@ -1,20 +1,25 @@
 /**
  * Dotalis — Landing page
- * JavaScript natif : menu mobile, ancres fluides, animations d'apparition,
+ * JavaScript natif : menu mobile, ancres fluides, animations d’apparition,
  * FAQ, lecteur vidéo, validation du formulaire.
  *
  * Les modules sont initialisés de façon défensive : chaque fonction
- * vérifie la présence de ses éléments avant de s'exécuter.
+ * vérifie la présence de ses éléments avant de s’exécuter.
  */
 (function () {
   "use strict";
 
+  /* Signale que le JS tourne : les états masqués des éléments .reveal ne
+     s’appliquent que sous .js, sinon le contenu resterait invisible en cas
+     d’échec du script. */
+  document.documentElement.classList.add("js");
+
   /**
    * Endpoint du formulaire de demande de démonstration.
    * Renseignez une URL acceptant un POST JSON (service de formulaire ou
-   * endpoint interne), ou l'attribut `data-endpoint` sur le <form>.
+   * endpoint interne), ou l’attribut `data-endpoint` sur le <form>.
    * NE PAS placer de clé API privée ici — ce fichier est public.
-   * Laisser vide tant que le service n'est pas configuré.
+   * Laisser vide tant que le service n’est pas configuré.
    */
   const FORM_ENDPOINT = "";
 
@@ -113,7 +118,7 @@
       submitBtn.textContent = isLoading ? "Envoi en cours…" : submitLabel;
     }
 
-    /* Efface l'état d'erreur dès que le champ redevient valide */
+    /* Efface l’état d’erreur dès que le champ redevient valide */
     form.addEventListener("input", (event) => {
       const field = event.target;
       if (
@@ -128,18 +133,36 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      /* Marque les champs invalides pour les technologies d'assistance */
+      /* Marque les champs invalides pour les technologies d’assistance */
       form.querySelectorAll("input, textarea").forEach((field) => {
         field.toggleAttribute("aria-invalid", !field.checkValidity());
       });
       if (!form.reportValidity()) return;
 
-      /* Aucun endpoint configuré : pas de faux envoi. */
+      /* Aucun endpoint configuré : ouvre un e-mail pré-rempli plutôt
+         qu’un faux envoi. */
       if (!endpoint) {
+        const data = new FormData(form);
+        const subject = `Demande de démonstration — ${
+          data.get("organization") || "Dotalis"
+        }`;
+        const body = [
+          `Nom : ${data.get("name") || ""}`,
+          `E-mail : ${data.get("email") || ""}`,
+          `Établissement : ${data.get("organization") || ""}`,
+          `Fonction : ${data.get("role") || ""}`,
+          `Téléphone : ${data.get("phone") || "—"}`,
+          "",
+          data.get("message") || ""
+        ].join("\n");
+        window.location.href =
+          `mailto:${CONTACT_EMAIL}` +
+          `?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(body)}`;
         setStatus(
           "info",
-          `Le formulaire en ligne n'est pas encore activé. ` +
-            `Contactez-nous directement à ${contactLink}.`
+          `Votre messagerie va s’ouvrir avec la demande pré-remplie. ` +
+            `Vous pouvez aussi nous écrire à ${contactLink}.`
         );
         return;
       }
@@ -160,13 +183,13 @@
         form.reset();
         setStatus(
           "success",
-          "Votre demande a bien été envoyée. L'équipe vous recontactera " +
+          "Votre demande a bien été envoyée. L’équipe vous recontactera " +
             "rapidement pour organiser la démonstration."
         );
       } catch (error) {
         setStatus(
           "error",
-          `L'envoi a échoué. Réessayez, ou contactez-nous à ${contactLink}.`
+          `L’envoi a échoué. Réessayez, ou contactez-nous à ${contactLink}.`
         );
       } finally {
         setLoading(false);
@@ -180,6 +203,7 @@
   function initHeroRoleSwitcher() {
     const heroImg = document.getElementById("hero-browser-img");
     const heroUrl = document.getElementById("hero-browser-url");
+    const announcer = document.getElementById("hero-screen-announcer");
     const buttons = Array.from(
       document.querySelectorAll(".role-ribbon__btn[data-hero-src]")
     );
@@ -202,6 +226,9 @@
           if (btn.dataset.heroAlt) heroImg.alt = btn.dataset.heroAlt;
           if (heroUrl && btn.dataset.heroUrl) {
             heroUrl.textContent = btn.dataset.heroUrl;
+          }
+          if (announcer && btn.dataset.heroAlt) {
+            announcer.textContent = btn.dataset.heroAlt;
           }
           heroImg.style.opacity = "1";
         }, 120);
@@ -254,7 +281,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Onglets d'écrans réels par profil dans #fonctionnalites
+     Onglets d’écrans réels par profil dans #fonctionnalites
      ------------------------------------------------------------------ */
   function initRoleScreenGalleries() {
     const galleries = document.querySelectorAll("[data-role-gallery]");
@@ -299,7 +326,7 @@
      Parcours animé 12 captures réelles + Lecteur vidéo MP4
      ------------------------------------------------------------------ */
   /* scroll : fraction (0–1) de la hauteur déroulable, calculée dynamiquement.
-     dwell : durée d'affichage de la scène en ms (les écrans denses
+     dwell : durée d’affichage de la scène en ms (les écrans denses
      restent plus longtemps). */
   const NARRATIVE_SCENES = [
     {
@@ -443,7 +470,7 @@
       alt: "Journal des actions : événements horodatés, recherche et export CSV",
       scroll: 0.45,
       dwell: 6500,
-      tag: "GOUVERNANCE & JOURNAL D'AUDIT",
+      tag: "GOUVERNANCE & JOURNAL D’AUDIT",
       text: "Actions horodatées (100+ événements) avec recherche et export CSV."
     }
   ];
@@ -500,7 +527,7 @@
     let scrollTimer = null;
     let pillEls = [];
 
-    /* Les pastilles d'écrans ne sont créées qu'une fois : l'état actif est
+    /* Les pastilles d’écrans ne sont créées qu’une fois : l’état actif est
        ensuite basculé sans reconstruire le DOM (préserve le focus clavier).
        Les flèches gauche/droite déplacent la sélection entre pastilles. */
     function buildScenePills() {
@@ -578,7 +605,7 @@
       slot.scroll.style.transform = "translate3d(0, 0px, 0)";
     }
 
-    /* Défilement calculé à partir des dimensions réelles de l'image
+    /* Défilement calculé à partir des dimensions réelles de l’image
        (fraction `scroll` de la hauteur déroulable). */
     function sceneScrollY(slot, scene) {
       const viewport =
@@ -627,6 +654,19 @@
       }
     }
 
+    /* Précharge la capture d’une scène pour éviter un affichage à blanc
+       lors de la transition vers un écran pas encore téléchargé. */
+    function prefetchScene(idx) {
+      const s =
+        NARRATIVE_SCENES[
+          (idx + NARRATIVE_SCENES.length) % NARRATIVE_SCENES.length
+        ];
+      if (s && s.src) {
+        const preload = new Image();
+        preload.src = s.src;
+      }
+    }
+
     function goToNarrativeScene(nextIdx, initial = false) {
       sceneIdx = (nextIdx + NARRATIVE_SCENES.length) % NARRATIVE_SCENES.length;
       const scene = NARRATIVE_SCENES[sceneIdx];
@@ -635,6 +675,7 @@
       if (capText) capText.textContent = scene.text;
       updateScenePills();
       highlightChapterForScene(scene);
+      prefetchScene(sceneIdx + 1);
 
       if (!slots[0].el || !slots[1].el) return;
 
@@ -679,7 +720,7 @@
     }
 
     /* Avance automatique : la durée dépend de la densité de chaque écran
-       et s'arrête quand la section sort du viewport ou l'onglet est masqué. */
+       et s’arrête quand la section sort du viewport ou l’onglet est masqué. */
     function scheduleNext() {
       stopAuto();
       if (
@@ -773,8 +814,8 @@
       });
     }
 
-    /* Met en pause la boucle quand la section n'est plus visible
-       ou que l'onglet passe en arrière-plan. */
+    /* Met en pause la boucle quand la section n’est plus visible
+       ou que l’onglet passe en arrière-plan. */
     if ("IntersectionObserver" in window) {
       const visibility = new IntersectionObserver(
         (entries) => {
@@ -905,7 +946,7 @@
       });
     });
 
-    /* Bouton « Agrandir » de l'aperçu animé : capture de la scène courante */
+    /* Bouton « Agrandir » de l’aperçu animé : capture de la scène courante */
     const narrativeZoom = document.querySelector("[data-zoom-narrative]");
     if (narrativeZoom) {
       narrativeZoom.addEventListener("click", () => {
@@ -951,18 +992,22 @@
       closeBtn.addEventListener("click", () => dialog.close());
     }
 
-    /* Clic sur l'arrière-plan = fermeture (Échap est natif au dialog) */
+    /* Clic sur l’arrière-plan = fermeture (Échap est natif au dialog) */
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
   }
 
   /* ------------------------------------------------------------------
-     Animations d'apparition au défilement
+     Animations d’apparition au défilement
      ------------------------------------------------------------------ */
   function initReveal() {
     const elements = document.querySelectorAll(".reveal");
-    if (!elements.length || prefersReducedMotion.matches) {
+    if (
+      !elements.length ||
+      prefersReducedMotion.matches ||
+      !("IntersectionObserver" in window)
+    ) {
       elements.forEach((el) => el.classList.add("is-visible"));
       return;
     }
