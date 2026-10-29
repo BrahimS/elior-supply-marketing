@@ -6,7 +6,7 @@ commandes de dotation hospitalière.
 Application : <https://commande-ambulatoire-dotataion-production.up.railway.app/>
 
 Aucune dépendance de build : HTML5 sémantique, CSS3 (variables, Grid,
-Flexbox), JavaScript natif. Déployable sur n'importe quel hébergement
+Flexbox), JavaScript natif. Déployable sur n’importe quel hébergement
 statique.
 
 ## Structure
@@ -19,7 +19,7 @@ Dotalis-landing/
 ├── js/
 │   └── main.js
 ├── assets/
-│   ├── images/    # captures d'écran, miniatures, photos autorisées
+│   ├── images/    # captures d’écran, miniatures, photos autorisées
 │   ├── videos/    # vidéo de démonstration + sous-titres .vtt
 │   └── icons/     # favicon et icônes SVG
 └── README.md
@@ -36,9 +36,9 @@ python3 -m http.server 8080
 # http://localhost:8080
 ```
 
-## Images / captures d'écran
+## Images / captures d’écran
 
-Les captures intégrées sont des **écrans réels de l'application en ligne**
+Les captures intégrées sont des **écrans réels de l’application en ligne**
 (comptes de test beta, aucune donnée personnelle), optimisées en WebP
 1600×1000 (~30-60 Ko chacune) :
 
@@ -53,7 +53,7 @@ Les captures intégrées sont des **écrans réels de l'application en ligne**
 
 Captures alternatives disponibles dans le même dossier :
 `feature-nurse-orders.webp` (suivi des commandes) et
-`feature-admin-audit.webp` (journal d'audit).
+`feature-admin-audit.webp` (journal d’audit).
 
 Pour remplacer une capture : exporter un nouvel écran réel en WebP dans
 `assets/images/` sous le même nom. Ne jamais présenter une maquette
@@ -63,13 +63,13 @@ fictive comme une capture réelle.
 
 `assets/videos/demo.mp4` contient une **captation réelle** des parcours
 par profil (≈ 1 min 38, 16:9, H.264, faststart), enregistrée sur
-l'application en production avec les comptes de test beta :
+l’application en production avec les comptes de test beta :
 
 - Infirmière : dashboard → catalogue → panier → checkout → suivi
 - Responsable Cuisine : file de commandes → ajustement → préparation →
   produits → rapports
 - Diététicienne : rapports hebdomadaires et détail par service
-- Administrateur : utilisateurs → services → journal d'audit → paramètres
+- Administrateur : utilisateurs → services → journal d’audit → paramètres
 
 Sous-titres descriptifs : `assets/videos/demo.vtt` (FR, piste par défaut).
 Miniature : `assets/images/video-poster.webp`. Transcription textuelle
@@ -82,22 +82,22 @@ Pour remplacer la vidéo : déposer un nouveau `demo.mp4`, mettre à jour
 ## Configurer le formulaire de demande de démo
 
 Le formulaire (`#demo-form`) est **fonctionnel côté client** (validation
-native + états chargement/erreur/succès accessibles) mais **n'envoie rien
-tant qu'aucun endpoint n'est configuré** — il affiche alors un état
+native + états chargement/erreur/succès accessibles) mais **n’envoie rien
+tant qu’aucun endpoint n’est configuré** — il affiche alors un état
 informatif avec un lien de contact direct, sans simuler un envoi.
 
-Pour l'activer :
+Pour l’activer :
 
 1. Choisir un service de formulaire ou un endpoint interne acceptant du
-   `JSON` (`POST`), ex. Formspree, une fonction serverless, ou l'API
-   d'Dotalis.
-2. Renseigner l'attribut `data-endpoint` sur la balise `<form>` dans
+   `JSON` (`POST`), ex. Formspree, une fonction serverless, ou l’API
+   d’Dotalis.
+2. Renseigner l’attribut `data-endpoint` sur la balise `<form>` dans
    `index.html` **ou** la constante `FORM_ENDPOINT` en tête de
    `js/main.js`.
 3. Ne jamais placer de secret ni de clé API privée dans `main.js`
    (fichier public côté client). Utiliser un endpoint public dédié ou
    une clé « publishable » prévue à cet effet.
-4. Prévoir la page/bandeau de consentement si l'endpoint implique un
+4. Prévoir la page/bandeau de consentement si l’endpoint implique un
    traitement de données personnelles (RGPD).
 
 ## Déploiement
@@ -118,7 +118,7 @@ Une fois le domaine définitif connu :
 
 ## Checklist avant publication
 
-- [x] Captures d'écran réelles intégrées (WebP), `alt` renseignés
+- [x] Captures d’écran réelles intégrées (WebP), `alt` renseignés
 - [x] Vidéo de démonstration + sous-titres `.vtt` + transcription
 - [ ] Témoignages authentiques validés (autorisations écrites) — les
       emplacements « en cours de collecte » doivent être remplacés

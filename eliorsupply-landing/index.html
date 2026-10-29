@@ -11,7 +11,7 @@
     name="description"
     content="Dotalis facilite la gestion des commandes de dotation hospitalière et accompagne les équipes soignantes, les responsables de cuisine et les administrateurs dans leur organisation quotidienne."
   />
-  <!-- TODO: définir l'URL canonique une fois le domaine de production connu -->
+  <!-- TODO: définir l’URL canonique une fois le domaine de production connu -->
   <!-- <link rel="canonical" href="https://www.example.com/" /> -->
 
   <!-- Open Graph -->
@@ -27,6 +27,9 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- LCP : préchargement de la capture du hero -->
+  <link rel="preload" as="image" href="assets/images/hero-dashboard.webp" fetchpriority="high" />
 
   <!-- Polices : Inter + repli système -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,12 +48,7 @@
   <header class="site-header" id="site-header" data-nav-open="false">
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="Dotalis — retour en haut de page">
-        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#E8B954" />
-          <path d="M9 21.5v-11h4.3c4.6 0 8 2.4 8 5.5s-3.4 5.5-8 5.5H9zM11.6 19.1v-6.2h1.7c2.9 0 5 1.4 5 3.1s-2.1 3.1-5 3.1h-1.7z" fill="#10233F" fill-rule="evenodd" />
-          <circle cx="22.6" cy="10.4" r="2" fill="#133A3E" />
-        </svg>
-        <span class="brand__name">Dotalis</span>
+        <span class="brand__name"><span class="brand__initial">D</span>otalis</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
@@ -157,6 +155,7 @@
               fetchpriority="high"
               decoding="async"
             />
+            <span class="visually-hidden" id="hero-screen-announcer" role="status"></span>
           </div>
 
           <!-- Cartes widgets flottantes inspirées des maquettes -->
@@ -257,7 +256,7 @@
             </li>
           </ul>
           <p class="hero__data-note">
-            Captures de l'application — données fictives de démonstration.
+            Captures de l’application — données fictives de démonstration.
           </p>
         </div>
       </div>
@@ -273,7 +272,7 @@
           <h2 id="benefits-title">Conçue pour fluidifier chaque étape</h2>
           <p class="lead">
             Une architecture claire qui relie les services de soins, la cuisine
-            et l'administration autour des mêmes données opérationnelles.
+            et l’administration autour des mêmes données opérationnelles.
           </p>
         </div>
 
@@ -333,7 +332,7 @@
               </svg>
             </div>
             <h3>Accès aux rapports</h3>
-            <p>Rapports et analyses disponibles pour piloter l'activité.</p>
+            <p>Rapports et analyses disponibles pour piloter l’activité.</p>
             <a class="benefit-card__link" href="#demonstration"> Explorer ↗ </a>
           </li>
         </ul>
@@ -349,7 +348,7 @@
           <p class="eyebrow">La solution</p>
           <h2 id="solution-title">Une organisation plus fluide, au même endroit</h2>
           <p class="lead">
-            Dans beaucoup d'établissements, les commandes de dotation reposent sur
+            Dans beaucoup d’établissements, les commandes de dotation reposent sur
             des échanges dispersés. Dotalis regroupe les demandes, le suivi et
             la coordination dans une plateforme unique.
           </p>
@@ -366,14 +365,14 @@
                   <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.6"
                     stroke-linecap="round" />
                 </svg>
-                Aujourd'hui
+                Aujourd’hui
               </h3>
             </div>
             <ul class="compare__list" role="list">
               <li>Informations dispersées entre formulaires, tableurs et échanges informels</li>
               <li>Multiplication des appels et messages pour une même commande</li>
               <li>Suivi des commandes complexe, sans statut visible pour tous</li>
-              <li>Visibilité limitée sur l'activité et les opérations</li>
+              <li>Visibilité limitée sur l’activité et les opérations</li>
             </ul>
           </div>
 
@@ -411,7 +410,7 @@
           <h2 id="features-title">Une expérience adaptée à chaque métier</h2>
           <p class="lead">
             Dotalis propose un espace de travail dédié à chaque profil de
-            l'établissement, avec les fonctionnalités qui correspondent à son rôle.
+            l’établissement, avec les fonctionnalités qui correspondent à son rôle.
           </p>
         </div>
 
@@ -428,18 +427,18 @@
             </p>
             <ul class="feature__list" role="list">
               <li>Catalogue visuel de 20+ références avec stock en direct</li>
-              <li>Planification par créneau (08h–10h à 16h–18h) &amp; niveau d'urgence</li>
+              <li>Planification par créneau (08h–10h à 16h–18h) &amp; niveau d’urgence</li>
               <li>Suivi horodaté pas à pas et relance en 1 clic</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir l'espace Soins
+              Découvrir l’espace Soins
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--teal">
-            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Infirmière">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l’espace Infirmière">
               <button
                 type="button"
                 id="tab-nurse-1"
@@ -489,7 +488,7 @@
                 data-screen-src="assets/images/feature-nurse-timeline.webp"
                 data-screen-url="Dotalis — suivi commande &amp; bon PDF / QR"
                 data-screen-alt="Suivi de commande : timeline horodatée, ajustement cuisine et bon de livraison PDF"
-                data-screen-caption="Traçabilité de bout en bout : timeline horodatée, bandeau d'ajustement cuisine et bon de livraison PDF."
+                data-screen-caption="Traçabilité de bout en bout : timeline horodatée, bandeau d’ajustement cuisine et bon de livraison PDF."
               >04 · Suivi &amp; PDF</button>
             </div>
             <div
@@ -542,27 +541,27 @@
         <article class="feature feature--reverse reveal" data-role-gallery>
           <div class="feature__copy">
             <p class="feature__role feature__role--amber">Responsable Cuisine &amp; Préparateur</p>
-            <h3>Une tour de contrôle temps réel pour absorber les pics d'activité</h3>
+            <h3>Une tour de contrôle temps réel pour absorber les pics d’activité</h3>
             <p>
-              File de commandes triée automatiquement par niveau d'urgence et
+              File de commandes triée automatiquement par niveau d’urgence et
               créneau de livraison, pointage numérique ligne à ligne sur
               tablette, ajustement côte à côte sans altérer la demande initiale
               et gestion des marges TTC.
             </p>
             <ul class="feature__list" role="list">
               <li>File prioritaire actualisée toutes les 10s + commandes manuelles</li>
-              <li>Ajustement côte à côte &amp; exemption de facturation motivée (DOT-009)</li>
-              <li>Checklist préparation numérique &amp; tarification planifiée (KITCHEN-011)</li>
+              <li>Ajustement côte à côte &amp; exemption de facturation motivée</li>
+              <li>Checklist préparation numérique &amp; tarification planifiée</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir l'espace Cuisine
+              Découvrir l’espace Cuisine
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--amber">
-            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Cuisine">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l’espace Cuisine">
               <button
                 type="button"
                 id="tab-cuisine-1"
@@ -572,7 +571,7 @@
                 class="feature__screen-tab is-active"
                 data-screen-src="assets/images/feature-kitchen.webp"
                 data-screen-url="Dotalis — file de commandes en cuisine centrale"
-                data-screen-alt="File de commandes cuisine : filtres, badges d'urgence et actions"
+                data-screen-alt="File de commandes cuisine : filtres, badges d’urgence et actions"
                 data-screen-caption="File prioritaire temps réel : 7 nouvelles commandes, 2 en préparation, badges URGENCE / URGENT et actions groupées."
               >01 · File Prioritaire</button>
               <button
@@ -662,7 +661,7 @@
         <article class="feature reveal" data-role-gallery>
           <div class="feature__copy">
             <p class="feature__role feature__role--blue">Diététicienne &amp; Contrôle de gestion</p>
-            <h3>De la consommation par service à l'export comptable Excel en un clic</h3>
+            <h3>De la consommation par service à l’export comptable Excel en un clic</h3>
             <p>
               Analysez chaque semaine les dotations livrées (Alimentaire,
               Non-Alimentaire, Alcool) par unité de soins, isolez les commandes
@@ -675,14 +674,14 @@
               <li>Export Excel (.xlsx) immédiat &amp; envoi hebdomadaire automatisé</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir l'espace Diététique
+              Découvrir l’espace Diététique
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--blue">
-            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Diététicienne">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l’espace Diététicienne">
               <button
                 type="button"
                 id="tab-diet-1"
@@ -768,14 +767,14 @@
               <li>Journal des actions (100+ événements) consultable et exportable en CSV</li>
             </ul>
             <a class="btn btn--accent" href="#demo">
-              Découvrir l'espace Administration
+              Découvrir l’espace Administration
               <span class="btn__icon-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           </div>
           <div class="feature__stage feature__stage--teal">
-            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l'espace Administrateur">
+            <div class="feature__screen-tabs" role="tablist" aria-label="Écrans de l’espace Administrateur">
               <button
                 type="button"
                 id="tab-admin-1"
@@ -813,7 +812,7 @@
                 data-screen-url="Dotalis — journal des actions horodaté"
                 data-screen-alt="Journal des actions : événements horodatés, recherche et export CSV"
                 data-screen-caption="Journal des actions : recherche instantanée par acteur ou commande, filtre par entité et export CSV."
-              >03 · Journal d'Audit</button>
+              >03 · Journal d’Audit</button>
             </div>
             <div
               class="feature__panel"
@@ -881,7 +880,7 @@
         <ul class="impact-kpis reveal" role="list">
           <li class="impact-kpi">
             <span class="impact-kpi__value">1 clic</span>
-            <span class="impact-kpi__label">Renouvellement d'une dotation récurrente</span>
+            <span class="impact-kpi__label">Renouvellement d’une dotation récurrente</span>
           </li>
           <li class="impact-kpi">
             <span class="impact-kpi__value">10 s</span>
@@ -898,7 +897,7 @@
         </ul>
 
         <p class="impact-banner__note">
-          Chiffres et captures issus d'un jeu de données de démonstration.
+          Chiffres et captures issus d’un jeu de données de démonstration.
         </p>
       </div>
     </section>
@@ -913,7 +912,7 @@
           <h2 id="demo-video-title">Découvrez Dotalis en action</h2>
           <p class="lead">
             Un aperçu animé construit à partir des captures réelles de
-            l'application — données fictives de démonstration — ou la captation
+            l’application — données fictives de démonstration — ou la captation
             vidéo complète de 1 min 38.
           </p>
         </div>
@@ -931,7 +930,7 @@
                 id="mode-tab-narrative"
                 aria-selected="true"
                 aria-controls="narrative-studio"
-              >✦ Aperçu animé (captures réelles)</button>
+              ><span aria-hidden="true"></span>✦</span> Aperçu animé (captures réelles)</button>
               <button
                 type="button"
                 role="tab"
@@ -940,7 +939,7 @@
                 aria-selected="false"
                 aria-controls="video-mp4-frame"
                 tabindex="-1"
-              >▶ Vidéo complète (1 min 38 · MP4)</button>
+              ><span aria-hidden="true">▶</span> Vidéo complète (1 min 38 · MP4)</button>
             </div>
 
             <div class="narrative-controls" id="narrative-controls">
@@ -1025,7 +1024,7 @@
               aria-labelledby="mode-tab-video"
               hidden
             >
-              <!-- Captation réelle de l'application en production.
+              <!-- Captation réelle de l’application en production.
                    Pour remplacer la vidéo : déposer un nouveau
                    assets/videos/demo.mp4 (16:9, H.264) et mettre à jour
                    assets/videos/demo.vtt + la transcription ci-dessous. -->
@@ -1048,7 +1047,7 @@
                 Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
               </video>
 
-              <!-- Overlay d'accueil premium (masqué dès la lecture) -->
+              <!-- Overlay d’accueil premium (masqué dès la lecture) -->
               <div class="video-overlay" id="video-overlay">
                 <button
                   type="button"
@@ -1160,12 +1159,12 @@
               <div class="video-transcript__body">
                 <p>
                   La vidéo présente les parcours réels de la plateforme, profil
-                  par profil, capturés dans l'application en production.
+                  par profil, capturés dans l’application en production.
                 </p>
                 <p>
                   <strong>Infirmière (00:03)</strong> — Le tableau de bord affiche les
                   commandes récentes et les statistiques du mois. Depuis le
-                  catalogue, l'utilisatrice recherche un produit, filtre par
+                  catalogue, l’utilisatrice recherche un produit, filtre par
                   catégorie et ajoute des articles au panier. Elle finalise la
                   commande en renseignant le service de destination, la date et
                   le créneau de livraison, puis suit ses commandes et leur statut
@@ -1174,10 +1173,10 @@
                 <p>
                   <strong>Responsable Cuisine (00:35)</strong> — La file de commandes
                   liste les demandes avec leur statut, des filtres et une
-                  actualisation automatique. Le responsable ouvre l'ajustement
-                  d'une commande, consulte la file de préparation (checklist par
-                  commande), gère le catalogue (prix d'achat, de vente, marges)
-                  et consulte les rapports d'activité.
+                  actualisation automatique. Le responsable ouvre l’ajustement
+                  d’une commande, consulte la file de préparation (checklist par
+                  commande), gère le catalogue (prix d’achat, de vente, marges)
+                  et consulte les rapports d’activité.
                 </p>
                 <p>
                   <strong>Diététicienne (01:02)</strong> — Les rapports hebdomadaires
@@ -1185,10 +1184,10 @@
                   les répartitions par catégorie, avec le détail par service.
                 </p>
                 <p>
-                  <strong>Administrateur (01:18)</strong> — L'interface d'administration
+                  <strong>Administrateur (01:18)</strong> — L’interface d’administration
                   permet de gérer les utilisateurs et leurs rôles, de configurer
-                  les services de l'établissement et de consulter le journal
-                  d'audit, où chaque action est tracée et exportable.
+                  les services de l’établissement et de consulter le journal
+                  d’audit, où chaque action est tracée et exportable.
                 </p>
               </div>
             </details>
@@ -1213,8 +1212,8 @@
           <p class="eyebrow">Comment ça marche</p>
           <h2 id="steps-title">Trois étapes, un parcours clair</h2>
           <p class="lead">
-            De la saisie de la dotation par le service de soins jusqu'au suivi
-            des livraisons et des rapports d'activité.
+            De la saisie de la dotation par le service de soins jusqu’au suivi
+            des livraisons et des rapports d’activité.
           </p>
         </div>
 
@@ -1231,7 +1230,7 @@
             </span>
             <div class="step-card__body">
               <h3>1. Commander</h3>
-              <p>L'utilisateur habilité prépare sa commande dans le catalogue et la soumet.</p>
+              <p>L’utilisateur habilité prépare sa commande dans le catalogue et la soumet.</p>
             </div>
           </li>
 
@@ -1267,7 +1266,7 @@
 
     <!-- ============================================================
          TÉMOIGNAGES — section masquée en attendant des retours validés.
-         Pour la réactiver : retirer l'attribut `hidden` ci-dessous et
+         Pour la réactiver : retirer l’attribut `hidden` ci-dessous et
          rétablir les liens « Témoignages » dans la navigation et le footer.
          ============================================================ -->
     <section class="section" id="temoignages" aria-labelledby="testimonials-title" hidden>
@@ -1291,7 +1290,7 @@
               <p class="testimonial-card__status">Témoignage en cours de collecte</p>
             </div>
             <p class="testimonial-card__slot">
-              Retour d'expérience attendu : utilisation du catalogue et du
+              Retour d’expérience attendu : utilisation du catalogue et du
               suivi des commandes au quotidien.
             </p>
             <footer class="testimonial-card__footer">
@@ -1311,7 +1310,7 @@
               <p class="testimonial-card__status">Témoignage en cours de collecte</p>
             </div>
             <p class="testimonial-card__slot">
-              Retour d'expérience attendu : organisation du traitement des
+              Retour d’expérience attendu : organisation du traitement des
               commandes en vue Kanban.
             </p>
             <footer class="testimonial-card__footer">
@@ -1331,14 +1330,14 @@
               <p class="testimonial-card__status">Témoignage en cours de collecte</p>
             </div>
             <p class="testimonial-card__slot">
-              Retour d'expérience attendu : pilotage de l'activité et accès
+              Retour d’expérience attendu : pilotage de l’activité et accès
               aux rapports.
             </p>
             <footer class="testimonial-card__footer">
               <span class="testimonial-card__avatar testimonial-card__avatar--blue" aria-hidden="true">RE</span>
               <span>
                 <span class="testimonial-card__name">Profil visé</span>
-                <span class="testimonial-card__role">Responsable d'établissement · direction</span>
+                <span class="testimonial-card__role">Responsable d’établissement · direction</span>
               </span>
             </footer>
           </li>
@@ -1372,7 +1371,7 @@
             </span>
           </div>
           <a class="btn btn--accent" href="#demo">
-            Échanger avec l'équipe
+            Échanger avec l’équipe
             <span class="btn__icon-circle" aria-hidden="true">
               <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -1414,8 +1413,8 @@
                   stroke-width="1.7" stroke-linecap="round" />
               </svg>
             </span>
-            <h3>Fonctions d'audit</h3>
-            <p>L'administrateur dispose de fonctions d'audit pour suivre l'activité de la plateforme.</p>
+            <h3>Fonctions d’audit</h3>
+            <p>L’administrateur dispose de fonctions d’audit pour suivre l’activité de la plateforme.</p>
           </li>
           <li class="trust-card reveal">
             <span class="trust-card__badge trust-card__badge--blue" aria-hidden="true">
@@ -1467,7 +1466,7 @@
 
         <div class="faq container--narrow">
           <details class="faq__item reveal">
-            <summary>À qui s'adresse Dotalis ?</summary>
+            <summary>À qui s’adresse Dotalis ?</summary>
             <div class="faq__answer">
               <p>
                 Aux établissements de santé qui gèrent des commandes de dotation :
@@ -1489,7 +1488,7 @@
             <summary>Comment passer une commande ?</summary>
             <div class="faq__answer">
               <p>
-                Depuis l'espace Infirmière : parcourir le catalogue produits,
+                Depuis l’espace Infirmière : parcourir le catalogue produits,
                 composer le panier puis soumettre la commande. Elle est ensuite
                 visible par les équipes concernées.
               </p>
@@ -1499,7 +1498,7 @@
             <summary>Comment suivre les commandes ?</summary>
             <div class="faq__answer">
               <p>
-                Chaque commande affiche un statut suivi dans l'espace utilisateur.
+                Chaque commande affiche un statut suivi dans l’espace utilisateur.
                 Côté cuisine, une file de commandes priorisée organise le
                 traitement par étapes.
               </p>
@@ -1509,17 +1508,17 @@
             <summary>Quelles fonctionnalités sont disponibles pour la restauration ?</summary>
             <div class="faq__answer">
               <p>
-                Le profil Responsable Cuisine dispose d'une file de commandes
-                priorisée, de la gestion des étapes de traitement, d'ajustements
-                et de rapports d'activité.
+                Le profil Responsable Cuisine dispose d’une file de commandes
+                priorisée, de la gestion des étapes de traitement, d’ajustements
+                et de rapports d’activité.
               </p>
             </div>
           </details>
           <details class="faq__item reveal">
-            <summary>Existe-t-il des rapports de suivi de l'activité ?</summary>
+            <summary>Existe-t-il des rapports de suivi de l’activité ?</summary>
             <div class="faq__answer">
               <p>
-                Oui. L'espace Diététicienne donne accès à des rapports
+                Oui. L’espace Diététicienne donne accès à des rapports
                 hebdomadaires de dotation et de facturation, des analyses par
                 service et des exports Excel.
               </p>
@@ -1540,14 +1539,36 @@
             <div class="faq__answer">
               <p>
                 Dotalis est une application web hébergée dans le cloud :
-                aucune installation locale n'est nécessaire. Les comptes et les
-                rôles sont configurés par l'administrateur de l'établissement.
+                aucune installation locale n’est nécessaire. Les comptes et les
+                rôles sont configurés par l’administrateur de l’établissement.
                 Les modalités détaillées sont présentées lors de la démonstration.
               </p>
             </div>
           </details>
           <details class="faq__item reveal">
-            <summary>Comment contacter l'équipe ?</summary>
+            <summary>Où sont hébergées les données ?</summary>
+            <div class="faq__answer">
+              <p>
+                L’application est hébergée sur une infrastructure cloud
+                sécurisée. L’emplacement exact des données et les modalités de
+                traitement sont précisés lors de la démonstration et seront
+                détaillés dans la politique de confidentialité avant la mise en
+                service.
+              </p>
+            </div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Quel est le modèle de tarification ?</summary>
+            <div class="faq__answer">
+              <p>
+                La tarification dépend de la taille de l’établissement et des
+                profils activés. Elle est présentée lors de la démonstration,
+                sans engagement.
+              </p>
+            </div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Comment contacter l’équipe ?</summary>
             <div class="faq__answer">
               <p>
                 Par e-mail à
@@ -1572,7 +1593,7 @@
 
           <div class="cta-final__inner">
             <h2 id="cta-title">
-              Découvrez ce qu'Dotalis peut apporter à votre organisation
+              Découvrez ce qu’Dotalis peut apporter à votre organisation
             </h2>
             <p>
               Échangeons sur vos besoins et explorons les possibilités de la
@@ -1603,14 +1624,14 @@
           <p class="eyebrow">Contact</p>
           <h2 id="demo-form-title">Demander une démonstration</h2>
           <p class="lead">
-            Décrivez votre contexte en quelques lignes : l'équipe vous recontacte
+            Décrivez votre contexte en quelques lignes : l’équipe vous recontacte
             pour organiser une présentation adaptée à votre établissement.
           </p>
         </div>
 
         <!-- Endpoint : renseigner data-endpoint ci-dessous ou la constante
              FORM_ENDPOINT dans js/main.js. Sans endpoint configuré, le
-             formulaire n'envoie rien et propose le contact direct.
+             formulaire n’envoie rien et propose le contact direct.
              Ne jamais placer de clé API privée dans ce fichier. -->
         <form
           class="demo-form"
@@ -1714,12 +1735,7 @@
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
         <a class="brand brand--light" href="#top" aria-label="Dotalis — retour en haut de page">
-          <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#E8B954" />
-            <path d="M9 21.5v-11h4.3c4.6 0 8 2.4 8 5.5s-3.4 5.5-8 5.5H9zM11.6 19.1v-6.2h1.7c2.9 0 5 1.4 5 3.1s-2.1 3.1-5 3.1h-1.7z" fill="#10233F" fill-rule="evenodd" />
-            <circle cx="22.6" cy="10.4" r="2" fill="#133A3E" />
-          </svg>
-          <span class="brand__name">Dotalis</span>
+          <span class="brand__name"><span class="brand__initial">D</span>otalis</span>
         </a>
         <p>
           La plateforme de gestion des commandes de dotation pour les
@@ -1743,7 +1759,7 @@
           <ul role="list">
             <li>
               <a href="https://commande-ambulatoire-dotataion-production.up.railway.app/">
-                Accéder à l'application
+                Accéder à l’application
               </a>
             </li>
             <li><a href="#demo">Demander une démonstration</a></li>
