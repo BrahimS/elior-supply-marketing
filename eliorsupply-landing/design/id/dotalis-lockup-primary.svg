@@ -2,11 +2,11 @@
 <g transform="translate(8 8) scale(0.74)">
 <path fill="#10233F" fill-rule="evenodd" d="M0,57.1 L0,10 Q0,0 10,0 L67,0 A52.5,68 0 0 1 118.8,57.1 Z M90.7,57.1 A33.2,33.2 0 0 0 28.3,57.1 Z"/>
 <path fill="#10233F" fill-rule="evenodd" d="M0,83.9 L118.2,83.9 A52.5,72 0 0 1 67,140 L10,140 Q0,140 0,130 Z M88.9,83.9 A33.2,33.2 0 0 1 30.1,83.9 Z"/>
-<rect fill="#E8B954" x="0" y="63.7" width="26.4" height="5.1"/>
-<rect fill="#E8B954" x="92.6" y="63.7" width="27.4" height="5.1"/>
-<rect fill="#E8B954" x="0" y="72.8" width="27.0" height="5.1"/>
-<rect fill="#E8B954" x="92.0" y="72.8" width="28.0" height="5.1"/>
+<rect fill="#10233F" x="0" y="63.7" width="26.4" height="5.1"/>
+<rect fill="#10233F" x="92.6" y="63.7" width="27.4" height="5.1"/>
+<rect fill="#10233F" x="0" y="72.8" width="27.0" height="5.1"/>
+<rect fill="#10233F" x="92.0" y="72.8" width="28.0" height="5.1"/>
 </g>
-<text x="113.1" y="72.2" font-family="Inter, sans-serif" font-weight="800" font-size="34.0" letter-spacing="-0.5"><tspan fill="#E8B954">D</tspan><tspan fill="#10233F">otalis</tspan></text>
+<text x="113.1" y="72.2" font-family="Inter, sans-serif" font-weight="800" font-size="34.0" letter-spacing="-0.5"><tspan fill="#10233F">D</tspan><tspan fill="#10233F">otalis</tspan></text>
 <text x="113.1" y="91.5" font-family="Inter, sans-serif" font-weight="500" font-size="9.6" fill="#5C677D" letter-spacing="0.4">La dotation hospitalière, simplifiée.</text>
 </svg>
