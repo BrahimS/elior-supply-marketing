@@ -483,10 +483,6 @@ p {
   color: var(--color-accent);
 }
 
-.brand__initial {
-  color: var(--color-accent);
-}
-
 .site-nav {
   flex: 1;
   display: flex;
