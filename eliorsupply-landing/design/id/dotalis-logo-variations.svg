@@ -6,24 +6,24 @@
 <g transform="translate(212.8 174) scale(0.62)">
 <path fill="#10233F" fill-rule="evenodd" d="M0,57.1 L0,10 Q0,0 10,0 L67,0 A52.5,68 0 0 1 118.8,57.1 Z M90.7,57.1 A33.2,33.2 0 0 0 28.3,57.1 Z"/>
 <path fill="#10233F" fill-rule="evenodd" d="M0,83.9 L118.2,83.9 A52.5,72 0 0 1 67,140 L10,140 Q0,140 0,130 Z M88.9,83.9 A33.2,33.2 0 0 1 30.1,83.9 Z"/>
-<rect fill="#E8B954" x="0" y="63.7" width="26.4" height="5.1"/>
-<rect fill="#E8B954" x="92.6" y="63.7" width="27.4" height="5.1"/>
-<rect fill="#E8B954" x="0" y="72.8" width="27.0" height="5.1"/>
-<rect fill="#E8B954" x="92.0" y="72.8" width="28.0" height="5.1"/>
+<rect fill="#10233F" x="0" y="63.7" width="26.4" height="5.1"/>
+<rect fill="#10233F" x="92.6" y="63.7" width="27.4" height="5.1"/>
+<rect fill="#10233F" x="0" y="72.8" width="27.0" height="5.1"/>
+<rect fill="#10233F" x="92.0" y="72.8" width="28.0" height="5.1"/>
 </g>
-<text x="250.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#E8B954">D</tspan><tspan fill="#10233F">otalis</tspan></text>
+<text x="250.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#10233F">D</tspan><tspan fill="#10233F">otalis</tspan></text>
 <text x="250.0" y="303.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="7.1" fill="#5C677D" letter-spacing="0.5">La dotation hospitalière, simplifiée.</text>
 <text x="250.0" y="448" text-anchor="middle" font-size="11" fill="#5C677D" font-weight="600" letter-spacing="1.5">PRINCIPAL — NUIT ET OR</text></g>
 <g><rect x="470" y="140" width="380" height="330" rx="18" fill="#10233F" stroke="#E4E8F0"/>
 <g transform="translate(622.8 174) scale(0.62)">
 <path fill="#FFFFFF" fill-rule="evenodd" d="M0,57.1 L0,10 Q0,0 10,0 L67,0 A52.5,68 0 0 1 118.8,57.1 Z M90.7,57.1 A33.2,33.2 0 0 0 28.3,57.1 Z"/>
 <path fill="#FFFFFF" fill-rule="evenodd" d="M0,83.9 L118.2,83.9 A52.5,72 0 0 1 67,140 L10,140 Q0,140 0,130 Z M88.9,83.9 A33.2,33.2 0 0 1 30.1,83.9 Z"/>
-<rect fill="#E8B954" x="0" y="63.7" width="26.4" height="5.1"/>
-<rect fill="#E8B954" x="92.6" y="63.7" width="27.4" height="5.1"/>
-<rect fill="#E8B954" x="0" y="72.8" width="27.0" height="5.1"/>
-<rect fill="#E8B954" x="92.0" y="72.8" width="28.0" height="5.1"/>
+<rect fill="#FFFFFF" x="0" y="63.7" width="26.4" height="5.1"/>
+<rect fill="#FFFFFF" x="92.6" y="63.7" width="27.4" height="5.1"/>
+<rect fill="#FFFFFF" x="0" y="72.8" width="27.0" height="5.1"/>
+<rect fill="#FFFFFF" x="92.0" y="72.8" width="28.0" height="5.1"/>
 </g>
-<text x="660.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#E8B954">D</tspan><tspan fill="#FFFFFF">otalis</tspan></text>
+<text x="660.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#FFFFFF">D</tspan><tspan fill="#FFFFFF">otalis</tspan></text>
 <text x="660.0" y="303.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="7.1" fill="rgba(246,248,250,.75)" letter-spacing="0.5">La dotation hospitalière, simplifiée.</text>
 <text x="660.0" y="448" text-anchor="middle" font-size="11" fill="rgba(246,248,250,.75)" font-weight="600" letter-spacing="1.5">NUIT — INVERSÉ</text></g>
 <g><rect x="880" y="140" width="380" height="330" rx="18" fill="#FFFFFF" stroke="#E4E8F0"/>
@@ -35,7 +35,7 @@
 <rect fill="#16494D" x="0" y="72.8" width="27.0" height="5.1"/>
 <rect fill="#16494D" x="92.0" y="72.8" width="28.0" height="5.1"/>
 </g>
-<text x="1070.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#16494D">D</tspan><tspan fill="#10233F">otalis</tspan></text>
+<text x="1070.0" y="288.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#10233F">D</tspan><tspan fill="#10233F">otalis</tspan></text>
 <text x="1070.0" y="303.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="7.1" fill="#5C677D" letter-spacing="0.5">La dotation hospitalière, simplifiée.</text>
 <text x="1070.0" y="448" text-anchor="middle" font-size="11" fill="#5C677D" font-weight="600" letter-spacing="1.5">SARCELLE</text></g>
 <g><rect x="60" y="510" width="380" height="330" rx="18" fill="#FDF5E2" stroke="#E4E8F0"/>
@@ -47,7 +47,7 @@
 <rect fill="#10233F" x="0" y="72.8" width="27.0" height="5.1"/>
 <rect fill="#10233F" x="92.0" y="72.8" width="28.0" height="5.1"/>
 </g>
-<text x="250.0" y="658.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#E8B954">D</tspan><tspan fill="#10233F">otalis</tspan></text>
+<text x="250.0" y="658.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="26.0" letter-spacing="-0.5"><tspan fill="#10233F">D</tspan><tspan fill="#10233F">otalis</tspan></text>
 <text x="250.0" y="673.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="7.1" fill="#5C677D" letter-spacing="0.5">La dotation hospitalière, simplifiée.</text>
 <text x="250.0" y="818" text-anchor="middle" font-size="11" fill="#5C677D" font-weight="600" letter-spacing="1.5">IVOIRE — ACCENT</text></g>
 <g><rect x="470" y="510" width="380" height="330" rx="18" fill="#FFFFFF" stroke="#E4E8F0"/>
