@@ -26,7 +26,8 @@ function dotalix_contact_email(): string {
  * URL of the Dotalix web application.
  */
 function dotalix_app_url(): string {
-	return (string) apply_filters( 'dotalix_app_url', 'https://commande-ambulatoire-dotataion-production.up.railway.app/' );
+	$url = function_exists( 'dotalix_home' ) ? (string) dotalix_home( 'site.app_url' ) : '';
+	return (string) apply_filters( 'dotalix_app_url', '' !== $url ? $url : 'https://commande-ambulatoire-dotataion-production.up.railway.app/' );
 }
 
 /**

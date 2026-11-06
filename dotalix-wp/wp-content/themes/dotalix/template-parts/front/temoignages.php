@@ -25,10 +25,10 @@ if ( ! $dotalix_query->have_posts() ) {
     <section class="section" id="temoignages" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow"><?php esc_html_e( 'Témoignages', 'dotalix' ); ?></p>
-          <h2 id="testimonials-title"><?php esc_html_e( 'Les retours du terrain comptent', 'dotalix' ); ?></h2>
+          <p class="eyebrow"><?php echo esc_html( dotalix_home( 'temoignages.eyebrow' ) ); ?></p>
+          <h2 id="testimonials-title"><?php echo esc_html( dotalix_home( 'temoignages.title' ) ); ?></h2>
           <p class="lead">
-            <?php esc_html_e( 'Nous recueillons actuellement les retours des équipes qui utilisent la plateforme. Les témoignages ci-dessous seront publiés après validation par leurs auteurs.', 'dotalix' ); ?>
+            <?php echo esc_html( dotalix_home( 'temoignages.lead' ) ); ?>
           </p>
         </div>
 
@@ -48,7 +48,7 @@ if ( ! $dotalix_query->have_posts() ) {
                 <path d="M9.5 7C6.5 8.3 5 10.4 5 13.6V17h5v-5H7.4c.2-1.7 1-2.8 2.6-3.6L9.5 7zM18.5 7c-3 1.3-4.5 3.4-4.5 6.6V17h5v-5h-2.6c.2-1.7 1-2.8 2.6-3.6L18.5 7z" fill="currentColor" />
               </svg>
 			<?php if ( $dotalix_pending ) : ?>
-              <p class="testimonial-card__status"><?php esc_html_e( 'Témoignage en cours de collecte', 'dotalix' ); ?></p>
+              <p class="testimonial-card__status"><?php echo esc_html( dotalix_home( 'temoignages.pending_label' ) ); ?></p>
 			<?php endif; ?>
             </div>
             <p class="testimonial-card__slot"><?php echo esc_html( wp_strip_all_tags( get_the_content() ) ); ?></p>

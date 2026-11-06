@@ -8,9 +8,9 @@
 get_header();
 ?>
 <div class="container legal">
-	<h1><?php esc_html_e( 'Page introuvable', 'dotalix' ); ?></h1>
-	<p><?php esc_html_e( 'La page demandée n’existe pas ou a été déplacée.', 'dotalix' ); ?></p>
-	<p><a class="btn btn--accent" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Retour à l’accueil', 'dotalix' ); ?></a></p>
+	<h1><?php echo esc_html( dotalix_home( 'site.notfound_title' ) ); ?></h1>
+	<p><?php echo esc_html( dotalix_home( 'site.notfound_text' ) ); ?></p>
+	<p><a class="btn btn--accent" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( dotalix_home( 'site.notfound_button' ) ); ?></a></p>
 </div>
 <?php
 get_footer();

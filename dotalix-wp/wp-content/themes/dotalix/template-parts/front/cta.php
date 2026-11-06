@@ -1,41 +1,31 @@
 <?php
 /**
- * Front page section: cta.
+ * Front page section: final CTA (editable in Accueil → 11. Appel à l’action).
  *
  * @package Dotalix
  */
 
+$dotalix_c         = dotalix_home_section( 'cta' );
+$dotalix_secondary = $dotalix_c['secondary_url'] ? dotalix_link( $dotalix_c['secondary_url'] ) : 'mailto:' . dotalix_contact_email();
 ?>
-    <!-- ============================================================
-         CTA FINAL — Carte bannière arrondie avec cercles concentriques (image 1)
-         ============================================================ -->
     <section class="cta-banner-wrap" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta-final reveal">
           <span class="cta-final__ring cta-final__ring--left" aria-hidden="true"></span>
           <span class="cta-final__ring cta-final__ring--right" aria-hidden="true"></span>
-
           <div class="cta-final__inner">
-            <h2 id="cta-title">
-              Découvrez ce qu’Dotalix peut apporter à votre organisation
-            </h2>
-            <p>
-              Échangeons sur vos besoins et explorons les possibilités de la
-              plateforme pour vos équipes.
-            </p>
+            <h2 id="cta-title"><?php echo esc_html( $dotalix_c['title'] ); ?></h2>
+            <p><?php echo esc_html( $dotalix_c['text'] ); ?></p>
             <div class="cta-final__actions">
-              <a class="btn btn--accent btn--lg" href="#demo">
-                Demander une démonstration
-                <span class="btn__icon-circle" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
+              <a class="btn btn--accent btn--lg" href="<?php echo esc_url( dotalix_link( $dotalix_c['primary_url'] ) ); ?>">
+                <?php echo esc_html( $dotalix_c['primary_label'] ); ?>
+                <span class="btn__icon-circle" aria-hidden="true"><?php dotalix_the_icon( 'cta-1' ); ?></span>
               </a>
-              <a class="btn btn--ghost-light btn--lg" href="mailto:<?php echo esc_html( dotalix_contact_email() ); ?>">
-                Nous contacter
-              </a>
+              <?php if ( $dotalix_c['secondary_label'] ) : ?>
+              <a class="btn btn--ghost-light btn--lg" href="<?php echo esc_url( $dotalix_secondary ); ?>"><?php echo esc_html( $dotalix_c['secondary_label'] ); ?></a>
+              <?php endif; ?>
             </div>
           </div>
         </div>
       </div>
     </section>
-

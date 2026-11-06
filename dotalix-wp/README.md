@@ -45,6 +45,7 @@ wp dotalix seed            # idempotent; --force overwrites existing content
 
 | Content | Where |
 |---|---|
+| All home page sections (texts, buttons, images, cards, KPIs, steps, feature tabs, demo scenes/chapters/transcript, form labels and messages), header, footer, 404 page | Admin → Accueil (one panel per section, repeatable rows, Media Library images; « Rétablir le contenu par défaut » restores the original landing copy) |
 | Testimonials | Admin → Témoignages (author = title, quote = content, role/initials/avatar/"pending" = meta box) |
 | FAQ (+ FAQPage JSON-LD) | Admin → FAQ (question = title, answer = content, order = "Ordre") |
 | Menus | Apparence → Menus (`#section` links work from every page) |
@@ -64,6 +65,10 @@ composer lint        # PHPCS + WordPress Coding Standards
 composer test        # PHPUnit + Brain Monkey
 npm run test:e2e     # Playwright (desktop + mobile), MAMP must be running
 ```
+
+The admin editing test (`e2e/admin.spec.ts`) runs only when `DOTALIX_ADMIN_USER` and `DOTALIX_ADMIN_PASSWORD` are set; it edits the final CTA title, checks the front page, then restores the previous value.
+
+Adding a home field: declare it in `wp-content/mu-plugins/dotalix-site/includes/home-schema/<section>.php` (type, label, default) and read it in the template with `dotalix_home_section( '<section>' )`.
 
 ## Deployment
 

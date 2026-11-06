@@ -31,8 +31,8 @@ $dotalix_schema = array(
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow"><?php esc_html_e( 'FAQ', 'dotalix' ); ?></p>
-          <h2 id="faq-title"><?php esc_html_e( 'Questions fréquentes', 'dotalix' ); ?></h2>
+          <p class="eyebrow"><?php echo esc_html( dotalix_home( 'faq.eyebrow' ) ); ?></p>
+          <h2 id="faq-title"><?php echo esc_html( dotalix_home( 'faq.title' ) ); ?></h2>
         </div>
 
         <div class="faq container--narrow">

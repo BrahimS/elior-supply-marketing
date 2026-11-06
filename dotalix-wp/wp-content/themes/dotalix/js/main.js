@@ -136,6 +136,13 @@
     const endpoint = (form.dataset.endpoint || FORM_ENDPOINT).trim();
     const contactLink =
       `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+    const escapeHtml = (text) =>
+      String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const messages = {
+      sending: form.dataset.msgSending || "Envoi en cours…",
+      success: escapeHtml(form.dataset.msgSuccess || "Votre demande a bien été envoyée. L’équipe vous recontactera rapidement pour organiser la démonstration."),
+      error: escapeHtml(form.dataset.msgError || "L’envoi a échoué. Réessayez, ou contactez-nous à"),
+    };
 
     function setStatus(type, messageHtml) {
       status.hidden = false;
@@ -148,7 +155,7 @@
       if (!submitBtn) return;
       submitBtn.disabled = isLoading;
       submitBtn.classList.toggle("is-loading", isLoading);
-      submitBtn.textContent = isLoading ? "Envoi en cours…" : submitLabel;
+      submitBtn.textContent = isLoading ? messages.sending : submitLabel;
     }
 
     /* Efface l’état d’erreur dès que le champ redevient valide */
@@ -216,15 +223,11 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         form.reset();
-        setStatus(
-          "success",
-          "Votre demande a bien été envoyée. L’équipe vous recontactera " +
-            "rapidement pour organiser la démonstration."
-        );
+        setStatus("success", messages.success);
       } catch (error) {
         setStatus(
           "error",
-          `L’envoi a échoué. Réessayez, ou contactez-nous à ${contactLink}.`
+          `${messages.error} ${contactLink}.`
         );
       } finally {
         setLoading(false);
@@ -343,8 +346,9 @@
             urlEl.textContent = tab.dataset.screenUrl;
           }
           if (captionEl && tab.dataset.screenCaption) {
-            captionEl.innerHTML =
-              "<strong>Capture réelle :</strong> " + tab.dataset.screenCaption;
+            const prefix = document.createElement("strong");
+            prefix.textContent = captionEl.dataset.captionPrefix || "Capture réelle :";
+            captionEl.replaceChildren(prefix, " " + tab.dataset.screenCaption);
           }
           if (panel && tab.id) {
             panel.setAttribute("aria-labelledby", tab.id);
@@ -372,7 +376,16 @@
   /* scroll : fraction (0–1) de la hauteur déroulable, calculée dynamiquement.
      dwell : durée d’affichage de la scène en ms (les écrans denses
      restent plus longtemps). */
-  const NARRATIVE_SCENES = [
+  const EDITABLE_SCENES = (() => {
+    const el = document.getElementById("dotalix-scenes");
+    try {
+      const data = el ? JSON.parse(el.textContent) : [];
+      return Array.isArray(data) && data.length ? data : null;
+    } catch (error) {
+      return null;
+    }
+  })();
+  const NARRATIVE_SCENES = EDITABLE_SCENES || [
     {
       step: "01 / 12",
       short: "01 · Portail",
