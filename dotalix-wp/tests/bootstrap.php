@@ -1,0 +1,17 @@
+<?php
+/**
+ * PHPUnit bootstrap: Brain Monkey, no WordPress runtime.
+ *
+ * @package DotalixSite
+ */
+
+require_once dirname( __DIR__ ) . '/vendor/autoload.php';
+
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
+
+require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/settings.php';
+require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/demo-request.php';
+require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/post-types.php';
+require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/home-content.php';

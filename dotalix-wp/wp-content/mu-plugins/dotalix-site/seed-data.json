@@ -1,0 +1,86 @@
+{
+  "pages": [
+    {
+      "slug": "mentions-legales",
+      "title": "Mentions légales",
+      "content": "<p class=\"legal__note\">Document en cours de rédaction — à compléter par un conseil juridique avant la mise en production.</p>\n<h2>Éditeur du site</h2>\n<p>Dotalix — [forme juridique], au capital de [montant] €, immatriculée au RCS de [ville] sous le n° [SIREN]. Siège social : [adresse]. Directeur de la publication : [nom]. Contact : <a href=\"mailto:support@dotalix.fr\">support@dotalix.fr</a>.</p>\n<h2>Hébergement</h2>\n<p>Le site est hébergé par [hébergeur, adresse, téléphone]. L’application est hébergée dans le cloud [préciser région/prestataire].</p>\n<h2>Propriété intellectuelle</h2>\n<p>L’ensemble des contenus du site (marque Dotalix, logotype, textes, captures) est protégé. Toute reproduction sans autorisation est interdite.</p>\n<h2>Responsabilité</h2>\n<p>Les informations du site sont fournies à titre indicatif. Dotalix ne saurait être tenu responsable des dommages liés à l’utilisation du site.</p>"
+    },
+    {
+      "slug": "politique-de-confidentialite",
+      "title": "Politique de confidentialité",
+      "content": "<p class=\"legal__note\">Document en cours de rédaction — à compléter par un conseil juridique avant la mise en production.</p>\n<h2>Données collectées</h2>\n<p>Via le formulaire de démonstration : nom, e-mail professionnel, établissement, fonction, téléphone (facultatif) et message. Aucune donnée de santé de patient n’est collectée sur ce site.</p>\n<h2>Finalité et base légale</h2>\n<p>Les données servent exclusivement à répondre aux demandes de démonstration et de contact (intérêt légitime / mesures précontractuelles).</p>\n<h2>Durée de conservation</h2>\n<p>Les données de contact sont conservées [X mois] puis supprimées.</p>\n<h2>Destinataires et sous-traitants</h2>\n<p>Les données ne sont pas cédées à des tiers. Les sous-traitants éventuels (hébergeur, outil de formulaire) seront listés ici.</p>\n<h2>Vos droits</h2>\n<p>Conformément au RGPD, vous disposez de droits d’accès, rectification, effacement, limitation et opposition. Écrivez à <a href=\"mailto:support@dotalix.fr\">support@dotalix.fr</a>. Vous pouvez saisir la CNIL.</p>\n<h2>Cookies</h2>\n<p>Ce site ne dépose aucun cookie de suivi ou de mesure d’audience.</p>"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Profil visé",
+      "role": "Infirmière · établissement hospitalier",
+      "quote": "Retour d’expérience attendu : utilisation du catalogue et du suivi des commandes au quotidien.",
+      "initials": "IN",
+      "avatar": "teal",
+      "pending": true
+    },
+    {
+      "name": "Profil visé",
+      "role": "Responsable de cuisine · restauration hospitalière",
+      "quote": "Retour d’expérience attendu : organisation du traitement des commandes en vue Kanban.",
+      "initials": "RC",
+      "avatar": "amber",
+      "pending": true
+    },
+    {
+      "name": "Profil visé",
+      "role": "Responsable d’établissement · direction",
+      "quote": "Retour d’expérience attendu : pilotage de l’activité et accès aux rapports.",
+      "initials": "RE",
+      "avatar": "blue",
+      "pending": true
+    }
+  ],
+  "faq": [
+    {
+      "question": "À qui s’adresse Dotalix ?",
+      "answer": "<p>\nAux établissements de santé qui gèrent des commandes de dotation :\néquipes soignantes, restauration, diététique et administration.\n</p>"
+    },
+    {
+      "question": "Quels sont les profils utilisateurs ?",
+      "answer": "<p>\nQuatre profils : Administrateur (configuration et gestion des\nutilisateurs), Infirmière (commandes), Responsable Cuisine\n(traitement) et Diététicienne (suivi des dotations et rapports).\n</p>"
+    },
+    {
+      "question": "Comment passer une commande ?",
+      "answer": "<p>\nDepuis l’espace Infirmière : parcourir le catalogue produits,\ncomposer le panier puis soumettre la commande. Elle est ensuite\nvisible par les équipes concernées.\n</p>"
+    },
+    {
+      "question": "Comment suivre les commandes ?",
+      "answer": "<p>\nChaque commande affiche un statut suivi dans l’espace utilisateur.\nCôté cuisine, une file de commandes priorisée organise le\ntraitement par étapes.\n</p>"
+    },
+    {
+      "question": "Quelles fonctionnalités sont disponibles pour la restauration ?",
+      "answer": "<p>\nLe profil Responsable Cuisine dispose d’une file de commandes\npriorisée, de la gestion des étapes de traitement, d’ajustements\net de rapports d’activité.\n</p>"
+    },
+    {
+      "question": "Existe-t-il des rapports de suivi de l’activité ?",
+      "answer": "<p>\nOui. L’espace Diététicienne donne accès à des rapports\nhebdomadaires de dotation et de facturation, des analyses par\nservice et des exports Excel.\n</p>"
+    },
+    {
+      "question": "Comment obtenir une démonstration ?",
+      "answer": "<p>\nVia le bouton « Demander une démonstration » de cette page, ou en\nécrivant à\n<a href=\"mailto:support@dotalix.fr\">support@dotalix.fr</a>.\n</p>"
+    },
+    {
+      "question": "Quelles sont les modalités de déploiement ?",
+      "answer": "<p>\nDotalix est une application web hébergée dans le cloud :\naucune installation locale n’est nécessaire. Les comptes et les\nrôles sont configurés par l’administrateur de l’établissement.\nLes modalités détaillées sont présentées lors de la démonstration.\n</p>"
+    },
+    {
+      "question": "Où sont hébergées les données ?",
+      "answer": "<p>\nL’application est hébergée sur une infrastructure cloud\nsécurisée. L’emplacement exact des données et les modalités de\ntraitement sont précisés lors de la démonstration et seront\ndétaillés dans la politique de confidentialité avant la mise en\nservice.\n</p>"
+    },
+    {
+      "question": "Quel est le modèle de tarification ?",
+      "answer": "<p>\nLa tarification dépend de la taille de l’établissement et des\nprofils activés. Elle est présentée lors de la démonstration,\nsans engagement.\n</p>"
+    },
+    {
+      "question": "Comment contacter l’équipe ?",
+      "answer": "<p>\nPar e-mail à\n<a href=\"mailto:support@dotalix.fr\">support@dotalix.fr</a>.\n</p>"
+    }
+  ]
+}

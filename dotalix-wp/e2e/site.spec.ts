@@ -1,0 +1,113 @@
+import { test, expect, type Page } from "@playwright/test";
+
+function trackConsoleErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  page.on("pageerror", (err) => errors.push(err.message));
+  return errors;
+}
+
+test.describe("Front page", () => {
+  test("renders every section without console errors", async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    await page.goto("./");
+
+    await expect(page).toHaveTitle("Dotalix — Gestion des commandes de dotation hospitalière");
+    await expect(page.locator("h1")).toHaveCount(1);
+    for (const id of ["top", "solution", "fonctionnalites", "demonstration", "fonctionnement", "temoignages", "securite", "faq", "demo"]) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
+  });
+
+  test("navigation anchors scroll to their section", async ({ page, isMobile }) => {
+    await page.goto("./");
+    if (isMobile) await page.locator(".nav-toggle").click();
+    await page.locator(".site-nav__list a", { hasText: "FAQ" }).first().click();
+    await expect(page).toHaveURL(/#faq$/);
+    await expect(page.locator("#faq")).toBeInViewport();
+  });
+
+  test("mobile menu toggles aria-expanded", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "mobile only");
+    await page.goto("./");
+    const toggle = page.locator(".nav-toggle");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("FAQ items open and show their answer", async ({ page }) => {
+    await page.goto("./");
+    const items = page.locator(".faq__item");
+    await expect(items).toHaveCount(11);
+    await items.first().locator("summary").click();
+    await expect(items.first()).toHaveAttribute("open", "");
+    await expect(items.first().locator(".faq__answer")).toBeVisible();
+  });
+
+  test("demo video is lazy with French subtitles", async ({ page }) => {
+    await page.goto("./");
+    const video = page.locator("#demonstration video");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).toHaveAttribute("poster", /video-poster/);
+    await expect(video.locator('track[srclang="fr"]')).toHaveCount(1);
+  });
+});
+
+test.describe("Demo form", () => {
+  test("flags required fields on empty submit", async ({ page }) => {
+    await page.goto("./#demo");
+    await page.locator("#demo-form button[type=submit]").click();
+    await expect(page.locator('#demo-form [name="name"]')).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator('#demo-form [name="email"]')).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("submits a valid request to the REST endpoint", async ({ page }) => {
+    await page.goto("./#demo");
+    const form = page.locator("#demo-form");
+    await form.locator('[name="name"]').fill("Test E2E");
+    await form.locator('[name="email"]').fill("e2e@example.com");
+    await form.locator('[name="organization"]').fill("CHU Playwright");
+    const role = form.locator('[name="role"]');
+    if ((await role.evaluate((el) => el.tagName)) === "SELECT") {
+      await role.selectOption({ index: 1 });
+    } else {
+      await role.fill("Cadre de santé");
+    }
+    const [response] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes("dotalix/v1/demo-request")),
+      form.locator("button[type=submit]").click(),
+    ]);
+    expect(response.status()).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    await expect(page.locator("#demo-form-status")).not.toBeEmpty();
+  });
+
+  test("rejects requests without a valid nonce", async ({ request }) => {
+    const res = await request.post("wp-json/dotalix/v1/demo-request", {
+      data: { name: "x", email: "x@example.com", organization: "x", role: "x" },
+    });
+    expect(res.status()).toBe(403);
+  });
+});
+
+test.describe("Legal pages", () => {
+  for (const [slug, title] of [
+    ["mentions-legales", "Mentions légales"],
+    ["politique-de-confidentialite", "Politique de confidentialité"],
+  ]) {
+    test(`${slug} is reachable from the footer and not indexed`, async ({ page }) => {
+      await page.goto("./");
+      await page.locator(`footer a[href*="${slug}"]`).first().click();
+      await expect(page.locator("h1")).toHaveText(title);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    });
+  }
+});
