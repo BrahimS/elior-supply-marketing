@@ -58,6 +58,15 @@
     rel="stylesheet"
   >
 
+  <!-- Google Analytics 4 — remplacer G-XXXXXXXXXX par l'ID de mesure réel -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -89,6 +98,7 @@
           <li><a class="site-nav__link" href="#solution">La solution</a></li>
           <li><a class="site-nav__link" href="#fonctionnalites">Fonctionnalités</a></li>
           <li><a class="site-nav__link" href="#demonstration">Démonstration</a></li>
+          <li><a class="site-nav__link" href="#temoignages">Témoignages</a></li>
           <li><a class="site-nav__link" href="#faq">FAQ</a></li>
           <li class="site-nav__actions-mobile">
             <a
@@ -1294,7 +1304,7 @@
          Pour la réactiver : retirer l’attribut `hidden` ci-dessous et
          rétablir les liens « Témoignages » dans la navigation et le footer.
          ============================================================ -->
-    <section class="section" id="temoignages" aria-labelledby="testimonials-title" hidden>
+    <section class="section" id="temoignages" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Témoignages</p>
@@ -1777,6 +1787,7 @@
             <li><a href="#solution">La solution</a></li>
             <li><a href="#fonctionnalites">Fonctionnalités</a></li>
             <li><a href="#demonstration">Démonstration</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
