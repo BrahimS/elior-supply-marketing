@@ -11,8 +11,7 @@
     name="description"
     content="Dotalix facilite la gestion des commandes de dotation hospitalière et accompagne les équipes soignantes, les responsables de cuisine et les administrateurs dans leur organisation quotidienne."
   >
-  <!-- TODO: définir l’URL canonique une fois le domaine de production connu -->
-  <!-- <link rel="canonical" href="https://www.example.com/"> -->
+  <link rel="canonical" href="https://dotalix.fr/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -23,7 +22,27 @@
     property="og:description"
     content="Une plateforme pensée pour les réalités opérationnelles des établissements de santé : commandes, suivi et coordination au même endroit."
   >
-  <!-- TODO: ajouter og:url et og:image (capture réelle) lors du déploiement -->
+  <meta property="og:url" content="https://dotalix.fr/">
+  <meta property="og:image" content="https://dotalix.fr/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dotalix — Gestion des commandes de dotation hospitalière">
+  <meta name="twitter:description" content="Une plateforme pensée pour les réalités opérationnelles des établissements de santé.">
+  <meta name="twitter:image" content="https://dotalix.fr/assets/images/og-cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dotalix",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Plateforme de gestion des commandes de dotation hospitalière pour les établissements de santé.",
+    "url": "https://dotalix.fr/",
+    "inLanguage": "fr",
+    "offers": { "@type": "Offer", "category": "SaaS" }
+  }
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
@@ -38,6 +57,15 @@
     href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
+
+  <!-- Google Analytics 4 — remplacer G-XXXXXXXXXX par l'ID de mesure réel -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -70,6 +98,7 @@
           <li><a class="site-nav__link" href="#solution">La solution</a></li>
           <li><a class="site-nav__link" href="#fonctionnalites">Fonctionnalités</a></li>
           <li><a class="site-nav__link" href="#demonstration">Démonstration</a></li>
+          <li><a class="site-nav__link" href="#temoignages">Témoignages</a></li>
           <li><a class="site-nav__link" href="#faq">FAQ</a></li>
           <li class="site-nav__actions-mobile">
             <a
@@ -154,7 +183,7 @@
             <img
               class="hero-frame-img"
               id="hero-browser-img"
-              src="assets/images/hero-dashboard.webp"
+              src="assets/images/hero-dashboard.webp" srcset="assets/images/hero-dashboard-800w.webp 800w, assets/images/hero-dashboard-1200w.webp 1200w, assets/images/hero-dashboard.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
               alt="Tableau de bord Dotalix : commandes récentes, actions rapides et statistiques du mois"
               width="1600"
               height="1000"
@@ -216,7 +245,7 @@
               <button
                 type="button"
                 class="role-ribbon__btn is-active"
-                data-hero-src="assets/images/hero-dashboard.webp"
+                data-hero-src="assets/images/hero-dashboard.webp" srcset="assets/images/hero-dashboard-800w.webp 800w, assets/images/hero-dashboard-1200w.webp 1200w, assets/images/hero-dashboard.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-hero-url="Dotalix — tableau de bord infirmière (cardiologie)"
                 data-hero-alt="Tableau de bord Infirmière : commandes Cardiologie, actions rapides et statistiques"
               >
@@ -228,7 +257,7 @@
               <button
                 type="button"
                 class="role-ribbon__btn"
-                data-hero-src="assets/images/feature-kitchen.webp"
+                data-hero-src="assets/images/feature-kitchen.webp" srcset="assets/images/feature-kitchen-800w.webp 800w, assets/images/feature-kitchen-1200w.webp 1200w, assets/images/feature-kitchen.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-hero-url="Dotalix — file de commandes en cuisine centrale"
                 data-hero-alt="File de commandes Responsable Cuisine : tri prioritaire, urgences et actions"
               >
@@ -240,7 +269,7 @@
               <button
                 type="button"
                 class="role-ribbon__btn"
-                data-hero-src="assets/images/feature-dietitian.webp"
+                data-hero-src="assets/images/feature-dietitian.webp" srcset="assets/images/feature-dietitian-800w.webp 800w, assets/images/feature-dietitian-1200w.webp 1200w, assets/images/feature-dietitian.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-hero-url="Dotalix — rapports hebdomadaires &amp; facturation diététique"
                 data-hero-alt="Rapports hebdomadaires Diététicienne : 789,10 € à facturer sur 5 services actifs"
               >
@@ -252,7 +281,7 @@
               <button
                 type="button"
                 class="role-ribbon__btn"
-                data-hero-src="assets/images/feature-admin-audit.webp"
+                data-hero-src="assets/images/feature-admin-audit.webp" srcset="assets/images/feature-admin-audit-800w.webp 800w, assets/images/feature-admin-audit-1200w.webp 1200w, assets/images/feature-admin-audit.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-hero-url="Dotalix — gouvernance &amp; journal des actions"
                 data-hero-alt="Journal des actions Administrateur : événements horodatés et export CSV"
               >
@@ -452,7 +481,7 @@
                 aria-selected="true"
                 aria-controls="panel-nurse"
                 class="feature__screen-tab is-active"
-                data-screen-src="assets/images/feature-nurse.webp"
+                data-screen-src="assets/images/feature-nurse.webp" srcset="assets/images/feature-nurse-800w.webp 800w, assets/images/feature-nurse-1200w.webp 1200w, assets/images/feature-nurse.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — catalogue produits illustré"
                 data-screen-alt="Catalogue produits Dotalix : recherche, filtres par famille et ajout au panier"
                 data-screen-caption="Catalogue dotation : filtres par famille (Alimentaire, Boissons, Médical) et ajout rapide au panier."
@@ -465,7 +494,7 @@
                 aria-controls="panel-nurse"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/hero-dashboard.webp"
+                data-screen-src="assets/images/hero-dashboard.webp" srcset="assets/images/hero-dashboard-800w.webp 800w, assets/images/hero-dashboard-1200w.webp 1200w, assets/images/hero-dashboard.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — tableau de bord cardiologie"
                 data-screen-alt="Tableau de bord infirmière : commandes du service Cardiologie, statistiques et actions rapides"
                 data-screen-caption="Tableau de bord infirmier : 9 commandes passées, 224 articles et renouvellement en 1 clic."
@@ -478,7 +507,7 @@
                 aria-controls="panel-nurse"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-nurse-checkout.webp"
+                data-screen-src="assets/images/feature-nurse-checkout.webp" srcset="assets/images/feature-nurse-checkout-800w.webp 800w, assets/images/feature-nurse-checkout-1200w.webp 1200w, assets/images/feature-nurse-checkout.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — planification &amp; créneaux de livraison"
                 data-screen-alt="Validation de commande : service de destination, créneaux horaires et niveau de priorité"
                 data-screen-caption="Validation de commande : sélection du service, contrôle des créneaux horaires et priorité (Standard, Urgent, Urgence)."
@@ -491,7 +520,7 @@
                 aria-controls="panel-nurse"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-nurse-timeline.webp"
+                data-screen-src="assets/images/feature-nurse-timeline.webp" srcset="assets/images/feature-nurse-timeline-800w.webp 800w, assets/images/feature-nurse-timeline-1200w.webp 1200w, assets/images/feature-nurse-timeline.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — suivi commande &amp; bon PDF / QR"
                 data-screen-alt="Suivi de commande : timeline horodatée, ajustement cuisine et bon de livraison PDF"
                 data-screen-caption="Traçabilité de bout en bout : timeline horodatée, bandeau d’ajustement cuisine et bon de livraison PDF."
@@ -513,7 +542,7 @@
               </div>
               <img
                 data-role-img
-                src="assets/images/feature-nurse.webp"
+                src="assets/images/feature-nurse.webp" srcset="assets/images/feature-nurse-800w.webp 800w, assets/images/feature-nurse-1200w.webp 1200w, assets/images/feature-nurse.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt="Catalogue produits Dotalix : recherche, catégories et ajout au panier"
                 width="1600"
                 height="1000"
@@ -532,7 +561,7 @@
             </div>
             <div class="feature__subcard" aria-hidden="true">
               <img
-                src="assets/images/feature-nurse-orders.webp"
+                src="assets/images/feature-nurse-orders.webp" srcset="assets/images/feature-nurse-orders-800w.webp 800w, assets/images/feature-nurse-orders-1200w.webp 1200w, assets/images/feature-nurse-orders.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt=""
                 width="800"
                 height="500"
@@ -575,7 +604,7 @@
                 aria-selected="true"
                 aria-controls="panel-cuisine"
                 class="feature__screen-tab is-active"
-                data-screen-src="assets/images/feature-kitchen.webp"
+                data-screen-src="assets/images/feature-kitchen.webp" srcset="assets/images/feature-kitchen-800w.webp 800w, assets/images/feature-kitchen-1200w.webp 1200w, assets/images/feature-kitchen.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — file de commandes en cuisine centrale"
                 data-screen-alt="File de commandes cuisine : filtres, badges d’urgence et actions"
                 data-screen-caption="File prioritaire temps réel : 7 nouvelles commandes, 2 en préparation, badges URGENCE / URGENT et actions groupées."
@@ -588,7 +617,7 @@
                 aria-controls="panel-cuisine"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-kitchen-adjust.webp"
+                data-screen-src="assets/images/feature-kitchen-adjust.webp" srcset="assets/images/feature-kitchen-adjust-800w.webp 800w, assets/images/feature-kitchen-adjust-1200w.webp 1200w, assets/images/feature-kitchen-adjust.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — ajustement côte à côte &amp; facturation"
                 data-screen-alt="Ajustement de commande : demande initiale conservée et quantités ajustées"
                 data-screen-caption="Ajustement sans altération : commande originale conservée à gauche, quantités ajustées à droite et option Hors facturation."
@@ -601,7 +630,7 @@
                 aria-controls="panel-cuisine"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-kitchen-checklist.webp"
+                data-screen-src="assets/images/feature-kitchen-checklist.webp" srcset="assets/images/feature-kitchen-checklist-800w.webp 800w, assets/images/feature-kitchen-checklist-1200w.webp 1200w, assets/images/feature-kitchen-checklist.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — checklist numérique préparateur"
                 data-screen-alt="Checklist de préparation numérique : pointage article par article"
                 data-screen-caption="Checklist zéro papier : pointage article par article avec remarques de lot et validation de remise au service."
@@ -614,7 +643,7 @@
                 aria-controls="panel-cuisine"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-kitchen-pricing.webp"
+                data-screen-src="assets/images/feature-kitchen-pricing.webp" srcset="assets/images/feature-kitchen-pricing-800w.webp 800w, assets/images/feature-kitchen-pricing-1200w.webp 1200w, assets/images/feature-kitchen-pricing.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — gestion produits, marges &amp; tarifs planifiés"
                 data-screen-alt="Gestion tarifaire : prix TTC, marges et revalorisation planifiée"
                 data-screen-caption="Gestion tarifaire TTC : calcul automatique des marges (17%) et revalorisation planifiée (4,90 € dès le 31/10/2026)."
@@ -636,7 +665,7 @@
               </div>
               <img
                 data-role-img
-                src="assets/images/feature-kitchen.webp"
+                src="assets/images/feature-kitchen.webp" srcset="assets/images/feature-kitchen-800w.webp 800w, assets/images/feature-kitchen-1200w.webp 1200w, assets/images/feature-kitchen.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt="File de commandes côté cuisine : statuts, filtres, impression et ajustements"
                 width="1600"
                 height="1000"
@@ -695,7 +724,7 @@
                 aria-selected="true"
                 aria-controls="panel-diet"
                 class="feature__screen-tab is-active"
-                data-screen-src="assets/images/feature-dietitian.webp"
+                data-screen-src="assets/images/feature-dietitian.webp" srcset="assets/images/feature-dietitian-800w.webp 800w, assets/images/feature-dietitian-1200w.webp 1200w, assets/images/feature-dietitian.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — rapports hebdomadaires &amp; facturation"
                 data-screen-alt="Rapports hebdomadaires diététique : montants à facturer et répartition par catégorie"
                 data-screen-caption="Synthèse hebdomadaire : 11 commandes livrées, 5 services actifs, 789,10 € TTC à facturer et export Excel en 1 clic."
@@ -708,7 +737,7 @@
                 aria-controls="panel-diet"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-dietitian-ward.webp"
+                data-screen-src="assets/images/feature-dietitian-ward.webp" srcset="assets/images/feature-dietitian-ward-800w.webp 800w, assets/images/feature-dietitian-ward-1200w.webp 1200w, assets/images/feature-dietitian-ward.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — détail granulaire service cardiologie"
                 data-screen-alt="Détail par service : dotations livrées en Cardiologie et ventilation quotidienne"
                 data-screen-caption="Contrôle de gestion par service : détail de chaque commande livrée en Cardiologie (220,30 € TTC) et ventilation quotidienne."
@@ -730,7 +759,7 @@
               </div>
               <img
                 data-role-img
-                src="assets/images/feature-dietitian.webp"
+                src="assets/images/feature-dietitian.webp" srcset="assets/images/feature-dietitian-800w.webp 800w, assets/images/feature-dietitian-1200w.webp 1200w, assets/images/feature-dietitian.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt="Rapports hebdomadaires de la diététicienne : commandes traitées, montants à facturer et répartition par catégorie"
                 width="1600"
                 height="1000"
@@ -788,7 +817,7 @@
                 aria-selected="true"
                 aria-controls="panel-admin"
                 class="feature__screen-tab is-active"
-                data-screen-src="assets/images/feature-admin.webp"
+                data-screen-src="assets/images/feature-admin.webp" srcset="assets/images/feature-admin-800w.webp 800w, assets/images/feature-admin-1200w.webp 1200w, assets/images/feature-admin.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — administration des utilisateurs et rôles"
                 data-screen-alt="Administration des utilisateurs : comptes, rôles et affectations par service"
                 data-screen-caption="Gestion des accès : 10 comptes collaborateurs répartis sur 5 rôles avec activation/désactivation immédiate."
@@ -801,7 +830,7 @@
                 aria-controls="panel-admin"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-admin-services.webp"
+                data-screen-src="assets/images/feature-admin-services.webp" srcset="assets/images/feature-admin-services-800w.webp 800w, assets/images/feature-admin-services-1200w.webp 1200w, assets/images/feature-admin-services.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — référentiel des services hospitaliers"
                 data-screen-alt="Référentiel des services hospitaliers : localisation, responsables et effectifs"
                 data-screen-caption="Référentiel hospitalier : 8 services configurés avec localisation (Bâtiment/Étage), responsable médical et effectifs."
@@ -814,7 +843,7 @@
                 aria-controls="panel-admin"
                 tabindex="-1"
                 class="feature__screen-tab"
-                data-screen-src="assets/images/feature-admin-audit.webp"
+                data-screen-src="assets/images/feature-admin-audit.webp" srcset="assets/images/feature-admin-audit-800w.webp 800w, assets/images/feature-admin-audit-1200w.webp 1200w, assets/images/feature-admin-audit.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 data-screen-url="Dotalix — journal des actions horodaté"
                 data-screen-alt="Journal des actions : événements horodatés, recherche et export CSV"
                 data-screen-caption="Journal des actions : recherche instantanée par acteur ou commande, filtre par entité et export CSV."
@@ -836,7 +865,7 @@
               </div>
               <img
                 data-role-img
-                src="assets/images/feature-admin.webp"
+                src="assets/images/feature-admin.webp" srcset="assets/images/feature-admin-800w.webp 800w, assets/images/feature-admin-1200w.webp 1200w, assets/images/feature-admin.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt="Administration Dotalix : gestion des utilisateurs, de leurs rôles et de leurs services"
                 width="1600"
                 height="1000"
@@ -855,7 +884,7 @@
             </div>
             <div class="feature__subcard feature__subcard--left" aria-hidden="true">
               <img
-                src="assets/images/feature-admin-audit.webp"
+                src="assets/images/feature-admin-audit.webp" srcset="assets/images/feature-admin-audit-800w.webp 800w, assets/images/feature-admin-audit-1200w.webp 1200w, assets/images/feature-admin-audit.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
                 alt=""
                 width="800"
                 height="500"
@@ -988,7 +1017,7 @@
                   </div>
                   <div class="narrative-slot__viewport">
                     <div class="narrative-slot__scroll" id="narrative-scroll-0">
-                      <img id="narrative-img-0" src="assets/images/feature-role-portal.webp" alt="Portail multi-profils Dotalix : quatre espaces métiers dédiés" width="1600" height="1000" loading="lazy" decoding="async">
+                      <img id="narrative-img-0" src="assets/images/feature-role-portal.webp" srcset="assets/images/feature-role-portal-800w.webp 800w, assets/images/feature-role-portal-1200w.webp 1200w, assets/images/feature-role-portal.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px" alt="Portail multi-profils Dotalix : quatre espaces métiers dédiés" width="1600" height="1000" loading="lazy" decoding="async">
                     </div>
                   </div>
                 </div>
@@ -1002,7 +1031,7 @@
                   </div>
                   <div class="narrative-slot__viewport">
                     <div class="narrative-slot__scroll" id="narrative-scroll-1">
-                      <img id="narrative-img-1" src="assets/images/full-nurse-dashboard.webp" alt="Tableau de bord infirmière : commandes récentes et statistiques du mois" width="1600" height="1000" loading="lazy" decoding="async">
+                      <img id="narrative-img-1" src="assets/images/full-nurse-dashboard.webp" srcset="assets/images/full-nurse-dashboard-800w.webp 800w, assets/images/full-nurse-dashboard-1200w.webp 1200w, assets/images/full-nurse-dashboard.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px" alt="Tableau de bord infirmière : commandes récentes et statistiques du mois" width="1600" height="1000" loading="lazy" decoding="async">
                     </div>
                   </div>
                 </div>
@@ -1275,7 +1304,7 @@
          Pour la réactiver : retirer l’attribut `hidden` ci-dessous et
          rétablir les liens « Témoignages » dans la navigation et le footer.
          ============================================================ -->
-    <section class="section" id="temoignages" aria-labelledby="testimonials-title" hidden>
+    <section class="section" id="temoignages" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Témoignages</p>
@@ -1366,7 +1395,7 @@
           </p>
           <div class="trust-AuditPreview">
             <img
-              src="assets/images/feature-admin-audit.webp"
+              src="assets/images/feature-admin-audit.webp" srcset="assets/images/feature-admin-audit-800w.webp 800w, assets/images/feature-admin-audit-1200w.webp 1200w, assets/images/feature-admin-audit.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px"
               alt="Aperçu du journal des actions horodaté Dotalix"
               width="800"
               height="500"
@@ -1640,7 +1669,7 @@
         <form
           class="demo-form"
           id="demo-form"
-          data-endpoint=""
+          data-endpoint="api/contact.php"
           novalidate
         >
           <div class="demo-form__grid">
@@ -1715,6 +1744,7 @@
           <p class="demo-form__required">* Champs obligatoires</p>
 
           <div class="demo-form__actions">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" >
             <button class="btn btn--accent btn--lg" type="submit" data-submit>
               Envoyer la demande
             </button>
@@ -1757,6 +1787,7 @@
             <li><a href="#solution">La solution</a></li>
             <li><a href="#fonctionnalites">Fonctionnalités</a></li>
             <li><a href="#demonstration">Démonstration</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -1787,8 +1818,8 @@
           <ul role="list">
             <!-- À publier avant la mise en production : contenus juridiques
                  réels (éditeur, RGPD, cookies). Voir README. -->
-            <li><span class="site-footer__pending">Mentions légales — à publier</span></li>
-            <li><span class="site-footer__pending">Politique de confidentialité — à publier</span></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="confidentialite.html">Politique de confidentialité</a></li>
           </ul>
         </div>
       </nav>
