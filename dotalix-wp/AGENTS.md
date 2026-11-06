@@ -1,0 +1,22 @@
+# AGENTS.md — Dotalix WordPress
+
+## Context
+- WordPress port of the static landing `../eliorsupply-landing/` (repo `BrahimS/elior-supply-marketing`).
+- MAMP local dev. Apache `:8888`, MySQL `:8889` (`127.0.0.1:8889`). Site URL: `http://localhost:8888/dotalix/`.
+- PHP CLI: `/Applications/MAMP/bin/php/php8.4.17/bin/php` (put its `bin/` on `PATH` for Composer scripts).
+- GitHub issues are the source of truth (#33–#42, label `wordpress`). One branch/PR per feature, conventional commits.
+- Site content is French; code, comments and commits are English.
+
+## Layout (only these paths are versioned, see `.gitignore`)
+- `wp-content/themes/dotalix/`: classic theme. `front-page.php` assembles `template-parts/front/*.php` (one file per landing section). `inc/helpers.php` (URLs, menus), `inc/setup.php` (supports, assets), `inc/seo.php` (meta, OG, JSON-LD, GA4, robots).
+- `css/style.css` and `js/main.js` are copies of the static landing; keep them in sync and put WP-only styles in `css/wp.css`.
+- `wp-content/mu-plugins/dotalix-site.php` + `dotalix-site/includes/`: CPTs `dotalix_temoignage` / `dotalix_faq`, Réglages → Dotalix, REST `dotalix/v1/demo-request`, local mail log, `wp dotalix seed`.
+- WordPress core, `wp-config.php`, uploads, `vendor/` and `node_modules/` are NOT versioned. Never commit credentials.
+
+## Rules
+- No page builder. Escape all output (`esc_html`, `esc_url`, `esc_attr`, `wp_kses_post`), prefix everything with `dotalix`.
+- The FAQ/testimonial sections fall back to `*-static.php` when no posts exist.
+- Seed must stay idempotent.
+
+## Verification (local only, no GitHub Actions)
+- `composer lint`, `composer test`, `npm run test:e2e` (MAMP running).
