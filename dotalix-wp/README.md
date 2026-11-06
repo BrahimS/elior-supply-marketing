@@ -40,6 +40,7 @@ wp dotalix seed            # idempotent; --force overwrites existing content
 ```
 
 `wp dotalix seed` creates the Accueil page (static front page), the legal pages, the testimonials, the FAQ and the menus, using `wp-content/mu-plugins/dotalix-site/seed-data.json`.
+Then `wp dotalix import-media` imports every theme image into the Media Library (with its alt text) and links the Accueil image fields, including the sharing image, to those attachments. It can be run again safely: already imported images are reused.
 
 ## Content editing
 

@@ -35,5 +35,7 @@ add_filter( 'pre_wp_mail', 'dotalix_site_local_mail', 10, 2 );
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/dotalix-site/includes/class-dotalix-seed-command.php';
+	require_once __DIR__ . '/dotalix-site/includes/class-dotalix-media-command.php';
 	WP_CLI::add_command( 'dotalix', 'Dotalix_Seed_Command' );
+	WP_CLI::add_command( 'dotalix import-media', 'Dotalix_Media_Command' );
 }

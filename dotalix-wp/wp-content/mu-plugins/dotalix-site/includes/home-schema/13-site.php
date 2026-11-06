@@ -43,6 +43,12 @@ $dotalix_schema['header_cta_url'] = array(
 	'default' => '#demo',
 );
 
+$dotalix_schema['og_image'] = array(
+	'type'    => 'image',
+	'label'   => __( 'Image de partage (réseaux sociaux, 1200 × 630)', 'dotalix' ),
+	'default' => 'images/og-cover.png',
+);
+
 return array(
 	'id'          => 'site',
 	'title'       => __( '13. En-tête & pied de page', 'dotalix' ),

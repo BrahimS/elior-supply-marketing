@@ -54,7 +54,7 @@ function dotalix_head_meta(): void {
 	$title       = wp_get_document_title();
 	$description = dotalix_meta_description();
 	$url         = is_singular() ? (string) get_permalink() : home_url( '/' );
-	$image       = dotalix_asset_base() . 'images/og-cover.png';
+	$image       = dotalix_home_image_url( dotalix_home( 'site.og_image' ) );
 
 	printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
 	printf( '<meta property="og:type" content="website">' . "\n" );
@@ -75,10 +75,13 @@ function dotalix_head_meta(): void {
 		return;
 	}
 
-	printf(
-		'<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
-		esc_url( dotalix_asset_base() . 'images/hero-dashboard.webp' )
-	);
+	$screens = (array) dotalix_home( 'hero.screens' );
+	if ( $screens ) {
+		printf(
+			'<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
+			esc_url( dotalix_home_image_url( $screens[0]['image'] ) )
+		);
+	}
 
 	$schema = array(
 		'@context'            => 'https://schema.org',
