@@ -2304,7 +2304,7 @@ p {
 .faq__item summary {
   position: relative;
   padding: var(--space-md) var(--space-xl) var(--space-md) var(--space-lg);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 1rem;
   cursor: pointer;
   list-style: none;
