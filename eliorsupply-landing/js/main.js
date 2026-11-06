@@ -1,5 +1,5 @@
 /**
- * Dotalis — Landing page
+ * Dotalix — Landing page
  * JavaScript natif : menu mobile, ancres fluides, animations d’apparition,
  * FAQ, lecteur vidéo, validation du formulaire.
  *
@@ -23,9 +23,7 @@
    */
   const FORM_ENDPOINT = "";
 
-  const CONTACT_EMAIL = "support@dotalis.fr";
-  const CONTACT_PHONE_DISPLAY = "01 23 45 67 89";
-  const CONTACT_PHONE_TEL = "+33123456789";
+  const CONTACT_EMAIL = "support@dotalix.fr";
 
   /* ------------------------------------------------------------------
      Helpers
@@ -135,8 +133,7 @@
     const submitBtn = form.querySelector("[data-submit]");
     const endpoint = (form.dataset.endpoint || FORM_ENDPOINT).trim();
     const contactLink =
-      `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` +
-      ` ou au <a href="tel:${CONTACT_PHONE_TEL}">${CONTACT_PHONE_DISPLAY}</a>`;
+      `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
 
     function setStatus(type, messageHtml) {
       status.hidden = false;
@@ -178,7 +175,7 @@
       if (!endpoint) {
         const data = new FormData(form);
         const subject = `Demande de démonstration — ${
-          data.get("organization") || "Dotalis"
+          data.get("organization") || "Dotalix"
         }`;
         const body = [
           `Nom : ${data.get("name") || ""}`,
@@ -376,9 +373,9 @@
       step: "01 / 12",
       short: "01 · Portail",
       chapterIdx: 0,
-      url: "Dotalis — portail multi-profils",
+      url: "Dotalix — portail multi-profils",
       src: "assets/images/feature-role-portal.webp",
-      alt: "Portail multi-profils Dotalis : quatre espaces métiers dédiés",
+      alt: "Portail multi-profils Dotalix : quatre espaces métiers dédiés",
       scroll: 0,
       dwell: 4200,
       tag: "PORTAIL MULTI-PROFILS",
@@ -388,7 +385,7 @@
       step: "02 / 12",
       short: "02 · Dashboard Soins",
       chapterIdx: 0,
-      url: "Dotalis — tableau de bord infirmière (cardiologie)",
+      url: "Dotalix — tableau de bord infirmière (cardiologie)",
       src: "assets/images/full-nurse-dashboard.webp",
       alt: "Tableau de bord infirmière : commandes récentes et statistiques du mois",
       scroll: 0.35,
@@ -400,7 +397,7 @@
       step: "03 / 12",
       short: "03 · Catalogue",
       chapterIdx: 0,
-      url: "Dotalis — catalogue produits illustré",
+      url: "Dotalix — catalogue produits illustré",
       src: "assets/images/full-nurse-catalog.webp",
       alt: "Catalogue dotation : produits illustrés, filtres par famille et stock",
       scroll: 0.3,
@@ -412,7 +409,7 @@
       step: "04 / 12",
       short: "04 · Créneaux",
       chapterIdx: 0,
-      url: "Dotalis — planification & créneaux horaires",
+      url: "Dotalix — planification & créneaux horaires",
       src: "assets/images/feature-nurse-checkout.webp",
       alt: "Validation de commande : service, créneau de livraison et priorité",
       scroll: 0,
@@ -424,7 +421,7 @@
       step: "05 / 12",
       short: "05 · Suivi & PDF",
       chapterIdx: 0,
-      url: "Dotalis — suivi commande & bon PDF / QR",
+      url: "Dotalix — suivi commande & bon PDF / QR",
       src: "assets/images/feature-nurse-timeline.webp",
       alt: "Suivi de commande : timeline horodatée et bon de livraison PDF",
       scroll: 0,
@@ -436,7 +433,7 @@
       step: "06 / 12",
       short: "06 · File Cuisine",
       chapterIdx: 1,
-      url: "Dotalis — file de commandes en cuisine centrale",
+      url: "Dotalix — file de commandes en cuisine centrale",
       src: "assets/images/full-kitchen-queue.webp",
       alt: "File de commandes cuisine : tri par criticité et actions groupées",
       scroll: 0.3,
@@ -448,7 +445,7 @@
       step: "07 / 12",
       short: "07 · Ajustement",
       chapterIdx: 1,
-      url: "Dotalis — ajustement côte à côte & facturation",
+      url: "Dotalix — ajustement côte à côte & facturation",
       src: "assets/images/feature-kitchen-adjust.webp",
       alt: "Ajustement de commande : demande initiale et quantités ajustées",
       scroll: 0,
@@ -460,7 +457,7 @@
       step: "08 / 12",
       short: "08 · Checklist",
       chapterIdx: 1,
-      url: "Dotalis — checklist numérique préparateur",
+      url: "Dotalix — checklist numérique préparateur",
       src: "assets/images/feature-kitchen-checklist.webp",
       alt: "Checklist de préparation : pointage article par article",
       scroll: 0,
@@ -472,7 +469,7 @@
       step: "09 / 12",
       short: "09 · Marges & Prix",
       chapterIdx: 1,
-      url: "Dotalis — gestion produits, marges & prix planifiés",
+      url: "Dotalix — gestion produits, marges & prix planifiés",
       src: "assets/images/full-kitchen-pricing.webp",
       alt: "Gestion tarifaire : prix TTC, marges et revalorisation planifiée",
       scroll: 0.25,
@@ -484,7 +481,7 @@
       step: "10 / 12",
       short: "10 · Diététique",
       chapterIdx: 2,
-      url: "Dotalis — rapports hebdomadaires & facturation",
+      url: "Dotalix — rapports hebdomadaires & facturation",
       src: "assets/images/full-dietitian-analytics.webp",
       alt: "Rapports hebdomadaires : montants à facturer et répartition par service",
       scroll: 0.55,
@@ -496,7 +493,7 @@
       step: "11 / 12",
       short: "11 · Détail Service",
       chapterIdx: 2,
-      url: "Dotalis — détail granulaire service cardiologie",
+      url: "Dotalix — détail granulaire service cardiologie",
       src: "assets/images/feature-dietitian-ward.webp",
       alt: "Détail par service : dotations livrées et ventilation quotidienne",
       scroll: 0,
@@ -508,7 +505,7 @@
       step: "12 / 12",
       short: "12 · Audit SIH",
       chapterIdx: 3,
-      url: "Dotalis — journal des actions & gouvernance",
+      url: "Dotalix — journal des actions & gouvernance",
       src: "assets/images/full-admin-audit.webp",
       alt: "Journal des actions : événements horodatés, recherche et export CSV",
       scroll: 0.45,

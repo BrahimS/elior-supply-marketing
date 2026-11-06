@@ -1,6 +1,6 @@
-# Dotalis — Landing page
+# Dotalix — Landing page
 
-Site statique de présentation d'**Dotalis**, la plateforme de gestion des
+Site statique de présentation d'**Dotalix**, la plateforme de gestion des
 commandes de dotation hospitalière.
 
 Application : <https://commande-ambulatoire-dotataion-production.up.railway.app/>
@@ -12,7 +12,7 @@ statique.
 ## Structure
 
 ```text
-Dotalis-landing/
+Dotalix-landing/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -31,7 +31,7 @@ Le site est statique : ouvrez `index.html` directement, ou servez le
 dossier pour un rendu identique à la production :
 
 ```bash
-cd Dotalis-landing
+cd Dotalix-landing
 python3 -m http.server 8080
 # http://localhost:8080
 ```
@@ -90,7 +90,7 @@ Pour l’activer :
 
 1. Choisir un service de formulaire ou un endpoint interne acceptant du
    `JSON` (`POST`), ex. Formspree, une fonction serverless, ou l’API
-   d’Dotalis.
+   d’Dotalix.
 2. Renseigner l’attribut `data-endpoint` sur la balise `<form>` dans
    `index.html` **ou** la constante `FORM_ENDPOINT` en tête de
    `js/main.js`.
@@ -102,12 +102,12 @@ Pour l’activer :
 
 ## Déploiement
 
-Le dossier `Dotalis-landing/` se déploie tel quel :
+Le dossier `Dotalix-landing/` se déploie tel quel :
 
 - **Netlify / Vercel / Cloudflare Pages** : glisser le dossier ou pointer
-  la racine de publication sur `Dotalis-landing/`.
+  la racine de publication sur `Dotalix-landing/`.
 - **GitHub Pages** : pousser sur une branche `gh-pages` ou servir
-  `Dotalis-landing/` comme source.
+  `Dotalix-landing/` comme source.
 - **Nginx / Apache** : copier le dossier dans le `document root`.
 
 Une fois le domaine définitif connu :
@@ -126,8 +126,7 @@ Une fois le domaine définitif connu :
 - [ ] URL canonique, `og:url`, `og:image` renseignés
 - [ ] `sitemap.xml` mis à jour avec le domaine final
 - [ ] Mentions légales et politique de confidentialité rédigées
-- [ ] Liens et coordonnées vérifiés (support@dotalis.fr,
-      01 23 45 67 89)
+- [ ] Liens et coordonnées vérifiés (support@dotalix.fr)
 - [ ] Revue responsive : 375 / 768 / 1024 / 1440 px
 - [ ] Revue accessibilité : navigation clavier, contrastes,
       `prefers-reduced-motion`
