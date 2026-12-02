@@ -23,7 +23,7 @@
    */
   const FORM_ENDPOINT = "";
 
-  const CONTACT_EMAIL = "support@dotalix.fr";
+  const CONTACT_EMAIL = "bsourny@gmail.com";
 
   /* ------------------------------------------------------------------
      Helpers
