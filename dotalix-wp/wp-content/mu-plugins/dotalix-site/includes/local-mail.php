@@ -8,6 +8,33 @@
 
 defined( 'ABSPATH' ) || exit;
 
+
+/**
+ * Whether FluentSMTP is active with a real external mail provider.
+ *
+ * The FluentSMTP "default" provider is PHP mail(), which is not a reliable
+ * external transport in the local MAMP environment.
+ */
+function dotalix_site_external_smtp_configured(): bool {
+	$active_plugins = (array) get_option( 'active_plugins', array() );
+	if ( ! in_array( 'fluent-smtp/fluent-smtp.php', $active_plugins, true ) ) {
+		return false;
+	}
+
+	$settings = get_option( 'fluentmail-settings', array() );
+	if ( ! is_array( $settings ) || empty( $settings['connections'] ) || ! is_array( $settings['connections'] ) ) {
+		return false;
+	}
+
+	foreach ( $settings['connections'] as $connection ) {
+		$provider = strtolower( (string) ( $connection['provider_settings']['provider'] ?? '' ) );
+		if ( '' !== $provider && 'default' !== $provider ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /**
  * Short-circuit wp_mail() in the local environment.
  *
@@ -16,7 +43,7 @@ defined( 'ABSPATH' ) || exit;
  * @return null|bool
  */
 function dotalix_site_local_mail( $short_circuit, array $atts ) {
-	if ( 'local' !== wp_get_environment_type() ) {
+	if ( 'local' !== wp_get_environment_type() || dotalix_site_external_smtp_configured() ) {
 		return $short_circuit;
 	}
 	$to      = is_array( $atts['to'] ) ? implode( ', ', $atts['to'] ) : (string) $atts['to'];

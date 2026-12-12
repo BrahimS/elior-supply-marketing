@@ -31,7 +31,7 @@ $dotalix_names    = array(
         <form
           class="demo-form"
           id="demo-form"
-          data-endpoint="<?php echo esc_url( rest_url( 'dotalix/v1/demo-request' ) ); ?>"
+          data-endpoint="<?php echo esc_url( add_query_arg( 'rest_route', '/dotalix/v1/demo-request', home_url( '/' ) ) ); ?>"
           data-msg-sending="<?php echo esc_attr( $dotalix_c['sending_label'] ); ?>"
           data-msg-success="<?php echo esc_attr( $dotalix_c['success_message'] ); ?>"
           data-msg-error="<?php echo esc_attr( $dotalix_c['error_message'] ); ?>"

@@ -19,6 +19,8 @@ require_once __DIR__ . '/dotalix-site/includes/local-mail.php';
 add_action( 'init', 'dotalix_site_register_post_types' );
 add_action( 'add_meta_boxes', 'dotalix_site_add_meta_boxes' );
 add_action( 'save_post_dotalix_temoignage', 'dotalix_site_save_testimonial_meta' );
+add_filter( 'manage_dotalix_demo_req_posts_columns', 'dotalix_site_demo_request_columns' );
+add_action( 'manage_dotalix_demo_req_posts_custom_column', 'dotalix_site_demo_request_column_content', 10, 2 );
 add_filter( 'enter_title_here', 'dotalix_site_title_placeholder', 10, 2 );
 
 add_action( 'admin_init', 'dotalix_site_register_settings' );

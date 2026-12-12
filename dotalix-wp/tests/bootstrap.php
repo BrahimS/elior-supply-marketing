@@ -13,5 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/settings.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/demo-request.php';
+require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/local-mail.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/post-types.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/home-content.php';

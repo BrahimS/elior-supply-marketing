@@ -94,7 +94,8 @@ class Dotalix_Seed_Command {
 		);
 
 		if ( $existing ) {
-			if ( 'publish' === $existing[0]->post_status && ! $force ) {
+			$is_default_privacy_page = 'page' === $type && false !== strpos( (string) $existing[0]->post_content, 'privacy-policy-tutorial' );
+			if ( 'publish' === $existing[0]->post_status && ! $force && ! $is_default_privacy_page ) {
 				return (int) $existing[0]->ID;
 			}
 			$postarr['ID'] = $existing[0]->ID;

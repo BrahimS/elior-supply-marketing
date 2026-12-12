@@ -117,6 +117,26 @@ function dotalix_site_render_settings_page(): void {
 			submit_button();
 			?>
 		</form>
+
+		<?php if ( function_exists( 'dotalix_site_external_smtp_configured' ) && 'local' === wp_get_environment_type() ) : ?>
+			<div class="notice notice-info inline">
+				<?php if ( dotalix_site_external_smtp_configured() ) : ?>
+					<p><strong><?php esc_html_e( 'E-mails : envoi réel activé.', 'dotalix' ); ?></strong></p>
+					<p><?php esc_html_e( 'Un connecteur SMTP externe FluentSMTP est configuré ; les messages ne sont plus interceptés localement.', 'dotalix' ); ?></p>
+				<?php else : ?>
+					<p><strong><?php esc_html_e( 'E-mails : journal local uniquement.', 'dotalix' ); ?></strong></p>
+					<p>
+						<?php esc_html_e( 'Environnement local MAMP : les messages ne quittent pas la machine tant qu’un connecteur SMTP externe n’est pas configuré dans FluentSMTP. Ils sont écrits dans :', 'dotalix' ); ?>
+						<code><?php echo esc_html( WP_CONTENT_DIR . '/dotalix-mail.log' ); ?></code>
+					</p>
+				<?php endif; ?>
+				<p><?php echo esc_html( sprintf( /* translators: %s: recipient e-mail address. */ __( 'Destinataire actuel des demandes : %s', 'dotalix' ), dotalix_site_form_recipient() ) ); ?></p>
+				<p>
+					<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=fluent-mail' ) ); ?>"><?php esc_html_e( 'Configurer FluentSMTP', 'dotalix' ); ?></a>
+					<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=dotalix_demo_req' ) ); ?>"><?php esc_html_e( 'Voir les demandes reçues', 'dotalix' ); ?></a>
+				</p>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 }

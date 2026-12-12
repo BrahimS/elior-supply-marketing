@@ -33,6 +33,24 @@ function dotalix_site_register_post_types(): void {
 	);
 
 	register_post_type(
+		'dotalix_demo_req',
+		array(
+			'labels'        => array(
+				'name'          => __( 'Demandes de démo', 'dotalix' ),
+				'singular_name' => __( 'Demande de démo', 'dotalix' ),
+				'edit_item'     => __( 'Voir la demande', 'dotalix' ),
+				'all_items'     => __( 'Toutes les demandes', 'dotalix' ),
+			),
+			'public'        => false,
+			'show_ui'       => true,
+			'show_in_rest'  => false,
+			'menu_position' => 20,
+			'menu_icon'     => 'dashicons-email-alt',
+			'supports'      => array( 'title' ),
+		)
+	);
+
+	register_post_type(
 		'dotalix_faq',
 		array(
 			'labels'        => array(
@@ -89,6 +107,7 @@ function dotalix_site_sanitize_testimonial_meta( array $input ): array {
  */
 function dotalix_site_add_meta_boxes(): void {
 	add_meta_box( 'dotalix_temoignage_details', __( 'Détails du témoignage', 'dotalix' ), 'dotalix_site_render_testimonial_box', 'dotalix_temoignage', 'normal', 'high' );
+	add_meta_box( 'dotalix_demo_request_details', __( 'Détails de la demande', 'dotalix' ), 'dotalix_site_render_demo_request_box', 'dotalix_demo_req', 'normal', 'high' );
 }
 
 /**
@@ -143,3 +162,68 @@ function dotalix_site_save_testimonial_meta( int $post_id ): void {
 		update_post_meta( $post_id, $key, $value );
 	}
 }
+
+/**
+ * Render the readonly demo request details.
+ *
+ * @param WP_Post $post Current post.
+ */
+function dotalix_site_render_demo_request_box( $post ): void {
+	$email        = (string) get_post_meta( $post->ID, '_dotalix_email', true );
+	$organization = (string) get_post_meta( $post->ID, '_dotalix_organization', true );
+	$role         = (string) get_post_meta( $post->ID, '_dotalix_role', true );
+	$phone        = (string) get_post_meta( $post->ID, '_dotalix_phone', true );
+	$message      = (string) get_post_meta( $post->ID, '_dotalix_message', true );
+	?>
+	<style>
+		.dotalix-demo-request th { width: 150px; text-align: left; vertical-align: top; }
+		.dotalix-demo-request td, .dotalix-demo-request th { padding: 8px 10px 8px 0; }
+		.dotalix-demo-request__message { margin: 0; padding: 14px; background: #f6f7f7; border-radius: 4px; white-space: pre-wrap; }
+	</style>
+	<table class="dotalix-demo-request widefat striped" role="presentation">
+		<tbody>
+			<tr><th scope="row"><?php esc_html_e( 'E-mail', 'dotalix' ); ?></th><td><a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo esc_html( $email ); ?></a></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Établissement', 'dotalix' ); ?></th><td><?php echo esc_html( $organization ); ?></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Fonction', 'dotalix' ); ?></th><td><?php echo esc_html( $role ); ?></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Téléphone', 'dotalix' ); ?></th><td><?php echo esc_html( '' !== $phone ? $phone : '—' ); ?></td></tr>
+		</tbody>
+	</table>
+	<h3><?php esc_html_e( 'Message', 'dotalix' ); ?></h3>
+	<p class="dotalix-demo-request__message"><?php echo esc_html( '' !== $message ? $message : '—' ); ?></p>
+	<?php
+}
+
+/**
+ * Add useful columns to the demo request inbox.
+ *
+ * @param array $columns Default columns.
+ */
+function dotalix_site_demo_request_columns( array $columns ): array {
+	return array(
+		'cb'            => $columns['cb'] ?? '',
+		'title'         => __( 'Nom · établissement', 'dotalix' ),
+		'dotalix_email' => __( 'E-mail', 'dotalix' ),
+		'dotalix_role'  => __( 'Fonction', 'dotalix' ),
+		'dotalix_phone' => __( 'Téléphone', 'dotalix' ),
+		'date'          => $columns['date'] ?? __( 'Date', 'dotalix' ),
+	);
+}
+
+/**
+ * Render demo request columns.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Post ID.
+ */
+function dotalix_site_demo_request_column_content( string $column, int $post_id ): void {
+	$map = array(
+		'dotalix_email' => '_dotalix_email',
+		'dotalix_role'  => '_dotalix_role',
+		'dotalix_phone' => '_dotalix_phone',
+	);
+	if ( isset( $map[ $column ] ) ) {
+		$value = (string) get_post_meta( $post_id, $map[ $column ], true );
+		echo esc_html( '' !== $value ? $value : '—' );
+	}
+}
+

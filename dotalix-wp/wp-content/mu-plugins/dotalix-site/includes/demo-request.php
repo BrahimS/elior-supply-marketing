@@ -107,6 +107,42 @@ function dotalix_site_demo_request_body( array $d ): string {
 	);
 }
 
+
+/**
+ * Store a validated request in the backoffice inbox.
+ *
+ * This keeps a usable copy even when the local or production mail transport fails.
+ *
+ * @param array<string,string> $d Clean data.
+ * @return int Post ID, or 0 when storage failed.
+ */
+function dotalix_site_store_demo_request( array $d ): int {
+	$post_id = wp_insert_post(
+		array(
+			'post_type'    => 'dotalix_demo_req',
+			'post_status'  => 'private',
+			'post_title'   => sprintf( '%1$s — %2$s', $d['name'], $d['organization'] ),
+			'post_content' => $d['message'],
+		),
+		true
+	);
+	if ( is_wp_error( $post_id ) || ! $post_id ) {
+		return 0;
+	}
+
+	$meta = array(
+		'_dotalix_email'        => $d['email'],
+		'_dotalix_organization' => $d['organization'],
+		'_dotalix_role'         => $d['role'],
+		'_dotalix_phone'        => $d['phone'],
+		'_dotalix_message'      => $d['message'],
+	);
+	foreach ( $meta as $key => $value ) {
+		update_post_meta( (int) $post_id, $key, $value );
+	}
+	return (int) $post_id;
+}
+
 /**
  * Handle POST /dotalix/v1/demo-request.
  *
@@ -144,8 +180,9 @@ function dotalix_site_handle_demo_request( WP_REST_Request $request ): WP_REST_R
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 
-	$d    = $result['data'];
-	$sent = wp_mail(
+	$d        = $result['data'];
+	$store_id = dotalix_site_store_demo_request( $d );
+	$sent     = wp_mail(
 		dotalix_site_form_recipient(),
 		'Demande de démonstration — ' . $d['organization'],
 		dotalix_site_demo_request_body( $d ),

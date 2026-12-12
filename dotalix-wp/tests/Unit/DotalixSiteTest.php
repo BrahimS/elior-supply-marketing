@@ -99,4 +99,71 @@ final class DotalixSiteTest extends TestCase {
 		$this->assertSame( 'teal', $meta['_dotalix_avatar'] );
 		$this->assertSame( '1', $meta['_dotalix_pending'] );
 	}
+
+	public function test_demo_request_storage_writes_post_and_meta(): void {
+		$inserted = array();
+		$meta     = array();
+		Functions\when( 'wp_insert_post' )->alias(
+			static function ( $args ) use ( &$inserted ) {
+				$inserted = $args;
+				return 42;
+			}
+		);
+		Functions\when( 'is_wp_error' )->justReturn( false );
+		Functions\when( 'update_post_meta' )->alias(
+			static function ( $post_id, $key, $value ) use ( &$meta ) {
+				$meta[ $key ] = $value;
+				return true;
+			}
+		);
+
+		$post_id = dotalix_site_store_demo_request( $this->valid_payload() );
+
+		$this->assertSame( 42, $post_id );
+		$this->assertSame( 'dotalix_demo_req', $inserted['post_type'] );
+		$this->assertSame( 'private', $inserted['post_status'] );
+		$this->assertSame( 'marie@chu.fr', $meta['_dotalix_email'] );
+		$this->assertSame( 'CHU de Test', $meta['_dotalix_organization'] );
+	}
+
+	public function test_external_smtp_is_detected_only_for_non_php_mail_providers(): void {
+		Functions\when( 'get_option' )->alias(
+			static function ( $key, $default = false ) {
+				if ( 'active_plugins' === $key ) {
+					return array( 'fluent-smtp/fluent-smtp.php' );
+				}
+				if ( 'fluentmail-settings' === $key ) {
+					return array(
+						'connections' => array(
+							array( 'provider_settings' => array( 'provider' => 'smtp' ) ),
+						),
+					);
+				}
+				return $default;
+			}
+		);
+
+		$this->assertTrue( dotalix_site_external_smtp_configured() );
+	}
+
+	public function test_php_mail_provider_is_not_treated_as_external_smtp(): void {
+		Functions\when( 'get_option' )->alias(
+			static function ( $key, $default = false ) {
+				if ( 'active_plugins' === $key ) {
+					return array( 'fluent-smtp/fluent-smtp.php' );
+				}
+				if ( 'fluentmail-settings' === $key ) {
+					return array(
+						'connections' => array(
+							array( 'provider_settings' => array( 'provider' => 'default' ) ),
+						),
+					);
+				}
+				return $default;
+			}
+		);
+
+		$this->assertFalse( dotalix_site_external_smtp_configured() );
+	}
+
 }

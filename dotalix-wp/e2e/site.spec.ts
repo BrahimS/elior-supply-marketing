@@ -108,7 +108,7 @@ test.describe("Demo form", () => {
       await role.fill("Cadre de santé");
     }
     const [response] = await Promise.all([
-      page.waitForResponse((r) => r.url().includes("dotalix/v1/demo-request")),
+      page.waitForResponse((r) => decodeURIComponent(r.url()).includes("dotalix/v1/demo-request")),
       form.locator("button[type=submit]").click(),
     ]);
     expect(response.status()).toBe(200);
@@ -117,7 +117,7 @@ test.describe("Demo form", () => {
   });
 
   test("rejects requests without a valid nonce", async ({ request }) => {
-    const res = await request.post("wp-json/dotalix/v1/demo-request", {
+    const res = await request.post("index.php?rest_route=/dotalix/v1/demo-request", {
       data: { name: "x", email: "x@example.com", organization: "x", role: "x" },
     });
     expect(res.status()).toBe(403);
