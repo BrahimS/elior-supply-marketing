@@ -247,8 +247,8 @@ function dotalix_site_home_admin_assets( string $hook ): void {
 		return;
 	}
 	wp_enqueue_media();
-	wp_enqueue_style( 'dotalix-home-admin', WPMU_PLUGIN_URL . '/dotalix-site/assets/home-admin.css', array(), '1.0.0' );
-	wp_enqueue_script( 'dotalix-home-admin', WPMU_PLUGIN_URL . '/dotalix-site/assets/home-admin.js', array(), '1.0.0', true );
+	wp_enqueue_style( 'dotalix-home-admin', WPMU_PLUGIN_URL . '/dotalix-site/assets/home-admin.css', array(), (string) filemtime( dirname( __DIR__ ) . '/assets/home-admin.css' ) );
+	wp_enqueue_script( 'dotalix-home-admin', WPMU_PLUGIN_URL . '/dotalix-site/assets/home-admin.js', array(), (string) filemtime( dirname( __DIR__ ) . '/assets/home-admin.js' ), true );
 }
 
 /**
@@ -268,11 +268,30 @@ function dotalix_site_home_reset(): void {
  * Render the "Accueil" screen.
  */
 function dotalix_site_home_render_page(): void {
+	$dotalix_schema = dotalix_site_home_schema();
+	$dotalix_links  = array(
+		array( __( 'FAQ', 'dotalix' ), __( 'Questions et réponses', 'dotalix' ), admin_url( 'edit.php?post_type=dotalix_faq' ), 'dashicons-format-chat' ),
+		array( __( 'Témoignages', 'dotalix' ), __( 'Citations et preuves sociales', 'dotalix' ), admin_url( 'edit.php?post_type=dotalix_temoignage' ), 'dashicons-format-quote' ),
+		array( __( 'Pages légales', 'dotalix' ), __( 'Mentions et confidentialité', 'dotalix' ), admin_url( 'edit.php?post_type=page' ), 'dashicons-media-document' ),
+		array( __( 'Menus', 'dotalix' ), __( 'Navigation principale et pied de page', 'dotalix' ), admin_url( 'nav-menus.php' ), 'dashicons-menu-alt' ),
+		array( __( 'Réglages Dotalix', 'dotalix' ), __( 'Contact, formulaire et analytics', 'dotalix' ), admin_url( 'options-general.php?page=dotalix' ), 'dashicons-admin-settings' ),
+	);
 	?>
-	<div class="wrap dx-home">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Contenu de l’accueil', 'dotalix' ); ?></h1>
-		<a class="page-title-action" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Voir la page', 'dotalix' ); ?></a>
-		<hr class="wp-header-end">
+	<div class="wrap dx-home" data-dx-home>
+		<header class="dx-hero-panel">
+			<div class="dx-hero-panel__copy">
+				<p class="dx-kicker"><?php esc_html_e( 'Studio de contenu Dotalix', 'dotalix' ); ?></p>
+				<h1><?php esc_html_e( 'Contenu de l’accueil', 'dotalix' ); ?></h1>
+				<p><?php esc_html_e( 'Pilotez chaque section visible du site depuis un espace unique, puis ouvrez les contenus récurrents (FAQ, témoignages, pages et menus) en un clic.', 'dotalix' ); ?></p>
+			</div>
+			<div class="dx-hero-panel__actions">
+				<a class="dx-button dx-button--secondary" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">
+					<span class="dashicons dashicons-external" aria-hidden="true"></span>
+					<?php esc_html_e( 'Voir la page', 'dotalix' ); ?>
+				</a>
+			</div>
+		</header>
+
 		<?php
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only flags.
 		if ( isset( $_GET['settings-updated'] ) ) {
@@ -283,34 +302,120 @@ function dotalix_site_home_render_page(): void {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Contenu par défaut rétabli.', 'dotalix' ) . '</p></div>';
 		}
 		?>
-		<p class="dx-home__intro"><?php esc_html_e( 'Chaque panneau correspond à une section de la page d’accueil, dans l’ordre d’affichage. Les témoignages et la FAQ se gèrent dans leurs menus dédiés.', 'dotalix' ); ?></p>
 
-		<form method="post" action="options.php">
-			<?php settings_fields( 'dotalix_home' ); ?>
-			<?php foreach ( dotalix_site_home_schema() as $section_id => $section ) : ?>
-				<details class="dx-section" id="dx-<?php echo esc_attr( $section_id ); ?>">
-					<summary><?php echo esc_html( $section['title'] ); ?></summary>
-					<div class="dx-section__body">
-						<?php if ( ! empty( $section['description'] ) ) : ?>
-							<p class="description"><?php echo esc_html( $section['description'] ); ?></p>
-						<?php endif; ?>
-						<?php
-						$dotalix_values = dotalix_home_section( $section_id );
-						foreach ( $section['fields'] as $key => $field ) {
-							dotalix_site_home_render_field( DOTALIX_HOME_OPTION . "[$section_id][$key]", "dx-$section_id-$key", $field, $dotalix_values[ $key ] );
-						}
-						?>
+		<div class="dx-home__layout">
+			<aside class="dx-sidebar" aria-label="<?php esc_attr_e( 'Navigation du studio de contenu', 'dotalix' ); ?>">
+				<div class="dx-sidebar__card dx-search">
+					<label for="dx-search"><?php esc_html_e( 'Rechercher un contenu', 'dotalix' ); ?></label>
+					<div class="dx-search__control">
+						<span class="dashicons dashicons-search" aria-hidden="true"></span>
+						<input type="search" id="dx-search" data-dx-search placeholder="<?php esc_attr_e( 'Hero, bouton, image…', 'dotalix' ); ?>">
 					</div>
-				</details>
-			<?php endforeach; ?>
-			<?php submit_button( __( 'Enregistrer le contenu', 'dotalix' ) ); ?>
-		</form>
+				</div>
 
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="dx-home__reset">
-			<input type="hidden" name="action" value="dotalix_home_reset">
-			<?php wp_nonce_field( 'dotalix_home_reset' ); ?>
-			<button type="submit" class="button-link button-link-delete" data-dx="confirm" data-confirm="<?php esc_attr_e( 'Rétablir tout le contenu par défaut ? Les modifications seront perdues.', 'dotalix' ); ?>"><?php esc_html_e( 'Rétablir le contenu par défaut', 'dotalix' ); ?></button>
-		</form>
+				<nav class="dx-sidebar__card dx-section-nav" aria-label="<?php esc_attr_e( 'Sections de la page d’accueil', 'dotalix' ); ?>">
+					<div class="dx-sidebar__heading">
+						<h2><?php esc_html_e( 'Sections', 'dotalix' ); ?></h2>
+						<span><?php echo esc_html( count( $dotalix_schema ) ); ?></span>
+					</div>
+					<ol>
+					<?php foreach ( array_values( $dotalix_schema ) as $dotalix_index => $section ) : ?>
+						<?php
+						$section_id    = $section['id'];
+						$section_title = trim( (string) preg_replace( '/^\d+\.\s*/', '', $section['title'] ) );
+						?>
+						<li data-dx-nav-item="<?php echo esc_attr( $section_id ); ?>">
+							<a href="#dx-<?php echo esc_attr( $section_id ); ?>" data-dx-nav="<?php echo esc_attr( $section_id ); ?>">
+								<span class="dx-section-nav__number"><?php echo esc_html( str_pad( (string) ( $dotalix_index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+								<span class="dx-section-nav__text">
+									<strong><?php echo esc_html( $section_title ); ?></strong>
+									<small><?php echo esc_html( sprintf( /* translators: %d: number of editable fields. */ _n( '%d champ', '%d champs', count( $section['fields'] ), 'dotalix' ), count( $section['fields'] ) ) ); ?></small>
+								</span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+					</ol>
+				</nav>
+
+				<div class="dx-sidebar__card dx-quicklinks">
+					<h2><?php esc_html_e( 'Tous les contenus', 'dotalix' ); ?></h2>
+					<p><?php esc_html_e( 'Les contenus réutilisables restent dans leurs écrans WordPress dédiés.', 'dotalix' ); ?></p>
+					<?php foreach ( $dotalix_links as $link ) : ?>
+						<a class="dx-quicklink" href="<?php echo esc_url( $link[2] ); ?>">
+							<span class="dashicons <?php echo esc_attr( $link[3] ); ?>" aria-hidden="true"></span>
+							<span><strong><?php echo esc_html( $link[0] ); ?></strong><small><?php echo esc_html( $link[1] ); ?></small></span>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</aside>
+
+			<div class="dx-home__main">
+				<form method="post" action="options.php" data-dx-form>
+					<?php settings_fields( 'dotalix_home' ); ?>
+					<div class="dx-savebar" data-dx-savebar>
+						<div class="dx-savebar__status">
+							<strong><?php esc_html_e( 'Édition guidée', 'dotalix' ); ?></strong>
+							<span data-dx-status><?php esc_html_e( 'Aucune modification en cours', 'dotalix' ); ?></span>
+						</div>
+						<div class="dx-savebar__actions">
+							<button type="button" class="dx-button dx-button--ghost" data-dx-ui="collapse-all"><?php esc_html_e( 'Tout replier', 'dotalix' ); ?></button>
+							<button type="button" class="dx-button dx-button--ghost" data-dx-ui="expand-all"><?php esc_html_e( 'Tout ouvrir', 'dotalix' ); ?></button>
+							<button type="submit" class="dx-button dx-button--primary"><?php esc_html_e( 'Enregistrer le contenu', 'dotalix' ); ?></button>
+						</div>
+					</div>
+
+					<div class="dx-no-results" data-dx-no-results hidden>
+						<strong><?php esc_html_e( 'Aucune section trouvée', 'dotalix' ); ?></strong>
+						<p><?php esc_html_e( 'Essayez un mot plus court ou ouvrez toutes les sections.', 'dotalix' ); ?></p>
+					</div>
+
+					<?php foreach ( array_values( $dotalix_schema ) as $dotalix_index => $section ) : ?>
+						<?php
+						$section_id    = $section['id'];
+						$section_title = trim( (string) preg_replace( '/^\d+\.\s*/', '', $section['title'] ) );
+						?>
+						<details class="dx-section" id="dx-<?php echo esc_attr( $section_id ); ?>"<?php echo 0 === $dotalix_index ? ' open' : ''; ?>>
+							<summary>
+								<span class="dx-section__number"><?php echo esc_html( str_pad( (string) ( $dotalix_index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+								<span class="dx-section__heading">
+									<strong><?php echo esc_html( $section_title ); ?></strong>
+									<?php if ( ! empty( $section['description'] ) ) : ?>
+										<small><?php echo esc_html( $section['description'] ); ?></small>
+									<?php else : ?>
+										<small><?php echo esc_html( sprintf( /* translators: %d: number of editable fields. */ _n( '%d champ éditable', '%d champs éditables', count( $section['fields'] ), 'dotalix' ), count( $section['fields'] ) ) ); ?></small>
+									<?php endif; ?>
+								</span>
+								<span class="dx-section__chevron" aria-hidden="true"></span>
+							</summary>
+							<div class="dx-section__body">
+								<?php
+								$dotalix_values = dotalix_home_section( $section_id );
+								foreach ( $section['fields'] as $key => $field ) {
+									dotalix_site_home_render_field( DOTALIX_HOME_OPTION . "[$section_id][$key]", "dx-$section_id-$key", $field, $dotalix_values[ $key ] );
+								}
+								?>
+							</div>
+						</details>
+					<?php endforeach; ?>
+
+					<div class="dx-form-footer">
+						<button type="submit" class="dx-button dx-button--primary dx-button--large"><?php esc_html_e( 'Enregistrer le contenu', 'dotalix' ); ?></button>
+					</div>
+				</form>
+
+				<div class="dx-danger-zone">
+					<div>
+						<strong><?php esc_html_e( 'Réinitialisation', 'dotalix' ); ?></strong>
+						<p><?php esc_html_e( 'Restaure uniquement les contenus structurés de l’accueil. Les pages, la FAQ, les témoignages et les menus ne sont pas supprimés.', 'dotalix' ); ?></p>
+					</div>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="dx-home__reset">
+						<input type="hidden" name="action" value="dotalix_home_reset">
+						<?php wp_nonce_field( 'dotalix_home_reset' ); ?>
+						<button type="submit" class="dx-button dx-button--danger" data-dx="confirm" data-confirm="<?php esc_attr_e( 'Rétablir tout le contenu par défaut ? Les modifications seront perdues.', 'dotalix' ); ?>"><?php esc_html_e( 'Rétablir le contenu par défaut', 'dotalix' ); ?></button>
+					</form>
+				</div>
+			</div>
+		</div>
 	</div>
 	<?php
 }
@@ -406,8 +511,14 @@ function dotalix_site_home_render_row( string $name, string $id, array $field, s
 			break;
 		}
 	}
-	echo '<div class="dx-row"><div class="dx-row__bar">';
-	printf( '<strong class="dx-row__title">%s</strong>', esc_html( '' !== $title ? $title : __( 'Nouvel élément', 'dotalix' ) ) );
+	$collapsed = '__i__' !== $index && 0 !== (int) $index;
+	echo '<div class="dx-row' . ( $collapsed ? ' is-collapsed' : '' ) . '"><div class="dx-row__bar">';
+	printf(
+		'<button type="button" class="button-link dx-row__toggle" data-dx="toggle-row" aria-expanded="%1$s" aria-label="%2$s"><span aria-hidden="true">⌄</span></button><strong class="dx-row__title">%3$s</strong>',
+		esc_attr( $collapsed ? 'false' : 'true' ),
+		esc_attr__( 'Afficher ou masquer cet élément', 'dotalix' ),
+		esc_html( '' !== $title ? $title : __( 'Nouvel élément', 'dotalix' ) )
+	);
 	printf(
 		'<button type="button" class="button-link" data-dx="up" aria-label="%1$s">↑</button><button type="button" class="button-link" data-dx="down" aria-label="%2$s">↓</button><button type="button" class="button-link button-link-delete" data-dx="remove">%3$s</button>',
 		esc_attr__( 'Monter', 'dotalix' ),

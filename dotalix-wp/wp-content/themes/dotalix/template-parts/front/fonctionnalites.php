@@ -65,8 +65,8 @@ $dotalix_index    = 0;
                 <?php echo 0 === $dotalix_i ? '' : 'tabindex="-1"'; ?>
                 class="feature__screen-tab<?php echo 0 === $dotalix_i ? ' is-active' : ''; ?>"
                 data-screen-src="<?php echo esc_url( dotalix_home_image_url( $dotalix_screen['image'] ) ); ?>"
-                srcset="<?php echo esc_attr( dotalix_image_srcset( $dotalix_screen['image'] ) ); ?>"
-                sizes="<?php echo esc_attr( $dotalix_sizes ); ?>"
+                data-screen-srcset="<?php echo esc_attr( dotalix_image_srcset( $dotalix_screen['image'] ) ); ?>"
+                data-screen-sizes="<?php echo esc_attr( $dotalix_sizes ); ?>"
                 data-screen-url="<?php echo esc_attr( $dotalix_screen['bar'] ); ?>"
                 data-screen-alt="<?php echo esc_attr( $dotalix_screen['alt'] ); ?>"
                 data-screen-caption="<?php echo esc_attr( $dotalix_screen['caption'] ); ?>"

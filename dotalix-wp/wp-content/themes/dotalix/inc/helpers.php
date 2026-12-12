@@ -27,7 +27,7 @@ function dotalix_contact_email(): string {
  */
 function dotalix_app_url(): string {
 	$url = function_exists( 'dotalix_home' ) ? (string) dotalix_home( 'site.app_url' ) : '';
-	return (string) apply_filters( 'dotalix_app_url', '' !== $url ? $url : 'https://commande-ambulatoire-dotataion-production.up.railway.app/' );
+	return (string) apply_filters( 'dotalix_app_url', '' !== $url ? $url : 'https://commande-ambulatoire-dotataion-production-8bd0.up.railway.app/' );
 }
 
 /**
@@ -60,7 +60,6 @@ function dotalix_default_menu_items(): array {
 		'solution'        => __( 'La solution', 'dotalix' ),
 		'fonctionnalites' => __( 'Fonctionnalités', 'dotalix' ),
 		'demonstration'   => __( 'Démonstration', 'dotalix' ),
-		'temoignages'     => __( 'Témoignages', 'dotalix' ),
 		'faq'             => __( 'FAQ', 'dotalix' ),
 	);
 }

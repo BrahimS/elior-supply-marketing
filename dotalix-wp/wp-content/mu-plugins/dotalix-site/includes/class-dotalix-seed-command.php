@@ -115,7 +115,6 @@ class Dotalix_Seed_Command {
 			'solution'        => 'La solution',
 			'fonctionnalites' => 'Fonctionnalités',
 			'demonstration'   => 'Démonstration',
-			'temoignages'     => 'Témoignages',
 			'faq'             => 'FAQ',
 		);
 		$locations = (array) get_theme_mod( 'nav_menu_locations', array() );

@@ -110,8 +110,8 @@ $dotalix_sizes   = '(max-width: 760px) 100vw, (max-width: 1300px) 62vw, 760px';
                 type="button"
                 class="role-ribbon__btn<?php echo 0 === $dotalix_i ? ' is-active' : ''; ?>"
                 data-hero-src="<?php echo esc_url( dotalix_home_image_url( $dotalix_screen['image'] ) ); ?>"
-                srcset="<?php echo esc_attr( dotalix_image_srcset( $dotalix_screen['image'] ) ); ?>"
-                sizes="<?php echo esc_attr( $dotalix_sizes ); ?>"
+                data-hero-srcset="<?php echo esc_attr( dotalix_image_srcset( $dotalix_screen['image'] ) ); ?>"
+                data-hero-sizes="<?php echo esc_attr( $dotalix_sizes ); ?>"
                 data-hero-url="<?php echo esc_attr( $dotalix_screen['bar'] ); ?>"
                 data-hero-alt="<?php echo esc_attr( $dotalix_screen['alt'] ); ?>"
               >

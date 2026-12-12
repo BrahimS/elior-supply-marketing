@@ -58,7 +58,7 @@ $dotalix_legal = array( 'mentions-legales', 'politique-de-confidentialite' );
     <div class="lightbox__body"><img id="lightbox-img" src="" alt=""></div>
     <div class="lightbox__bar">
       <p class="lightbox__caption" id="lightbox-caption"></p>
-      <button type="button" class="lightbox__close" id="lightbox-close"><?php esc_html_e( 'Fermer', 'dotalix' ); ?></button>
+      <button type="button" class="lightbox__close" id="lightbox-close"><?php echo esc_html( $dotalix_site['lightbox_close'] ); ?></button>
     </div>
   </dialog>
 <?php wp_footer(); ?>

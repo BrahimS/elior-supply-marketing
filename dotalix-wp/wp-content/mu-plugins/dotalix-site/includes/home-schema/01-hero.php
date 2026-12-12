@@ -128,7 +128,7 @@ return array(
 			'default'   => array(
 				array(
 					'label' => 'Équipes soignantes',
-					'image' => 'images/hero-dashboard.webp',
+					'image' => 'images/full-nurse-dashboard.webp',
 					'alt'   => 'Tableau de bord Dotalix : commandes récentes, actions rapides et statistiques du mois',
 					'bar'   => 'Dotalix — tableau de bord infirmière (cardiologie)',
 					'color' => 'teal',
@@ -149,9 +149,9 @@ return array(
 				),
 				array(
 					'label' => 'Administration & Audit',
-					'image' => 'images/feature-admin-audit.webp',
-					'alt'   => 'Journal des actions Administrateur : événements horodatés et export CSV',
-					'bar'   => 'Dotalix — gouvernance & journal des actions',
+					'image' => 'images/feature-admin.webp',
+					'alt'   => 'Administration Dotalix : utilisateurs, rôles, services et statuts',
+					'bar'   => 'Dotalix — administration des utilisateurs',
 					'color' => 'night',
 				),
 			),

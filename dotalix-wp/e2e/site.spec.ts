@@ -16,12 +16,19 @@ test.describe("Front page", () => {
 
     await expect(page).toHaveTitle("Dotalix — Gestion des commandes de dotation hospitalière");
     await expect(page.locator("h1")).toHaveCount(1);
-    for (const id of ["top", "solution", "fonctionnalites", "demonstration", "fonctionnement", "temoignages", "securite", "faq", "demo"]) {
+    for (const id of ["top", "solution", "fonctionnalites", "demonstration", "fonctionnement", "securite", "faq", "demo"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
     await page.waitForLoadState("networkidle");
     expect(errors).toEqual([]);
+  });
+
+  test("testimonials section and navigation links are hidden", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator("#temoignages")).toHaveCount(0);
+    await expect(page.locator(".site-nav__list a", { hasText: "Témoignages" })).toHaveCount(0);
+    await expect(page.locator("footer a", { hasText: "Témoignages" })).toHaveCount(0);
   });
 
   test("navigation anchors scroll to their section", async ({ page, isMobile }) => {
@@ -50,6 +57,25 @@ test.describe("Front page", () => {
     await items.first().locator("summary").click();
     await expect(items.first()).toHaveAttribute("open", "");
     await expect(items.first().locator(".faq__answer")).toBeVisible();
+  });
+
+  test("hero role switcher swaps responsive screenshots", async ({ page }) => {
+    await page.goto("./");
+    const img = page.locator("#hero-browser-img");
+
+    await expect
+      .poll(async () => img.evaluate((el) => (el as HTMLImageElement).currentSrc))
+      .toMatch(/full-nurse-dashboard(?:-\d+x\d+)?\.webp/);
+
+    await page.getByRole("button", { name: /Responsables Cuisine/ }).click();
+    await expect
+      .poll(async () => img.evaluate((el) => (el as HTMLImageElement).currentSrc))
+      .toMatch(/feature-kitchen(?:-\d+x\d+)?\.webp/);
+
+    await page.getByRole("button", { name: /Administration & Audit/ }).click();
+    await expect
+      .poll(async () => img.evaluate((el) => (el as HTMLImageElement).currentSrc))
+      .toMatch(/feature-admin(?:-\d+x\d+)?\.webp/);
   });
 
   test("demo video is lazy with French subtitles", async ({ page }) => {

@@ -3,7 +3,7 @@
 ## Context
 - WordPress port of the static landing `../eliorsupply-landing/` (repo `BrahimS/elior-supply-marketing`).
 - MAMP local dev. Apache `:8888`, MySQL `:8889` (`127.0.0.1:8889`). Site URL: `http://localhost:8888/dotalix/`.
-- PHP CLI: `/Applications/MAMP/bin/php/php8.4.17/bin/php` (put its `bin/` on `PATH` for Composer scripts).
+- PHP CLI: `/Applications/MAMP/bin/php/php8.4.15/bin/php` (put its `bin/` on `PATH` for Composer scripts).
 - GitHub issues are the source of truth (#33–#42, label `wordpress`). One branch/PR per feature, conventional commits.
 - Site content is French; code, comments and commits are English.
 
@@ -20,3 +20,4 @@
 
 ## Verification (local only, no GitHub Actions)
 - `composer lint`, `composer test`, `npm run test:e2e` (MAMP running).
+- On macOS 12, recent Playwright versions cannot download their bundled Chromium; use the installed system Chrome (`channel: "chrome"`) in a local Playwright config for local verification.

@@ -3,7 +3,7 @@
 Site statique de présentation d'**Dotalix**, la plateforme de gestion des
 commandes de dotation hospitalière.
 
-Application : <https://commande-ambulatoire-dotataion-production.up.railway.app/>
+Application : <https://commande-ambulatoire-dotataion-production-8bd0.up.railway.app/>
 
 Aucune dépendance de build : HTML5 sémantique, CSS3 (variables, Grid,
 Flexbox), JavaScript natif. Déployable sur n’importe quel hébergement

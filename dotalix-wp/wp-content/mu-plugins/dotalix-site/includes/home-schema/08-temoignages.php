@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 return array(
 	'id'          => 'temoignages',
 	'title'       => __( '8. Témoignages — en-tête', 'dotalix' ),
-	'description' => __( 'Les témoignages eux-mêmes se gèrent dans le menu Témoignages.', 'dotalix' ),
+	'description' => __( 'Section actuellement masquée sur le site. Les témoignages eux-mêmes se gèrent dans le menu Témoignages.', 'dotalix' ),
 	'fields'      => array(
 		'eyebrow'       => array(
 			'type'    => 'text',

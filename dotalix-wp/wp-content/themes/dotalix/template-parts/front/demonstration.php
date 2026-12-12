@@ -104,7 +104,7 @@ $dotalix_video_src = $dotalix_custom ? $dotalix_c['video_url'] : dotalix_asset_b
                 <?php if ( ! $dotalix_custom ) : ?>
                 <track kind="captions" srclang="fr" label="Français" src="<?php echo esc_url( dotalix_asset_base() . 'videos/demo.vtt' ); ?>" default>
                 <?php endif; ?>
-                <?php esc_html_e( 'Votre navigateur ne prend pas en charge la lecture vidéo HTML5.', 'dotalix' ); ?>
+                <?php echo esc_html( dotalix_home( 'site.video_unsupported' ) ); ?>
               </video>
               <div class="video-overlay" id="video-overlay">
                 <button type="button" class="video-overlay__play" id="video-play-trigger" aria-label="<?php echo esc_attr( $dotalix_c['overlay_aria'] ); ?>">

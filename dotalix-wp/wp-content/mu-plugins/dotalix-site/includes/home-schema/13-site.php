@@ -22,6 +22,8 @@ $dotalix_fields = array(
 	'notfound_text'      => array( __( 'Page 404 — texte', 'dotalix' ), 'La page demandée n’existe pas ou a été déplacée.' ),
 	'notfound_button'    => array( __( 'Page 404 — bouton', 'dotalix' ), 'Retour à l’accueil' ),
 	'copyright'          => array( __( 'Pied de page — mention après « © année »', 'dotalix' ), 'Dotalix — Tous droits réservés.' ),
+	'lightbox_close'     => array( __( 'Visionneuse d’images — bouton fermer', 'dotalix' ), 'Fermer' ),
+	'video_unsupported'  => array( __( 'Vidéo — message si navigateur incompatible', 'dotalix' ), 'Votre navigateur ne prend pas en charge la lecture vidéo HTML5.' ),
 );
 
 $dotalix_schema = array();
@@ -35,7 +37,7 @@ foreach ( $dotalix_fields as $dotalix_key => $dotalix_field ) {
 $dotalix_schema['app_url']        = array(
 	'type'    => 'url',
 	'label'   => __( 'URL de l’application (liens « Se connecter »)', 'dotalix' ),
-	'default' => 'https://commande-ambulatoire-dotataion-production.up.railway.app/',
+	'default' => 'https://commande-ambulatoire-dotataion-production-8bd0.up.railway.app/',
 );
 $dotalix_schema['header_cta_url'] = array(
 	'type'    => 'url',

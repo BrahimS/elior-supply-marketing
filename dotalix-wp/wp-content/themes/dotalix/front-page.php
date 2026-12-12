@@ -14,7 +14,6 @@ get_template_part( 'template-parts/front/fonctionnalites' );
 get_template_part( 'template-parts/front/impact' );
 get_template_part( 'template-parts/front/demonstration' );
 get_template_part( 'template-parts/front/fonctionnement' );
-get_template_part( 'template-parts/front/temoignages' );
 get_template_part( 'template-parts/front/securite' );
 get_template_part( 'template-parts/front/faq' );
 get_template_part( 'template-parts/front/cta' );

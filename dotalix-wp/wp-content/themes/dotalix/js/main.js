@@ -42,6 +42,20 @@
     }
   }
 
+  function swapResponsiveImage(img, source) {
+    if (source.sizes) {
+      img.sizes = source.sizes;
+    } else {
+      img.removeAttribute("sizes");
+    }
+    if (source.srcset) {
+      img.srcset = source.srcset;
+    } else {
+      img.removeAttribute("srcset");
+    }
+    if (source.src) img.src = source.src;
+  }
+
   /* ------------------------------------------------------------------
      Effets de défilement : ombre du header + barre de progression
      ------------------------------------------------------------------ */
@@ -261,7 +275,11 @@
         heroImg.style.opacity = "0.15";
         heroImg.style.transform = "scale(0.985)";
         setTimeout(() => {
-          heroImg.src = btn.dataset.heroSrc || heroImg.src;
+          swapResponsiveImage(heroImg, {
+            src: btn.dataset.heroSrc,
+            srcset: btn.dataset.heroSrcset,
+            sizes: btn.dataset.heroSizes,
+          });
           if (btn.dataset.heroAlt) heroImg.alt = btn.dataset.heroAlt;
           if (heroUrl && btn.dataset.heroUrl) {
             heroUrl.textContent = btn.dataset.heroUrl;
@@ -340,7 +358,11 @@
         img.style.opacity = "0.2";
         img.style.transform = "scale(0.99)";
         setTimeout(() => {
-          img.src = tab.dataset.screenSrc || img.src;
+          swapResponsiveImage(img, {
+            src: tab.dataset.screenSrc,
+            srcset: tab.dataset.screenSrcset,
+            sizes: tab.dataset.screenSizes,
+          });
           if (tab.dataset.screenAlt) img.alt = tab.dataset.screenAlt;
           if (urlEl && tab.dataset.screenUrl) {
             urlEl.textContent = tab.dataset.screenUrl;
