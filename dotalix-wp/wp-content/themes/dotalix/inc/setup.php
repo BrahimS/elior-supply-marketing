@@ -56,6 +56,18 @@ function dotalix_enqueue_assets(): void {
 }
 add_action( 'wp_enqueue_scripts', 'dotalix_enqueue_assets' );
 
+
+/**
+ * Remove unused core block styles from the custom landing front-end.
+ */
+function dotalix_dequeue_block_assets(): void {
+	foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles' ) as $handle ) {
+		wp_dequeue_style( $handle );
+		wp_deregister_style( $handle );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'dotalix_dequeue_block_assets', 100 );
+
 /**
  * Preconnect to Google Fonts.
  *
@@ -88,3 +100,8 @@ add_action( 'wp_head', 'dotalix_favicon', 5 );
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_stored_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_stored_styles', 1 );

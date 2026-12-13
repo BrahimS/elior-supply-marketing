@@ -2,8 +2,8 @@
 
 WordPress port of the static landing `../eliorsupply-landing/`: classic theme `dotalix` plus the mu-plugin `dotalix-site`, no page builder.
 
-- Front end: http://localhost:8888/dotalix/
-- Admin: http://localhost:8888/dotalix/wp-admin/
+- Front end: https://www.dotalix.fr/
+- Admin: https://www.dotalix.fr/wp-admin/
 - Issues: #33 → #42 (label `wordpress`)
 
 ## Prerequisites

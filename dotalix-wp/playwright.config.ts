@@ -5,7 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: process.env.DOTALIX_BASE_URL || "http://localhost:8888/dotalix/",
+    baseURL: process.env.DOTALIX_BASE_URL || "https://www.dotalix.fr/",
     trace: "retain-on-failure",
     // Disables the scroll-reveal animations so elements are stable when clicked.
     contextOptions: { reducedMotion: "reduce" },

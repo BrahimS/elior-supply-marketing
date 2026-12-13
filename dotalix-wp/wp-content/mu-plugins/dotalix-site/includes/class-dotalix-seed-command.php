@@ -59,6 +59,7 @@ class Dotalix_Seed_Command {
 		}
 
 		$this->seed_menus();
+		$this->draft_default_pages();
 
 		WP_CLI::success(
 			sprintf( 'Seeded %d pages, %d testimonials, %d FAQ entries.', count( $data['pages'] ) + 1, count( $data['testimonials'] ), count( $data['faq'] ) )
@@ -106,6 +107,31 @@ class Dotalix_Seed_Command {
 			WP_CLI::error( $id->get_error_message() );
 		}
 		return (int) $id;
+	}
+
+
+	/**
+	 * Keep WordPress placeholder and accidental duplicate pages out of the public site.
+	 */
+	private function draft_default_pages(): void {
+		foreach ( array( 'page-d-exemple', 'sample-page', 'politique-de-confidentialite-2' ) as $slug ) {
+			$pages = get_posts(
+				array(
+					'post_type'   => 'page',
+					'name'        => $slug,
+					'post_status' => 'publish',
+					'numberposts' => 1,
+				)
+			);
+			if ( $pages ) {
+				wp_update_post(
+					array(
+						'ID'          => (int) $pages[0]->ID,
+						'post_status' => 'draft',
+					)
+				);
+			}
+		}
 	}
 
 	/**

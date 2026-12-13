@@ -34,6 +34,22 @@ foreach ( $dotalix_fields as $dotalix_key => $dotalix_field ) {
 		'default' => $dotalix_field[1],
 	);
 }
+$dotalix_schema['seo_title']       = array(
+	'type'    => 'text',
+	'label'   => __( 'SEO — titre de la page d’accueil', 'dotalix' ),
+	'default' => 'Dotalix — Gestion des commandes de dotation hospitalière',
+);
+$dotalix_schema['seo_description'] = array(
+	'type'    => 'textarea',
+	'label'   => __( 'SEO — méta-description de la page d’accueil', 'dotalix' ),
+	'default' => 'Dotalix centralise les commandes de dotation hospitalière : catalogue, suivi, préparation et rapports pour les équipes soignantes, cuisine et diététique.',
+);
+$dotalix_schema['og_image_alt']    = array(
+	'type'    => 'text',
+	'label'   => __( 'SEO — texte alternatif de l’image de partage', 'dotalix' ),
+	'default' => 'Aperçu de la plateforme Dotalix pour les équipes hospitalières',
+);
+
 $dotalix_schema['app_url']        = array(
 	'type'    => 'url',
 	'label'   => __( 'URL de l’application (liens « Se connecter »)', 'dotalix' ),
