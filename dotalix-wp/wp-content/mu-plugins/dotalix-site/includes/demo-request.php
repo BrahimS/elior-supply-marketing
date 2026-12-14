@@ -180,6 +180,21 @@ function dotalix_site_handle_demo_request( WP_REST_Request $request ): WP_REST_R
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 
+	$rate_limit = dotalix_site_demo_request_rate_limited();
+	if ( $rate_limit['limited'] ) {
+		$response = new WP_REST_Response(
+			array(
+				'ok'    => false,
+				'error' => 'rate_limited',
+			),
+			429
+		);
+		if ( $rate_limit['retry_after'] > 0 ) {
+			$response->header( 'Retry-After', (string) $rate_limit['retry_after'] );
+		}
+		return $response;
+	}
+
 	$d        = $result['data'];
 	$store_id = dotalix_site_store_demo_request( $d );
 	$sent     = wp_mail(

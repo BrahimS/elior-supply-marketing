@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dotalix — Site
  * Description: Contenus éditables (accueil, témoignages, FAQ), réglages et formulaire de démonstration du site Dotalix.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Text Domain: dotalix
  *
  * @package DotalixSite
@@ -14,6 +14,8 @@ require_once __DIR__ . '/dotalix-site/includes/post-types.php';
 require_once __DIR__ . '/dotalix-site/includes/settings.php';
 require_once __DIR__ . '/dotalix-site/includes/home-content.php';
 require_once __DIR__ . '/dotalix-site/includes/demo-request.php';
+require_once __DIR__ . '/dotalix-site/includes/class-dotalix-xmlrpc-disabled-server.php';
+require_once __DIR__ . '/dotalix-site/includes/security.php';
 require_once __DIR__ . '/dotalix-site/includes/local-mail.php';
 
 add_action( 'init', 'dotalix_site_register_post_types' );
@@ -34,6 +36,21 @@ add_filter( 'option_page_capability_dotalix_home', 'dotalix_site_home_capability
 
 add_action( 'rest_api_init', 'dotalix_site_register_rest_routes' );
 add_filter( 'pre_wp_mail', 'dotalix_site_local_mail', 10, 2 );
+
+add_action( 'init', 'dotalix_site_hide_php_version', 0 );
+add_action( 'send_headers', 'dotalix_site_send_security_headers' );
+add_filter( 'wp_headers', 'dotalix_site_remove_pingback_header' );
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter( 'xmlrpc_methods', '__return_empty_array' );
+add_filter( 'wp_xmlrpc_server_class', 'dotalix_site_xmlrpc_server_class' );
+add_filter( 'wp_is_application_passwords_available', '__return_false' );
+add_filter( 'rest_endpoints', 'dotalix_site_hide_user_endpoints' );
+add_filter( 'wp_sitemaps_add_provider', 'dotalix_site_disable_user_sitemap_provider', 10, 2 );
+add_action( 'template_redirect', 'dotalix_site_block_author_scan', 1 );
+add_filter( 'login_errors', 'dotalix_site_generic_login_error' );
+add_filter( 'authenticate', 'dotalix_site_filter_login_attempt', 1, 3 );
+add_action( 'wp_login_failed', 'dotalix_site_record_login_failure' );
+add_action( 'wp_login', 'dotalix_site_clear_login_failures' );
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/dotalix-site/includes/class-dotalix-seed-command.php';

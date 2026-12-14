@@ -24,12 +24,23 @@ The archive contains `wp-content/themes/dotalix` and `wp-content/mu-plugins/dota
 - Check the canonical URLs, `og:image`, `/wp-sitemap.xml` and `/robots.txt`.
 - Complete the legal pages (placeholders between brackets).
 
-## 4. Operations
+## 4. Security checklist
 
-- Daily DB backups plus a weekly `wp-content` backup, kept off-server.
+- Enforce HTTPS at the virtual-host level and redirect HTTP before WordPress is reached.
+- File permissions: directories `755`, files `644`, `wp-config.php` `600` or `640`; the deployment user must not be the PHP worker user.
+- Database user limited to the WordPress database, without `DROP`, `ALTER`, `GRANT` or file privileges.
+- Protect the admin account with a unique non-obvious username, a long unique password and two-factor authentication.
+- Keep automatic minor core updates enabled; test major core/plugin updates on staging before production.
+- Disable directory listing at the web server level and block direct access to sensitive dotfiles.
+- Keep the host WAF/rate limiting enabled for `/wp-login.php`, `/xmlrpc.php` and `/wp-json/`.
+- Monitor PHP, web-server and WordPress authentication logs; alert on repeated 401/403/429 responses.
+
+## 5. Operations
+
+- Daily DB backups plus a weekly `wp-content` backup, kept off-server, with a restore test.
 - Core/plugin updates: `wp core update && wp plugin update --all`, after testing on staging.
 
-## 5. Rehearsal on a local staging copy
+## 6. Rehearsal on a local staging copy
 
 ```bash
 mysql -uroot -p -h127.0.0.1 -P8889 -e "CREATE DATABASE dotalix_staging"

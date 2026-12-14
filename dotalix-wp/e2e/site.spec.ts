@@ -163,6 +163,32 @@ test.describe("Demo form", () => {
   });
 });
 
+test.describe("Security hardening", () => {
+  test("sends security headers and hides user enumeration/XML-RPC endpoints", async ({ request }) => {
+    const home = await request.get("./");
+    const headers = home.headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["content-security-policy"]).toContain("object-src 'none'");
+    expect(headers["content-security-policy"]).toContain("frame-ancestors 'self'");
+    expect(headers["x-pingback"]).toBeUndefined();
+    expect(headers["x-powered-by"]).toBeUndefined();
+
+    const users = await request.get("./wp-json/wp/v2/users");
+    expect(users.status()).toBe(404);
+
+    const userSitemap = await request.get("./wp-sitemap-users-1.xml");
+    expect(userSitemap.status()).toBe(404);
+
+    const xmlrpc = await request.post("./xmlrpc.php", {
+      data: '<?xml version="1.0"?><methodCall><methodName>system.listMethods</methodName><params></params></methodCall>',
+      headers: { "Content-Type": "text/xml" },
+    });
+    expect(xmlrpc.status()).toBe(403);
+  });
+});
+
 test.describe("Legal pages", () => {
   for (const [slug, title] of [
     ["mentions-legales", "Mentions légales"],

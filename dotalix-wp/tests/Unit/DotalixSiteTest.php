@@ -166,4 +166,89 @@ final class DotalixSiteTest extends TestCase {
 		$this->assertFalse( dotalix_site_external_smtp_configured() );
 	}
 
+	public function test_content_security_policy_restricts_external_origins(): void {
+		$csp = dotalix_site_content_security_policy( false );
+
+		$this->assertStringContainsString( "object-src 'none'", $csp );
+		$this->assertStringContainsString( "frame-ancestors 'self'", $csp );
+		$this->assertStringContainsString( 'https://fonts.gstatic.com', $csp );
+		$this->assertStringNotContainsString( 'upgrade-insecure-requests', $csp );
+		$this->assertStringContainsString( 'upgrade-insecure-requests', dotalix_site_content_security_policy( true ) );
+	}
+
+	public function test_security_headers_include_hsts_only_on_https(): void {
+		$insecure = dotalix_site_security_headers( false );
+		$secure   = dotalix_site_security_headers( true );
+
+		$this->assertSame( 'nosniff', $insecure['X-Content-Type-Options'] );
+		$this->assertSame( 'SAMEORIGIN', $insecure['X-Frame-Options'] );
+		$this->assertArrayNotHasKey( 'Strict-Transport-Security', $insecure );
+		$this->assertSame( 'max-age=31536000; includeSubDomains', $secure['Strict-Transport-Security'] );
+	}
+
+	public function test_pingback_header_is_removed(): void {
+		$headers = dotalix_site_remove_pingback_header(
+			array(
+				'X-Pingback'   => 'https://example.com/xmlrpc.php',
+				'Content-Type' => 'text/html',
+			)
+		);
+
+		$this->assertArrayNotHasKey( 'X-Pingback', $headers );
+		$this->assertSame( 'text/html', $headers['Content-Type'] );
+	}
+
+	public function test_user_rest_routes_are_hidden_from_guests(): void {
+		Functions\when( 'is_user_logged_in' )->justReturn( false );
+
+		$endpoints = dotalix_site_hide_user_endpoints(
+			array(
+				'/wp/v2/users'                  => array(),
+				'/wp/v2/users/(?P<id>[0-9]+)' => array(),
+				'/wp/v2/users/me'             => array(),
+				'/wp/v2/pages'                => array(),
+			)
+		);
+
+		$this->assertArrayNotHasKey( '/wp/v2/users', $endpoints );
+		$this->assertArrayNotHasKey( '/wp/v2/users/(?P<id>[0-9]+)', $endpoints );
+		$this->assertArrayNotHasKey( '/wp/v2/users/me', $endpoints );
+		$this->assertArrayHasKey( '/wp/v2/pages', $endpoints );
+	}
+
+	public function test_user_rest_routes_remain_available_when_logged_in(): void {
+		Functions\when( 'is_user_logged_in' )->justReturn( true );
+
+		$endpoints = dotalix_site_hide_user_endpoints( array( '/wp/v2/users' => array() ) );
+
+		$this->assertArrayHasKey( '/wp/v2/users', $endpoints );
+	}
+
+	public function test_user_sitemap_provider_is_disabled(): void {
+		$provider = new stdClass();
+
+		$this->assertFalse( dotalix_site_disable_user_sitemap_provider( $provider, 'users' ) );
+		$this->assertSame( $provider, dotalix_site_disable_user_sitemap_provider( $provider, 'posts' ) );
+	}
+
+	public function test_rate_limit_bucket_uses_a_fixed_window(): void {
+		$first = dotalix_site_rate_limit_bucket( false, 1000, 3600, 2 );
+		$this->assertFalse( $first['limited'] );
+		$this->assertSame( 1, $first['entry']['count'] );
+
+		$second = dotalix_site_rate_limit_bucket( $first['entry'], 1001, 3600, 2 );
+		$this->assertFalse( $second['limited'] );
+		$this->assertSame( 2, $second['entry']['count'] );
+
+		$third = dotalix_site_rate_limit_bucket( $second['entry'], 1002, 3600, 2 );
+		$this->assertTrue( $third['limited'] );
+		$this->assertSame( 3, $third['entry']['count'] );
+		$this->assertGreaterThan( 0, $third['retry_after'] );
+
+		$new_window = dotalix_site_rate_limit_bucket( $third['entry'], 4601, 3600, 2 );
+		$this->assertFalse( $new_window['limited'] );
+		$this->assertSame( 4601, $new_window['entry']['start'] );
+		$this->assertSame( 1, $new_window['entry']['count'] );
+	}
+
 }
