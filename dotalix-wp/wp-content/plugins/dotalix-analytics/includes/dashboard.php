@@ -497,6 +497,29 @@ function dotalix_analytics_render_page(): void {
 			</tbody>
 		</table>
 
+		<?php
+		global $wpdb;
+		$geo_stats = $wpdb->get_row(
+			"SELECT COUNT(*) AS total, SUM(CASE WHEN lat IS NOT NULL THEN 1 ELSE 0 END) AS geolocated FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			ARRAY_A
+		);
+		$geo_total = (int) ( $geo_stats['total'] ?? 0 );
+		$geo_done  = (int) ( $geo_stats['geolocated'] ?? 0 );
+		$own_ip    = dotalix_analytics_visitor_ip();
+		?>
+		<p class="description">
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: 1: geolocated visits, 2: total visits, 3: detected IP type. */
+					__( 'Géolocalisation : %1$d/%2$d visites positionnées sur 30 jours — votre connexion est vue comme une adresse %3$s.', 'dotalix' ),
+					$geo_done,
+					$geo_total,
+					dotalix_analytics_is_local_ip( $own_ip ) ? __( 'locale/privée', 'dotalix' ) : __( 'publique', 'dotalix' )
+				)
+			);
+			?>
+		</p>
 		<p class="description">
 			<?php esc_html_e( 'Mesure d’audience sans cookie ni identifiant individuel : IP anonymisée, sessions recalculées chaque jour, robots et utilisateurs connectés exclus.', 'dotalix' ); ?>
 			<?php

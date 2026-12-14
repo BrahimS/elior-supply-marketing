@@ -78,6 +78,30 @@ final class DotalixAnalyticsTest extends TestCase {
 		$this->assertSame( '1 h 02 min', dotalix_analytics_format_duration( 3720 ) );
 	}
 
+	public function test_public_remote_addr_is_used_directly_and_forwarded_header_ignored(): void {
+		// A public REMOTE_ADDR wins; X-Forwarded-For is spoofable and ignored.
+		$this->assertSame( '8.8.8.8', dotalix_analytics_extract_public_ip( '8.8.8.8', '1.2.3.4' ) );
+	}
+
+	public function test_forwarded_header_is_used_behind_a_private_proxy(): void {
+		$this->assertSame( '203.0.113.9', dotalix_analytics_extract_public_ip( '10.0.0.2', '203.0.113.9, 10.0.0.2' ) );
+		$this->assertSame( '203.0.113.9', dotalix_analytics_extract_public_ip( '127.0.0.1', ' 203.0.113.9 , 172.16.0.1' ) );
+	}
+
+	public function test_first_public_ip_in_chain_wins(): void {
+		$this->assertSame( '8.8.4.4', dotalix_analytics_extract_public_ip( '10.0.0.1', '192.168.1.1, 8.8.4.4, 10.0.0.1' ) );
+	}
+
+	public function test_private_only_chain_falls_back_to_remote_addr(): void {
+		$this->assertSame( '127.0.0.1', dotalix_analytics_extract_public_ip( '127.0.0.1', '192.168.1.5' ) );
+		$this->assertSame( '127.0.0.1', dotalix_analytics_extract_public_ip( '127.0.0.1', '' ) );
+	}
+
+	public function test_invalid_input_yields_empty_string(): void {
+		$this->assertSame( '', dotalix_analytics_extract_public_ip( '', '' ) );
+		$this->assertSame( '', dotalix_analytics_extract_public_ip( 'garbage', '8.8.8.8' ) );
+	}
+
 	public function test_projection_places_reference_cities_correctly(): void {
 		// Paris (48.86, 2.35): slightly right of center, upper quarter.
 		$pos = dotalix_analytics_project( 48.8566, 2.3522 );

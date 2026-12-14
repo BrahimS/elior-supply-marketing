@@ -83,7 +83,7 @@ function dotalix_analytics_activate(): void {
 
 	dbDelta( $sql );
 
-	update_option( 'dotalix_analytics_db_version', 2 );
+	update_option( 'dotalix_analytics_db_version', 3 );
 
 	if ( ! wp_next_scheduled( 'dotalix_analytics_cleanup' ) ) {
 		wp_schedule_event( time(), 'daily', 'dotalix_analytics_cleanup' );
@@ -94,8 +94,17 @@ function dotalix_analytics_activate(): void {
  * Upgrade the schema for existing installations (dbDelta is idempotent).
  */
 function dotalix_analytics_maybe_upgrade(): void {
-	if ( (int) get_option( 'dotalix_analytics_db_version', 0 ) < 2 ) {
+	$version = (int) get_option( 'dotalix_analytics_db_version', 0 );
+	if ( $version < 2 ) {
 		dotalix_analytics_activate();
+		return;
+	}
+	if ( $version < 3 ) {
+		// Version 3 fixes reverse-proxy IP detection: purge cached geo lookups so
+		// previously failed or empty results are retried immediately.
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '%transient%dotalix_geo_%'" );
+		update_option( 'dotalix_analytics_db_version', 3 );
 	}
 }
 
@@ -279,10 +288,41 @@ function dotalix_analytics_should_skip(): bool {
 }
 
 /**
+ * Pick the public client IP when the server sits behind a reverse proxy.
+ *
+ * Shared hosts commonly route requests through a local proxy: REMOTE_ADDR is
+ * then a private address and the real visitor IP only exists in X-Forwarded-For.
+ * The header is only trusted in that situation; with a public REMOTE_ADDR it is
+ * ignored because clients can spoof it freely.
+ *
+ * @param string $remote_addr REMOTE_ADDR value.
+ * @param string $forwarded   X-Forwarded-For value (comma-separated chain).
+ */
+function dotalix_analytics_extract_public_ip( string $remote_addr, string $forwarded ): string {
+	$remote_addr = trim( $remote_addr );
+	if ( ! filter_var( $remote_addr, FILTER_VALIDATE_IP ) ) {
+		return '';
+	}
+	if ( ! dotalix_analytics_is_local_ip( $remote_addr ) ) {
+		return $remote_addr;
+	}
+	foreach ( explode( ',', $forwarded ) as $candidate ) {
+		$candidate = trim( $candidate );
+		if ( filter_var( $candidate, FILTER_VALIDATE_IP ) && ! dotalix_analytics_is_local_ip( $candidate ) ) {
+			return $candidate;
+		}
+	}
+	// No public address in the chain: keep the original (local development).
+	return $remote_addr;
+}
+
+/**
  * Current visitor IP from the server superglobal.
  */
 function dotalix_analytics_visitor_ip(): string {
-	return isset( $_SERVER['REMOTE_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '';
+	$remote    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$forwarded = isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) : '';
+	return dotalix_analytics_extract_public_ip( $remote, $forwarded );
 }
 
 /**
@@ -317,7 +357,7 @@ function dotalix_analytics_geolocate( string $ip, string $truncated_ip ): array 
 	$response = wp_remote_get(
 		'https://ipwho.is/' . rawurlencode( $ip ) . '?fields=success,country,country_code,city,latitude,longitude',
 		array(
-			'timeout'    => 2,
+			'timeout'    => 5,
 			'user-agent' => 'DotalixAnalytics/1.0',
 		)
 	);
@@ -336,7 +376,9 @@ function dotalix_analytics_geolocate( string $ip, string $truncated_ip ): array 
 		}
 	}
 
-	set_transient( $cache_key, $result, WEEK_IN_SECONDS );
+	// Only successful lookups are cached for a long time: a transient network
+	// failure must not hide a visitor's location for a week.
+	set_transient( $cache_key, $result, '' !== $result['country'] ? WEEK_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 	return $result;
 }
 
