@@ -579,7 +579,8 @@ p {
 @media (max-width: 899px) {
   .site-nav {
     order: 3;
-    flex: 0;
+    flex: 1;
+    justify-content: flex-end;
   }
 
   .nav-toggle {
@@ -993,22 +994,112 @@ p {
 
 @media (max-width: 767px) {
   .hero {
-    background: linear-gradient(
-      180deg,
-      var(--color-teal-deep) 0%,
-      var(--color-teal-darker) 74%,
-      var(--color-white) 74%,
-      var(--color-white) 100%
-    );
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-xl);
+    background: linear-gradient(180deg, var(--color-teal-deep) 0%, var(--color-teal-darker) 100%);
   }
 
-  .floating-widget {
-    position: static;
+  .hero__center {
+    gap: var(--space-lg);
+  }
+
+  .hero__copy {
+    gap: var(--space-sm);
+  }
+
+  .hero__copy h1 {
+    font-size: clamp(1.8rem, 9vw, 2.15rem);
+  }
+
+  .hero__lead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    width: 100%;
+    gap: var(--space-sm);
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero__showcase {
-    display: grid;
+    width: 100%;
+  }
+
+  .browser-frame--hero {
+    border-width: 4px;
+    border-radius: var(--radius-lg);
+  }
+
+  .browser-frame--hero .browser-frame__bar {
+    gap: 5px;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .browser-frame--hero .browser-frame__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .browser-frame--hero .browser-frame__url {
+    padding: 0.12rem 0.55rem;
+    font-size: 0.62rem;
+  }
+
+  .floating-widget {
+    display: none;
+  }
+
+  .role-ribbon {
     gap: var(--space-sm);
+    padding-top: var(--space-md);
+  }
+
+  .role-ribbon__label,
+  .hero__data-note {
+    color: rgb(246 248 250 / 0.68);
+  }
+
+  .role-ribbon__label {
+    font-size: 0.68rem;
+  }
+
+  .role-ribbon__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    width: 100%;
+  }
+
+  .role-ribbon__list li {
+    min-width: 0;
+  }
+
+  .role-ribbon__btn {
+    width: 100%;
+    min-height: 2.5rem;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.5rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .role-ribbon__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .hero__data-note {
+    max-width: 36ch;
+    font-size: 0.68rem;
+    line-height: 1.45;
   }
 }
 
@@ -2705,6 +2796,18 @@ p {
 
 .role-ribbon__btn.is-active .role-ribbon__dot {
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.28);
+}
+
+@media (max-width: 767px) {
+  .role-ribbon__btn.is-active {
+    color: var(--color-night);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .role-ribbon__btn.is-active .role-ribbon__dot {
+    box-shadow: 0 0 0 3px rgb(16 35 63 / 0.12);
+  }
 }
 
 /* Interactive Screen Switcher Pills inside Each Feature Section */

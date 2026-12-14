@@ -39,11 +39,19 @@ test.describe("Front page", () => {
     await expect(page.locator("#faq")).toBeInViewport();
   });
 
-  test("mobile menu toggles aria-expanded", async ({ page, isMobile }) => {
+  test("mobile menu toggles aria-expanded and stays right-aligned", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile only");
     await page.goto("./");
     const toggle = page.locator(".nav-toggle");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    const alignment = await page.evaluate(() => {
+      const toggleRect = document.querySelector(".nav-toggle")!.getBoundingClientRect();
+      const headerRect = document.querySelector(".site-header__inner")!.getBoundingClientRect();
+      return { toggleRight: toggleRect.right, headerRight: headerRect.right };
+    });
+    expect(Math.abs(alignment.headerRight - alignment.toggleRight)).toBeLessThanOrEqual(1);
+
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
@@ -76,6 +84,37 @@ test.describe("Front page", () => {
     await expect
       .poll(async () => img.evaluate((el) => (el as HTMLImageElement).currentSrc))
       .toMatch(/feature-admin(?:-\d+x\d+)?\.webp/);
+  });
+
+  test("mobile hero hides decorative widgets and keeps the switcher close", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "mobile only");
+    await page.goto("./");
+
+    const layout = await page.evaluate(() => {
+      const rect = (selector: string) => {
+        const el = document.querySelector(selector);
+        if (!el) throw new Error(`Missing element: ${selector}`);
+        return el.getBoundingClientRect();
+      };
+      const frame = rect(".browser-frame--hero");
+      const ribbon = rect(".role-ribbon");
+      const widgetsVisible = [...document.querySelectorAll(".floating-widget")].some((el) => {
+        const style = window.getComputedStyle(el);
+        return style.display !== "none" && style.visibility !== "hidden" && el.getClientRects().length > 0;
+      });
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        frameWidth: frame.width,
+        gapAfterFrame: ribbon.top - frame.bottom,
+        widgetsVisible,
+      };
+    });
+
+    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.frameWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.widgetsVisible).toBe(false);
+    expect(layout.gapAfterFrame).toBeLessThan(48);
   });
 
   test("demo video is lazy with French subtitles", async ({ page }) => {
