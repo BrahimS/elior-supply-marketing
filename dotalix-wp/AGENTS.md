@@ -12,6 +12,7 @@
 - `css/style.css` and `js/main.js` are copies of the static landing; keep them in sync and put WP-only styles in `css/wp.css`.
 - `wp-content/mu-plugins/dotalix-site.php` + `dotalix-site/includes/`: CPTs `dotalix_temoignage` / `dotalix_faq`, RÃ©glages â Dotalix, REST `dotalix/v1/demo-request`, local mail log, `wp dotalix seed`.
 - `wp-content/plugins/dotalix-backup/`: versioned backups (database SQL dump + wp-content zip) from Outils → Sauvegardes. Archives go to `wp-content/dotalix-backups/` (htaccess-protected, NOT versioned), retention keeps the 10 newest.
+- `wp-content/plugins/dotalix-analytics/`: privacy-conscious audience measurement (CNIL style: no cookies, truncated IPs, daily-rotating session ids). Custom tables `wp_dotalix_visits`/`wp_dotalix_pageviews`, heartbeat beacon at REST `dotalix/v1/analytics-hit`, dashboard under the Statistiques menu. Timestamps are consistently site-local (`wp_date`).
 - WordPress core, `wp-config.php`, uploads, `vendor/` and `node_modules/` are NOT versioned. Never commit credentials.
 - Demo requests are always stored in the backoffice CPT `dotalix_demo_req` before mail sending. In `local` environment, `wp_mail()` is written to `wp-content/dotalix-mail.log` unless FluentSMTP has a non-`default` external provider; `PHP mail()` is not reliable under MAMP.
 
