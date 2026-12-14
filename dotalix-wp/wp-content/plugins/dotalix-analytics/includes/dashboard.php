@@ -171,7 +171,7 @@ function dotalix_analytics_map_points( int $days = 30 ): array {
 	global $wpdb;
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT lat, lng, MAX(city) AS city, MAX(country) AS country, COUNT(*) AS visits FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= %s AND lat IS NOT NULL AND lng IS NOT NULL GROUP BY ROUND(lat, 1), ROUND(lng, 1) ORDER BY visits DESC LIMIT 200", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			"SELECT MAX(lat) AS lat, MAX(lng) AS lng, MAX(city) AS city, MAX(country) AS country, COUNT(*) AS visits FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= %s AND lat IS NOT NULL AND lng IS NOT NULL GROUP BY ROUND(lat, 1), ROUND(lng, 1) ORDER BY visits DESC LIMIT 200", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			wp_date( 'Y-m-d 00:00:00', time() - ( $days - 1 ) * DAY_IN_SECONDS )
 		),
 		ARRAY_A
@@ -537,7 +537,10 @@ function dotalix_analytics_render_page(): void {
 		<?php
 		global $wpdb;
 		$geo_stats = $wpdb->get_row(
-			"SELECT COUNT(*) AS total, SUM(CASE WHEN lat IS NOT NULL THEN 1 ELSE 0 END) AS geolocated FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->prepare(
+				"SELECT COUNT(*) AS total, SUM(CASE WHEN lat IS NOT NULL THEN 1 ELSE 0 END) AS geolocated FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				wp_date( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS )
+			),
 			ARRAY_A
 		);
 		$geo_total = (int) ( $geo_stats['total'] ?? 0 );

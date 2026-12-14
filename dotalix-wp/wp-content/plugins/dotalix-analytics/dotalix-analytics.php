@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dotalix — Analytics
  * Description: Mesure d'audience respectueuse de la vie privée (style CNIL) : visiteurs en direct, sessions, durées, pages et localisation.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Text Domain: dotalix
  *
  * @package DotalixAnalytics

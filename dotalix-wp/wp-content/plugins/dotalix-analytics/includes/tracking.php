@@ -417,7 +417,13 @@ function dotalix_analytics_record_hit( string $url, bool $bump = true ): int {
 	);
 
 	if ( $visit_id ) {
-		$started_at = (string) $wpdb->get_var( $wpdb->prepare( "SELECT started_at FROM {$visits} WHERE id = %d", $visit_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$existing   = $wpdb->get_row( $wpdb->prepare( "SELECT started_at, country FROM {$visits} WHERE id = %d", $visit_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$started_at = (string) ( $existing['started_at'] ?? $now );
+		// Retry the lookup for sessions whose first attempt failed: without this a
+		// single timeout would hide the location for the whole session lifetime.
+		if ( '' === (string) ( $existing['country'] ?? '' ) && ! dotalix_analytics_is_local_ip( $ip ) ) {
+			dotalix_analytics_defer_geolocation( $ip, $truncated, $hash, $today );
+		}
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$visits} SET last_seen_at = %s, duration = %d, last_page = %s, pageviews = pageviews + %d WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
