@@ -78,6 +78,24 @@ final class DotalixAnalyticsTest extends TestCase {
 		$this->assertSame( '1 h 02 min', dotalix_analytics_format_duration( 3720 ) );
 	}
 
+	public function test_projection_places_reference_cities_correctly(): void {
+		// Paris (48.86, 2.35): slightly right of center, upper quarter.
+		$pos = dotalix_analytics_project( 48.8566, 2.3522 );
+		$this->assertEqualsWithDelta( 50.65, $pos['x'], 0.2 );
+		$this->assertEqualsWithDelta( 22.86, $pos['y'], 0.2 );
+
+		// Null island (0, 0) is dead center.
+		$pos = dotalix_analytics_project( 0.0, 0.0 );
+		$this->assertEqualsWithDelta( 50.0, $pos['x'], 0.01 );
+		$this->assertEqualsWithDelta( 50.0, $pos['y'], 0.01 );
+
+		// Extremes map to the edges.
+		$this->assertEqualsWithDelta( 0.0, dotalix_analytics_project( 0.0, -180.0 )['x'], 0.01 );
+		$this->assertEqualsWithDelta( 100.0, dotalix_analytics_project( 0.0, 180.0 )['x'], 0.01 );
+		$this->assertEqualsWithDelta( 0.0, dotalix_analytics_project( 90.0, 0.0 )['y'], 0.01 );
+		$this->assertEqualsWithDelta( 100.0, dotalix_analytics_project( -90.0, 0.0 )['y'], 0.01 );
+	}
+
 	public function test_session_hash_is_stable_within_a_day_and_rotates_daily(): void {
 		$ip = '203.0.113.0';
 		$ua = 'SomeBrowser/1.0';

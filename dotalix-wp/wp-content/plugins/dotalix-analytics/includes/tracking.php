@@ -60,6 +60,8 @@ function dotalix_analytics_activate(): void {
 		country varchar(100) NOT NULL DEFAULT '',
 		country_code varchar(4) NOT NULL DEFAULT '',
 		city varchar(100) NOT NULL DEFAULT '',
+		lat decimal(9,6) DEFAULT NULL,
+		lng decimal(9,6) DEFAULT NULL,
 		browser varchar(100) NOT NULL DEFAULT '',
 		os varchar(100) NOT NULL DEFAULT '',
 		device varchar(20) NOT NULL DEFAULT '',
@@ -81,8 +83,19 @@ function dotalix_analytics_activate(): void {
 
 	dbDelta( $sql );
 
+	update_option( 'dotalix_analytics_db_version', 2 );
+
 	if ( ! wp_next_scheduled( 'dotalix_analytics_cleanup' ) ) {
 		wp_schedule_event( time(), 'daily', 'dotalix_analytics_cleanup' );
+	}
+}
+
+/**
+ * Upgrade the schema for existing installations (dbDelta is idempotent).
+ */
+function dotalix_analytics_maybe_upgrade(): void {
+	if ( (int) get_option( 'dotalix_analytics_db_version', 0 ) < 2 ) {
+		dotalix_analytics_activate();
 	}
 }
 
@@ -287,6 +300,8 @@ function dotalix_analytics_geolocate( string $ip, string $truncated_ip ): array 
 		'country'      => '',
 		'country_code' => '',
 		'city'         => '',
+		'lat'          => null,
+		'lng'          => null,
 	);
 
 	if ( '' === $ip || dotalix_analytics_is_local_ip( $ip ) ) {
@@ -300,7 +315,7 @@ function dotalix_analytics_geolocate( string $ip, string $truncated_ip ): array 
 	}
 
 	$response = wp_remote_get(
-		'https://ipwho.is/' . rawurlencode( $ip ) . '?fields=success,country,country_code,city',
+		'https://ipwho.is/' . rawurlencode( $ip ) . '?fields=success,country,country_code,city,latitude,longitude',
 		array(
 			'timeout'    => 2,
 			'user-agent' => 'DotalixAnalytics/1.0',
@@ -315,6 +330,8 @@ function dotalix_analytics_geolocate( string $ip, string $truncated_ip ): array 
 				'country'      => isset( $body['country'] ) ? (string) $body['country'] : '',
 				'country_code' => isset( $body['country_code'] ) ? (string) $body['country_code'] : '',
 				'city'         => isset( $body['city'] ) ? (string) $body['city'] : '',
+				'lat'          => isset( $body['latitude'] ) && is_numeric( $body['latitude'] ) ? (float) $body['latitude'] : null,
+				'lng'          => isset( $body['longitude'] ) && is_numeric( $body['longitude'] ) ? (float) $body['longitude'] : null,
 			);
 		}
 	}
@@ -374,6 +391,8 @@ function dotalix_analytics_record_hit( string $url, bool $bump = true ): int {
 			'country'      => '',
 			'country_code' => '',
 			'city'         => '',
+			'lat'          => null,
+			'lng'          => null,
 		);
 		// Local/private IPs resolve synchronously (no network); public lookups are deferred.
 		if ( dotalix_analytics_is_local_ip( $ip ) ) {
@@ -382,26 +401,28 @@ function dotalix_analytics_record_hit( string $url, bool $bump = true ): int {
 			dotalix_analytics_defer_geolocation( $ip, $truncated, $hash, $today );
 		}
 
-		$wpdb->insert(
-			$visits,
-			array(
-				'session_hash' => $hash,
-				'ip_truncated' => $truncated,
-				'started_at'   => $now,
-				'last_seen_at' => $now,
-				'duration'     => 0,
-				'pageviews'    => 1,
-				'entry_page'   => $url,
-				'last_page'    => $url,
-				'referrer'     => ( $referrer && $refer_host !== $site_host ) ? $referrer : '',
-				'country'      => $geo['country'],
-				'country_code' => $geo['country_code'],
-				'city'         => $geo['city'],
-				'browser'      => dotalix_analytics_browser_name( $ua ),
-				'os'           => dotalix_analytics_os_name( $ua ),
-				'device'       => dotalix_analytics_device_type( $ua ),
-			)
+		$row = array(
+			'session_hash' => $hash,
+			'ip_truncated' => $truncated,
+			'started_at'   => $now,
+			'last_seen_at' => $now,
+			'duration'     => 0,
+			'pageviews'    => 1,
+			'entry_page'   => $url,
+			'last_page'    => $url,
+			'referrer'     => ( $referrer && $refer_host !== $site_host ) ? $referrer : '',
+			'country'      => $geo['country'],
+			'country_code' => $geo['country_code'],
+			'city'         => $geo['city'],
+			'browser'      => dotalix_analytics_browser_name( $ua ),
+			'os'           => dotalix_analytics_os_name( $ua ),
+			'device'       => dotalix_analytics_device_type( $ua ),
 		);
+		if ( null !== $geo['lat'] && null !== $geo['lng'] ) {
+			$row['lat'] = $geo['lat'];
+			$row['lng'] = $geo['lng'];
+		}
+		$wpdb->insert( $visits, $row );
 		$visit_id = (int) $wpdb->insert_id;
 	}
 
@@ -438,16 +459,31 @@ function dotalix_analytics_defer_geolocation( string $ip, string $truncated_ip, 
 				return;
 			}
 			global $wpdb;
-			$wpdb->query(
-				$wpdb->prepare(
-					"UPDATE {$wpdb->prefix}dotalix_visits SET country = %s, country_code = %s, city = %s WHERE session_hash = %s AND started_at >= %s AND country = ''",
-					$geo['country'],
-					$geo['country_code'],
-					$geo['city'],
-					$hash,
-					$today . ' 00:00:00'
-				)
-			);
+			if ( null !== $geo['lat'] && null !== $geo['lng'] ) {
+				$wpdb->query(
+					$wpdb->prepare(
+						"UPDATE {$wpdb->prefix}dotalix_visits SET country = %s, country_code = %s, city = %s, lat = %f, lng = %f WHERE session_hash = %s AND started_at >= %s AND country = ''",
+						$geo['country'],
+						$geo['country_code'],
+						$geo['city'],
+						$geo['lat'],
+						$geo['lng'],
+						$hash,
+						$today . ' 00:00:00'
+					)
+				);
+			} else {
+				$wpdb->query(
+					$wpdb->prepare(
+						"UPDATE {$wpdb->prefix}dotalix_visits SET country = %s, country_code = %s, city = %s WHERE session_hash = %s AND started_at >= %s AND country = ''",
+						$geo['country'],
+						$geo['country_code'],
+						$geo['city'],
+						$hash,
+						$today . ' 00:00:00'
+					)
+				);
+			}
 		}
 	);
 }

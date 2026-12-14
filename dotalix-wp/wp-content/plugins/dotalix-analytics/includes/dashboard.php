@@ -162,6 +162,110 @@ function dotalix_analytics_top_countries( int $days = 30, int $limit = 10 ): arr
 }
 
 /**
+ * Visitor coordinates for the world map, aggregated over a day range.
+ *
+ * @param int $days Number of days.
+ * @return array<int,array{lat:float,lng:float,city:string,country:string,visits:int}>
+ */
+function dotalix_analytics_map_points( int $days = 30 ): array {
+	global $wpdb;
+	$rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT lat, lng, MAX(city) AS city, MAX(country) AS country, COUNT(*) AS visits FROM {$wpdb->prefix}dotalix_visits WHERE started_at >= %s AND lat IS NOT NULL AND lng IS NOT NULL GROUP BY ROUND(lat, 1), ROUND(lng, 1) ORDER BY visits DESC LIMIT 200", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			wp_date( 'Y-m-d 00:00:00', time() - ( $days - 1 ) * DAY_IN_SECONDS )
+		),
+		ARRAY_A
+	);
+	return array_map(
+		static function ( array $row ): array {
+			return array(
+				'lat'     => (float) $row['lat'],
+				'lng'     => (float) $row['lng'],
+				'city'    => (string) $row['city'],
+				'country' => (string) $row['country'],
+				'visits'  => (int) $row['visits'],
+			);
+		},
+		(array) $rows
+	);
+}
+
+/**
+ * Convert coordinates to percentage offsets matching the equirectangular map.
+ *
+ * @param float $lat Latitude.
+ * @param float $lng Longitude.
+ * @return array{x:float,y:float}
+ */
+function dotalix_analytics_project( float $lat, float $lng ): array {
+	return array(
+		'x' => ( $lng + 180 ) / 360 * 100,
+		'y' => ( 90 - $lat ) / 180 * 100,
+	);
+}
+
+/**
+ * Render the world map panel with visitor dots.
+ *
+ * @param array $points Aggregated recent coordinates.
+ * @param array $live   Live visit rows.
+ */
+function dotalix_analytics_render_map( array $points, array $live ): void {
+	$svg_file = dirname( __DIR__ ) . '/assets/world.svg';
+	if ( ! file_exists( $svg_file ) ) {
+		return;
+	}
+
+	$live_keys = array();
+	foreach ( $live as $visit ) {
+		if ( null !== $visit['lat'] && null !== $visit['lng'] ) {
+			$live_keys[ round( (float) $visit['lat'], 1 ) . '|' . round( (float) $visit['lng'], 1 ) ] = $visit;
+		}
+	}
+
+	$counts     = array_map( static fn( array $p ): int => $p['visits'], $points );
+	$max_visits = $counts ? max( 1, max( $counts ) ) : 1;
+	?>
+	<div class="dotalix-map-panel">
+		<div class="dotalix-map-head">
+			<h2><?php esc_html_e( 'Carte des visiteurs', 'dotalix' ); ?></h2>
+			<div class="dotalix-map-legend">
+				<span><i class="dotalix-dot live"></i> <?php esc_html_e( 'en direct', 'dotalix' ); ?></span>
+				<span><i class="dotalix-dot recent"></i> <?php esc_html_e( '30 derniers jours', 'dotalix' ); ?></span>
+			</div>
+		</div>
+		<div class="dotalix-map">
+			<?php echo file_get_contents( $svg_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents,WordPress.Security.EscapeOutput.OutputNotEscaped -- static generated asset, no user input. ?>
+			<?php foreach ( $points as $point ) : ?>
+				<?php
+				$pos     = dotalix_analytics_project( $point['lat'], $point['lng'] );
+				$key     = round( $point['lat'], 1 ) . '|' . round( $point['lng'], 1 );
+				$is_live = isset( $live_keys[ $key ] );
+				$size    = 6 + (int) round( ( $point['visits'] / $max_visits ) * 10 );
+				$where   = dotalix_analytics_location_label(
+                    array(
+						'city'    => $point['city'],
+						'country' => $point['country'],
+                    )
+                );
+				/* translators: 1: location, 2: visit count. */
+				$dot_label = sprintf( __( '%1$s — %2$d visite(s)', 'dotalix' ), '—' === $where ? $point['country'] : $where, $point['visits'] );
+				?>
+				<span
+					class="dotalix-visitor-dot <?php echo $is_live ? 'live' : 'recent'; ?>"
+					style="left:<?php echo esc_attr( (string) round( $pos['x'], 2 ) ); ?>%;top:<?php echo esc_attr( (string) round( $pos['y'], 2 ) ); ?>%;width:<?php echo esc_attr( (string) $size ); ?>px;height:<?php echo esc_attr( (string) $size ); ?>px"
+					title="<?php echo esc_attr( $dot_label ); ?>"
+				></span>
+			<?php endforeach; ?>
+			<?php if ( empty( $points ) ) : ?>
+				<p class="dotalix-map-empty"><?php esc_html_e( 'Les positions apparaîtront ici dès les premières visites géolocalisées.', 'dotalix' ); ?></p>
+			<?php endif; ?>
+		</div>
+	</div>
+	<?php
+}
+
+/**
  * Location label for a visit row.
  *
  * @param array $visit Visit row.
@@ -218,35 +322,74 @@ function dotalix_analytics_render_page(): void {
 		wp_die( esc_html__( 'Accès refusé.', 'dotalix' ), 403 );
 	}
 
-	$live      = dotalix_analytics_live_visits();
-	$today     = dotalix_analytics_totals( 1 );
-	$week      = dotalix_analytics_totals( 7 );
-	$month     = dotalix_analytics_totals( 30 );
-	$series    = dotalix_analytics_daily_counts( 30 );
-	$recents   = dotalix_analytics_recent_visits( 50 );
-	$top_pages = dotalix_analytics_top_pages();
-	$top_geo   = dotalix_analytics_top_countries();
+	$live       = dotalix_analytics_live_visits();
+	$today      = dotalix_analytics_totals( 1 );
+	$week       = dotalix_analytics_totals( 7 );
+	$month      = dotalix_analytics_totals( 30 );
+	$series     = dotalix_analytics_daily_counts( 30 );
+	$recents    = dotalix_analytics_recent_visits( 50 );
+	$top_pages  = dotalix_analytics_top_pages();
+	$top_geo    = dotalix_analytics_top_countries();
+	$map_points = dotalix_analytics_map_points( 30 );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Statistiques du site', 'dotalix' ); ?></h1>
+		<div class="dotalix-title-row">
+			<h1><?php esc_html_e( 'Statistiques du site', 'dotalix' ); ?></h1>
+			<span class="dotalix-live-badge"><i></i><?php echo esc_html( sprintf( /* translators: %d: live visitor count. */ _n( '%d visiteur en ligne', '%d visiteurs en ligne', count( $live ), 'dotalix' ), count( $live ) ) ); ?></span>
+			<span class="dotalix-refresh-note"><?php esc_html_e( 'Actualisation automatique toutes les 60 s', 'dotalix' ); ?></span>
+		</div>
 		<style>
-			.dotalix-kpis{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
-			.dotalix-kpi{background:#fff;border:1px solid #dcdcde;padding:12px 18px;min-width:150px}
-			.dotalix-kpi strong{display:block;font-size:24px;line-height:1.2}
-			.dotalix-kpi span{color:#646970;font-size:12px}
-			.dotalix-live{color:#00a32a;font-weight:600}
-			.dotalix-panels{display:flex;gap:16px;flex-wrap:wrap}
-			.dotalix-panel{background:#fff;border:1px solid #dcdcde;padding:12px 16px;flex:1;min-width:280px}
+			.dotalix-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 20px}
+			.dotalix-kpi{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-top:3px solid #2271b1;transition:box-shadow .15s}
+			.dotalix-kpi:hover{box-shadow:0 2px 6px rgba(0,0,0,.1)}
+			.dotalix-kpi strong{display:block;font-size:26px;line-height:1.2;color:#1d2327}
+			.dotalix-kpi span{color:#646970;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+			.dotalix-kpi.accent-live{border-top-color:#00a32a}
+			.dotalix-kpi.accent-live strong{color:#00a32a}
+			.dotalix-panels{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+			.dotalix-panel{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 18px;flex:1;min-width:280px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+			.dotalix-panel h2{margin-top:4px}
+			.dotalix-map-panel{background:#0c1f33;border-radius:10px;padding:16px 20px 20px;margin:20px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+			.dotalix-map-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+			.dotalix-map-head h2{color:#fff;font-size:16px;margin:0 0 10px}
+			.dotalix-map-legend{display:flex;gap:16px;color:#a8c2da;font-size:12px;margin-bottom:10px}
+			.dotalix-map-legend span{display:inline-flex;align-items:center;gap:6px}
+			.dotalix-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+			.dotalix-dot.live{background:#2ce08a}
+			.dotalix-dot.recent{background:#4ea3e8}
+			.dotalix-map{position:relative;border-radius:8px;overflow:hidden;background:#0b2239}
+			.dotalix-map svg{display:block;width:100%;height:auto}
+			.dotalix-map svg use{fill:#1e4062}
+			.dotalix-visitor-dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);cursor:default;z-index:2}
+			.dotalix-visitor-dot.recent{background:#4ea3e8;box-shadow:0 0 6px 1px rgba(78,163,232,.8);opacity:.9}
+			.dotalix-visitor-dot.live{background:#2ce08a;box-shadow:0 0 8px 2px rgba(44,224,138,.9);animation:dotalix-pulse 1.6s ease-out infinite}
+			@keyframes dotalix-pulse{0%{box-shadow:0 0 0 0 rgba(44,224,138,.7)}70%{box-shadow:0 0 0 9px rgba(44,224,138,0)}100%{box-shadow:0 0 0 0 rgba(44,224,138,0)}}
+			.dotalix-map-empty{position:absolute;inset:auto 0 12px;text-align:center;color:#7d9bbd;font-size:13px;margin:0}
+			.dotalix-live-badge{display:inline-flex;align-items:center;gap:8px;background:#e7f6ec;border:1px solid #00a32a33;color:#00a32a;border-radius:20px;padding:4px 14px;font-weight:600;font-size:13px;margin-left:12px}
+			.dotalix-live-badge i{width:8px;height:8px;border-radius:50%;background:#00a32a;animation:dotalix-pulse 1.6s ease-out infinite}
+			.dotalix-refresh-note{color:#787c82;font-size:12px;margin-left:auto}
+			.dotalix-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+			.wrap .widefat{border-radius:6px;overflow:hidden}
+			h2 .dotalix-h2{font-size:15px}
 		</style>
+		<script>
+		(function(){
+			setInterval(function(){
+				if(document.visibilityState==='visible'){window.location.reload();}
+			},60000);
+		})();
+		</script>
 
 		<div class="dotalix-kpis">
-			<div class="dotalix-kpi"><strong class="dotalix-live"><?php echo esc_html( (string) count( $live ) ); ?></strong><span><?php esc_html_e( 'visiteurs en ce moment', 'dotalix' ); ?></span></div>
+			<div class="dotalix-kpi accent-live"><strong><?php echo esc_html( (string) count( $live ) ); ?></strong><span><?php esc_html_e( 'visiteurs en ce moment', 'dotalix' ); ?></span></div>
 			<div class="dotalix-kpi"><strong><?php echo esc_html( (string) $today['visits'] ); ?></strong><span><?php esc_html_e( 'visites aujourd’hui', 'dotalix' ); ?></span></div>
 			<div class="dotalix-kpi"><strong><?php echo esc_html( (string) $today['pageviews'] ); ?></strong><span><?php esc_html_e( 'pages vues aujourd’hui', 'dotalix' ); ?></span></div>
 			<div class="dotalix-kpi"><strong><?php echo esc_html( dotalix_analytics_format_duration( $today['avg_duration'] ) ); ?></strong><span><?php esc_html_e( 'durée moyenne (aujourd’hui)', 'dotalix' ); ?></span></div>
 			<div class="dotalix-kpi"><strong><?php echo esc_html( (string) $week['visits'] ); ?></strong><span><?php esc_html_e( 'visites sur 7 jours', 'dotalix' ); ?></span></div>
 			<div class="dotalix-kpi"><strong><?php echo esc_html( (string) $month['visits'] ); ?></strong><span><?php esc_html_e( 'visites sur 30 jours', 'dotalix' ); ?></span></div>
 		</div>
+
+		<?php dotalix_analytics_render_map( $map_points, $live ); ?>
 
 		<h2><?php esc_html_e( 'Visites par jour (30 derniers jours)', 'dotalix' ); ?></h2>
 		<?php dotalix_analytics_render_chart( $series ); ?>
