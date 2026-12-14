@@ -233,6 +233,29 @@ function dotalix_analytics_render_map( array $points, array $live ): void {
 				<span><i class="dotalix-dot live"></i> <?php esc_html_e( 'en direct', 'dotalix' ); ?></span>
 				<span><i class="dotalix-dot recent"></i> <?php esc_html_e( '30 derniers jours', 'dotalix' ); ?></span>
 			</div>
+			<?php
+			$live_places = array();
+			foreach ( $live as $visit ) {
+				$place = dotalix_analytics_location_label( $visit );
+				if ( '—' !== $place ) {
+					$live_places[] = $place;
+				}
+			}
+			$live_places = array_unique( $live_places );
+			?>
+			<?php if ( ! empty( $live_places ) ) : ?>
+				<p class="dotalix-map-live-text">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %s: comma-separated list of live visitor locations. */
+							__( 'En direct : %s', 'dotalix' ),
+							implode( ' · ', $live_places )
+						)
+					);
+					?>
+				</p>
+			<?php endif; ?>
 		</div>
 		<div class="dotalix-map">
 			<?php echo file_get_contents( $svg_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents,WordPress.Security.EscapeOutput.OutputNotEscaped -- static generated asset, no user input. ?>
@@ -273,6 +296,19 @@ function dotalix_analytics_render_map( array $points, array $live ): void {
 function dotalix_analytics_location_label( array $visit ): string {
 	$parts = array_filter( array( $visit['city'] ?? '', $visit['country'] ?? '' ) );
 	return $parts ? implode( ', ', $parts ) : '—';
+}
+
+/**
+ * Format a stored datetime in French long form, e.g. "samedi 5 décembre 2026 à 15:58".
+ *
+ * @param string $mysql_datetime Site-local datetime string.
+ */
+function dotalix_analytics_format_datetime( string $mysql_datetime ): string {
+	$timestamp = strtotime( $mysql_datetime );
+	if ( ! $timestamp ) {
+		return $mysql_datetime;
+	}
+	return date_i18n( 'l j F Y \\à H:i', $timestamp );
 }
 
 /**
@@ -365,6 +401,7 @@ function dotalix_analytics_render_page(): void {
 			.dotalix-visitor-dot.live{background:#2ce08a;box-shadow:0 0 8px 2px rgba(44,224,138,.9);animation:dotalix-pulse 1.6s ease-out infinite}
 			@keyframes dotalix-pulse{0%{box-shadow:0 0 0 0 rgba(44,224,138,.7)}70%{box-shadow:0 0 0 9px rgba(44,224,138,0)}100%{box-shadow:0 0 0 0 rgba(44,224,138,0)}}
 			.dotalix-map-empty{position:absolute;inset:auto 0 12px;text-align:center;color:#7d9bbd;font-size:13px;margin:0}
+			.dotalix-map-live-text{color:#c8e6d4;font-size:13px;margin:0 0 12px}
 			.dotalix-live-badge{display:inline-flex;align-items:center;gap:8px;background:#e7f6ec;border:1px solid #00a32a33;color:#00a32a;border-radius:20px;padding:4px 14px;font-weight:600;font-size:13px;margin-left:12px}
 			.dotalix-live-badge i{width:8px;height:8px;border-radius:50%;background:#00a32a;animation:dotalix-pulse 1.6s ease-out infinite}
 			.dotalix-refresh-note{color:#787c82;font-size:12px;margin-left:auto}
@@ -479,7 +516,7 @@ function dotalix_analytics_render_page(): void {
 						$ref_host = $referrer ? wp_parse_url( $referrer, PHP_URL_HOST ) : '';
 						?>
 						<tr>
-							<td><?php echo esc_html( (string) $visit['started_at'] ); ?></td>
+							<td><?php echo esc_html( dotalix_analytics_format_datetime( (string) $visit['started_at'] ) ); ?></td>
 							<td><?php echo esc_html( dotalix_analytics_location_label( $visit ) ); ?></td>
 							<td><?php echo esc_html( dotalix_analytics_format_duration( (int) $visit['duration'] ) ); ?></td>
 							<td><?php echo esc_html( (string) $visit['pageviews'] ); ?></td>
