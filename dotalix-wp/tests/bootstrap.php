@@ -18,3 +18,4 @@ require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/local-mail.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/post-types.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/home-content.php';
+require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-backup/includes/backup.php';

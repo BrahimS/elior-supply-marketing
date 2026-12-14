@@ -24,6 +24,9 @@
 /wp-content/mu-plugins/*
 !/wp-content/mu-plugins/dotalix-site.php
 !/wp-content/mu-plugins/dotalix-site/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/dotalix-backup/
 
 node_modules/
 vendor/

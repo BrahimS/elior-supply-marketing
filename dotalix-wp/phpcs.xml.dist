@@ -5,6 +5,7 @@
 	<file>wp-content/themes/dotalix</file>
 	<file>wp-content/mu-plugins/dotalix-site.php</file>
 	<file>wp-content/mu-plugins/dotalix-site</file>
+	<file>wp-content/plugins/dotalix-backup</file>
 
 	<exclude-pattern>*/assets/*</exclude-pattern>
 	<exclude-pattern>*/js/*</exclude-pattern>

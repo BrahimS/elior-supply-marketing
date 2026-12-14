@@ -10,7 +10,8 @@
 ## Layout (only these paths are versioned, see `.gitignore`)
 - `wp-content/themes/dotalix/`: classic theme. `front-page.php` assembles `template-parts/front/*.php` (one file per landing section). `inc/helpers.php` (URLs, menus), `inc/setup.php` (supports, assets), `inc/seo.php` (meta, OG, JSON-LD, GA4, robots).
 - `css/style.css` and `js/main.js` are copies of the static landing; keep them in sync and put WP-only styles in `css/wp.css`.
-- `wp-content/mu-plugins/dotalix-site.php` + `dotalix-site/includes/`: CPTs `dotalix_temoignage` / `dotalix_faq`, Réglages → Dotalix, REST `dotalix/v1/demo-request`, local mail log, `wp dotalix seed`.
+- `wp-content/mu-plugins/dotalix-site.php` + `dotalix-site/includes/`: CPTs `dotalix_temoignage` / `dotalix_faq`, RÃ©glages â Dotalix, REST `dotalix/v1/demo-request`, local mail log, `wp dotalix seed`.
+- `wp-content/plugins/dotalix-backup/`: versioned backups (database SQL dump + wp-content zip) from Outils → Sauvegardes. Archives go to `wp-content/dotalix-backups/` (htaccess-protected, NOT versioned), retention keeps the 10 newest.
 - WordPress core, `wp-config.php`, uploads, `vendor/` and `node_modules/` are NOT versioned. Never commit credentials.
 - Demo requests are always stored in the backoffice CPT `dotalix_demo_req` before mail sending. In `local` environment, `wp_mail()` is written to `wp-content/dotalix-mail.log` unless FluentSMTP has a non-`default` external provider; `PHP mail()` is not reliable under MAMP.
 

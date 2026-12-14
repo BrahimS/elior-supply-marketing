@@ -37,7 +37,8 @@ The archive contains `wp-content/themes/dotalix` and `wp-content/mu-plugins/dota
 
 ## 5. Operations
 
-- Daily DB backups plus a weekly `wp-content` backup, kept off-server, with a restore test.
+- Backups: the `dotalix-backup` plugin (Outils → Sauvegardes) creates full archives — SQL dump + `wp-content` zip — in the htaccess-protected `wp-content/dotalix-backups/` directory, keeping the 10 newest. Download them off-server regularly; the archives contain all site data.
+- Daily automated copies of the backup directory, kept off-server, with a restore test.
 - Core/plugin updates: `wp core update && wp plugin update --all`, after testing on staging.
 
 ## 6. Rehearsal on a local staging copy
