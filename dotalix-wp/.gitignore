@@ -17,6 +17,7 @@
 
 !/wp-content/
 /wp-content/*
+!/wp-content/.htaccess
 !/wp-content/themes/
 /wp-content/themes/*
 !/wp-content/themes/dotalix/
@@ -28,6 +29,10 @@
 /wp-content/plugins/*
 !/wp-content/plugins/dotalix-backup/
 !/wp-content/plugins/dotalix-analytics/
+!/wp-content/plugins/dotalix-performance/
+
+wp-content/themes/dotalix/css/*.min.css
+wp-content/themes/dotalix/js/*.min.js
 
 node_modules/
 vendor/

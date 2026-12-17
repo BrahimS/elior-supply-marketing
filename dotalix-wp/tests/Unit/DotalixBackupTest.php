@@ -25,11 +25,8 @@ final class DotalixBackupTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
-		foreach ( (array) glob( $this->tmpdir . '/*' ) as $file ) {
-			unlink( $file );
-		}
 		if ( is_dir( $this->tmpdir ) ) {
-			rmdir( $this->tmpdir );
+			dotalix_backup_remove_tree( $this->tmpdir );
 		}
 		Monkey\tearDown();
 		parent::tearDown();
@@ -115,5 +112,79 @@ final class DotalixBackupTest extends TestCase {
 		$this->assertTrue( dotalix_backup_delete( 'dotalix-backup-20261214-153022.zip', $this->tmpdir ) );
 		$this->assertFileDoesNotExist( $this->tmpdir . '/dotalix-backup-20261214-153022.zip' );
 		$this->assertFalse( dotalix_backup_delete( 'dotalix-backup-20261214-153022.zip', $this->tmpdir ) );
+	}
+
+	private function statements( string $sql ): array {
+		$path = $this->tmpdir . '/dump.sql';
+		file_put_contents( $path, $sql );
+		return iterator_to_array( dotalix_backup_statements( $path ), false );
+	}
+
+	public function test_statements_split_semicolons_outside_strings(): void {
+		$dump = "-- header\n"
+			. "SET NAMES utf8mb4;\n"
+			. "DROP TABLE IF EXISTS `t`;\n"
+			. "INSERT INTO `t` VALUES ('a;b'), ('x;\\'y');\n"
+			. "# comment line\n"
+			. "INSERT INTO `t` VALUES ('tail')\n";
+
+		$out = $this->statements( $dump );
+
+		$this->assertCount( 4, $out );
+		$this->assertSame( 'SET NAMES utf8mb4', $out[0] );
+		$this->assertSame( 'DROP TABLE IF EXISTS `t`', $out[1] );
+		$this->assertSame( "INSERT INTO `t` VALUES ('a;b'), ('x;\\'y')", $out[2] );
+		$this->assertSame( "INSERT INTO `t` VALUES ('tail')", $out[3] );
+	}
+
+	public function test_statements_keep_newlines_inside_values(): void {
+		$dump = "INSERT INTO `t` VALUES ('line1;\nline2'), ('ok');\n";
+
+		$out = $this->statements( $dump );
+
+		$this->assertCount( 1, $out );
+		$this->assertStringContainsString( "line1;\nline2", $out[0] );
+	}
+
+	public function test_statements_empty_file_yields_nothing(): void {
+		$this->assertSame( array(), $this->statements( "-- only comments\n# nothing\n" ) );
+		$this->assertSame( array(), iterator_to_array( dotalix_backup_statements( $this->tmpdir . '/missing.sql' ), false ) );
+	}
+
+	public function test_sync_tree_copies_and_mirrors(): void {
+		Functions\when( 'wp_normalize_path' )->alias(
+			static fn( string $p ) => str_replace( '\\', '/', $p )
+		);
+		Functions\when( 'wp_mkdir_p' )->alias(
+			static function ( string $d ) {
+				if ( ! is_dir( $d ) ) {
+					mkdir( $d, 0777, true );
+				}
+				return true;
+			}
+		);
+
+		$source = $this->tmpdir . '/src';
+		$target = $this->tmpdir . '/dst';
+		mkdir( $source . '/themes/t', 0777, true );
+		mkdir( $target . '/plugins/old/nested', 0777, true );
+		mkdir( $target . '/dotalix-backups', 0777, true );
+
+		file_put_contents( $source . '/themes/t/style.css', 'new' );
+		file_put_contents( $source . '/index.php', 'x' );
+		file_put_contents( $target . '/themes/t/style.css', 'old' );
+		file_put_contents( $target . '/stale.php', 'x' );
+		file_put_contents( $target . '/plugins/old/nested/f.php', 'x' );
+		file_put_contents( $target . '/dotalix-backups/keep.zip', 'x' );
+
+		$stats = dotalix_backup_sync_tree( $source, $target, array( 'dotalix-backups' ) );
+
+		$this->assertSame( 2, $stats['copied'] );
+		$this->assertSame( 2, $stats['removed'] );
+		$this->assertSame( 'new', file_get_contents( $target . '/themes/t/style.css' ) );
+		$this->assertFileExists( $target . '/index.php' );
+		$this->assertFileDoesNotExist( $target . '/stale.php' );
+		$this->assertFileDoesNotExist( $target . '/plugins/old/nested/f.php' );
+		$this->assertFileExists( $target . '/dotalix-backups/keep.zip' );
 	}
 }

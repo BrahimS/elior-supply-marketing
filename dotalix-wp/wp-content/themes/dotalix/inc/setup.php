@@ -29,14 +29,13 @@ add_action( 'after_setup_theme', 'dotalix_setup' );
  * Enqueue the design system, WordPress overrides and the landing script.
  */
 function dotalix_enqueue_assets(): void {
-	// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
-	wp_enqueue_style( 'dotalix-fonts', 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'dotalix-main', get_theme_file_uri( 'css/style.css' ), array( 'dotalix-fonts' ), DOTALIX_THEME_VERSION );
-	wp_enqueue_style( 'dotalix-wp', get_theme_file_uri( 'css/wp.css' ), array( 'dotalix-main' ), DOTALIX_THEME_VERSION );
+	wp_enqueue_style( 'dotalix-fonts', dotalix_asset_uri( 'css/fonts.css' ), array(), DOTALIX_THEME_VERSION );
+	wp_enqueue_style( 'dotalix-main', dotalix_asset_uri( 'css/style.css' ), array( 'dotalix-fonts' ), DOTALIX_THEME_VERSION );
+	wp_enqueue_style( 'dotalix-wp', dotalix_asset_uri( 'css/wp.css' ), array( 'dotalix-main' ), DOTALIX_THEME_VERSION );
 
 	wp_enqueue_script(
 		'dotalix-main',
-		get_theme_file_uri( 'js/main.js' ),
+		dotalix_asset_uri( 'js/main.js' ),
 		array(),
 		DOTALIX_THEME_VERSION,
 		array(
@@ -69,7 +68,24 @@ function dotalix_dequeue_block_assets(): void {
 add_action( 'wp_enqueue_scripts', 'dotalix_dequeue_block_assets', 100 );
 
 /**
- * Preconnect to Google Fonts.
+ * Prefer the minified build of a theme asset when it exists.
+ *
+ * `npm run build` writes `*.min.css` / `*.min.js` next to the sources;
+ * `scripts/package.sh` regenerates them for production archives.
+ *
+ * @param string $relative Path relative to the theme directory.
+ * @return string Theme file URI.
+ */
+function dotalix_asset_uri( string $relative ): string {
+	$minified = preg_replace( '/\.(css|js)$/', '.min.$1', $relative );
+	if ( $minified && file_exists( get_theme_file_path( $minified ) ) ) {
+		return get_theme_file_uri( $minified );
+	}
+	return get_theme_file_uri( $relative );
+}
+
+/**
+ * Preconnect to Google Tag Manager (GA4 is loaded asynchronously).
  *
  * @param array  $urls     Resource URLs.
  * @param string $relation Relation type.
@@ -77,15 +93,22 @@ add_action( 'wp_enqueue_scripts', 'dotalix_dequeue_block_assets', 100 );
  */
 function dotalix_resource_hints( array $urls, string $relation ): array {
 	if ( 'preconnect' === $relation ) {
-		$urls[] = 'https://fonts.googleapis.com';
-		$urls[] = array(
-			'href' => 'https://fonts.gstatic.com',
-			'crossorigin',
-		);
+		$urls[] = 'https://www.googletagmanager.com';
 	}
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'dotalix_resource_hints', 10, 2 );
+
+/**
+ * Preload the primary Jost file so it starts alongside the stylesheet.
+ */
+function dotalix_preload_font(): void {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( get_theme_file_uri( 'assets/fonts/jost-latin-var.woff2' ) )
+	);
+}
+add_action( 'wp_head', 'dotalix_preload_font', 4 );
 
 /**
  * SVG favicon unless a Site Icon is configured.

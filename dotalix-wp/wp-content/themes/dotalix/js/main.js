@@ -667,7 +667,7 @@
         }
         const bar = btn.querySelector(".video-chapter__progress-bar");
         if (bar) {
-          bar.style.width = idx <= s.chapterIdx ? "100%" : "0%";
+          bar.style.transform = idx <= s.chapterIdx ? "scaleX(1)" : "scaleX(0)";
         }
       });
       if (currentChapterLabel) {
@@ -941,7 +941,7 @@
             : isPast && video.currentTime > start
             ? 100
             : 0;
-          bar.style.width = `${width}%`;
+          bar.style.transform = `scaleX(${width / 100})`;
         }
       });
 

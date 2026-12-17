@@ -19,5 +19,9 @@ require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/post-types.php';
 require_once dirname( __DIR__ ) . '/wp-content/mu-plugins/dotalix-site/includes/home-content.php';
 require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-backup/includes/backup.php';
+require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-backup/includes/restore.php';
 require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-analytics/includes/tracking.php';
 require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-analytics/includes/dashboard.php';
+require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-performance/includes/settings.php';
+require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-performance/includes/cache-early.php';
+require_once dirname( __DIR__ ) . '/wp-content/plugins/dotalix-performance/includes/images.php';

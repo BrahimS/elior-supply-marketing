@@ -4,9 +4,11 @@
   "description": "E2E tests for the Dotalix WordPress site (MAMP local).",
   "scripts": {
     "test:e2e": "playwright test",
-    "test:e2e:headed": "playwright test --headed"
+    "test:e2e:headed": "playwright test --headed",
+    "build": "esbuild wp-content/themes/dotalix/css/fonts.css wp-content/themes/dotalix/css/style.css wp-content/themes/dotalix/css/wp.css wp-content/themes/dotalix/js/main.js --minify --outdir=wp-content/themes/dotalix --out-extension:.css=.min.css --out-extension:.js=.min.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0"
+    "@playwright/test": "^1.48.0",
+    "esbuild": "^0.28.2"
   }
 }

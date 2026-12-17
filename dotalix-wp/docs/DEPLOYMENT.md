@@ -6,18 +6,29 @@
 WP="php /path/to/wp-cli.phar" scripts/package.sh   # → build/dotalix-code-<date>.zip + build/dotalix-db-<date>.sql
 ```
 
-The archive contains `wp-content/themes/dotalix` and `wp-content/mu-plugins/dotalix-site*`. The SQL dump has the URLs already rewritten to `https://dotalix.fr` (override with `PROD_URL=`).
+The archive contains `wp-content/themes/dotalix`, `wp-content/mu-plugins/dotalix-site*`, `wp-content/plugins/dotalix-{backup,analytics,performance}` and `wp-content/.htaccess`. The SQL dump has the URLs already rewritten to `https://dotalix.fr` (override with `PROD_URL=`).
 
 ## 2. Server
 
 1. PHP ≥ 8.1, MySQL/MariaDB, HTTPS (Let's Encrypt) and an HTTP → HTTPS redirect.
 2. Install WordPress fr_FR (`wp core download --locale=fr_FR`) and create a dedicated DB user.
 3. `wp-config.php`: new DB credentials, new salts (`wp config shuffle-salts`), `WP_ENVIRONMENT_TYPE` = `production`, `DISALLOW_FILE_EDIT` = `true`, `WP_DEBUG` = `false`.
-4. Unzip the archive into `wp-content/`, then import the dump: `wp db import dotalix-db-<date>.sql`.
-5. Pretty permalinks: `.htaccess` with `RewriteBase /`, then `wp rewrite flush`.
+4. Unzip the archive into `wp-content/`, then import the dump: `wp db import dotalix-db-<date>.sql`. The archive ships a `wp-content/.htaccess` enabling far-future caching and text compression for all assets under `wp-content/` (requires `mod_expires`, `mod_deflate`, `mod_headers` — enabled by default on most hosts).
+5. Pretty permalinks: `.htaccess` with `RewriteBase /`, then `wp rewrite flush`. Append the following block to the root `.htaccess` so the HTML document and core assets are also compressed/cached:
+
+```apache
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+```
 
 ## 3. Production settings
 
+- Activate the shipped plugins (`dotalix-backup`, `dotalix-analytics`, `dotalix-performance`), then in **Performances**: enable the page cache + "Cache avancé" (writes `advanced-cache.php` and `WP_CACHE` into `wp-config.php`) and run "Convertir les images en WebP" once.
 - `wp option update blog_public 1` (allow indexing).
 - Réglages → Dotalix: real GA4 ID (`G-…`), public contact e-mail, demo form recipient.
 - SMTP: install an SMTP plugin (e.g. WP Mail SMTP) with an authenticated, SPF/DKIM-aligned sender, then send a test demo request. Outside the `local` environment, `wp_mail()` is no longer redirected to `dotalix-mail.log`.
